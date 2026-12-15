@@ -1,5 +1,7 @@
 # Houdini FX Wiki
 
+正式網站：<https://arthur11545.github.io/houdini-fx-wiki/>
+
 使用 **GitHub Pages + Material for MkDocs** 的個人 Houdini FX 技術筆記。繁體中文介面、深色／淺色切換、中文／英文全文搜尋、三欄文件版面、手機側欄、圖片放大、VEX／Python 高亮及複製按鈕。
 
 網站的首頁統計、最近新增／更新、常用筆記與目錄，在建置時自動從 Markdown 產生。沒有資料庫、付費 API 或遠端圖片依賴。
@@ -60,7 +62,7 @@ macOS／Linux 改用 `.venv/bin/python`。不必啟用虛擬環境，因此不�
 
 ## GitHub 與首次部署
 
-Repository：[arthur11545/houdini-fx-wiki](https://github.com/arthur11545/houdini-fx-wiki)。首次建立時為私人，等內容與公開權限確認後才發布。本機能建置不代表已公開上線；實際狀態請看 GitHub Repository、Actions 及 Pages 設定。
+Repository：[arthur11545/houdini-fx-wiki](https://github.com/arthur11545/houdini-fx-wiki)。使用者已於 2026-12-16 批准公開 Repository 與 GitHub Pages；Pages 使用 GitHub Actions 部署，公開批准開關已啟用。後續推送 main 會自動更新正式網站，實際部署結果可在 Actions 查看。
 
 GitHub Free 的 Pages 使用公開 Repository。這表示 Markdown、圖片、維護文件及 Git 歷史也可被他人閱讀。公開前先依 `PUBLICATION_REVIEW.md` 確認內容與權限。
 

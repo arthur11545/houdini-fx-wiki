@@ -17,6 +17,10 @@
 - 常用筆記由 favorite 手動設定，無瀏覽分析或追蹤。
 - 掃描可偵測常見 token／私鑰格式，但不能保證識別所有公司機密；新增私人素材仍需人工審查。
 
-## 公開前最後確認
+## 首次公開批准紀錄
 
-請確認以上內容可以公開，並同意 Repository 與網站均對所有人可見。批准後才開啟 Pages 及 `PAGES_PUBLIC_APPROVED=true`。若未批准，保留本機或私人 Repository，部署 job 不執行。
+2026-12-16（Asia/Taipei），使用者明確批准：「同意公開 Repository 並部署 GitHub Pages，完成後給我正式網站網址。」
+
+以上內容與 Repository 原始碼的首次公開已獲批准。Repository 已改為公開，Pages 設為 GitHub Actions，`PAGES_PUBLIC_APPROVED=true` 已啟用。
+
+正式網站：<https://arthur11545.github.io/houdini-fx-wiki/>。後續已授權的一般筆記更新可沿用此公開範圍，不需重新詢問相同權限；新增私人或公司素材仍依 AGENTS.md 檢查。
