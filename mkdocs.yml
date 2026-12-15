@@ -1,0 +1,74 @@
+site_name: Houdini FX Wiki
+site_description: Houdini FX 技術筆記：節點原理、VEX、模擬與工作流程。
+site_url: !ENV [SITE_URL, 'http://127.0.0.1:8000/']
+use_directory_urls: true
+theme:
+  name: material
+  language: zh-TW
+  font: false
+  logo: assets/images/brand.svg
+  favicon: assets/images/brand.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: 切換淺色模式
+    - scheme: default
+      primary: custom
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: 切換深色模式
+  features:
+    - navigation.top
+    - navigation.indexes
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang: [zh, en]
+      jieba_dict_user: data/search-dictionary.txt
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: fade
+      width: 95%
+      auto_caption: true
+      caption_position: bottom
+hooks:
+  - hooks/wiki.py
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+extra_css:
+  - assets/stylesheets/extra.css
+extra:
+  generator: false
+copyright: 個人學習筆記 · 非 SideFX 官方文件 · 技術內容請搭配適用版本閱讀
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    unrecognized_links: warn
+    anchors: warn

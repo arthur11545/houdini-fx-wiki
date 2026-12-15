@@ -1,0 +1,20 @@
+sop: SOP
+vop: VOP
+vex: VEX
+dop: DOP
+pyro: Pyro
+flip: FLIP
+rbd: RBD
+pop: POP
+vellum: Vellum
+vdb: VDB
+pdg-top: PDG / TOP
+solaris-usd: Solaris / USD
+karma: Karma
+nuke: Nuke
+python: Python
+expression: Expression
+attribute: Attribute
+workflow: Workflow
+troubleshooting: Troubleshooting（問題排查）
+optimization: Optimization（效能優化）

@@ -1,0 +1,54 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from hooks import wiki
+from scripts.validate_notes import validate
+from pygments.lexers import get_lexer_by_name
+from pygments.token import Name, Keyword
+
+class WikiTests(unittest.TestCase):
+    def setUp(self):
+        wiki.on_config({'docs_dir': str(ROOT / 'docs')})
+
+    def test_all_note_metadata_and_links(self):
+        errors, count = validate()
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(count, 10)
+
+    def test_recursive_nav_includes_new_subcategory(self):
+        with TemporaryDirectory() as folder:
+            docs = Path(folder)
+            for category in wiki.CATEGORIES:
+                (docs / 'notes' / category).mkdir(parents=True)
+                (docs / 'notes' / category / 'index.md').write_text('# Index', encoding='utf-8')
+            sub = docs / 'notes/sop/attributes'
+            sub.mkdir()
+            (sub / 'example.md').write_text('---\ntitle: Example\n---\n# Example', encoding='utf-8')
+            config = wiki.on_config({'docs_dir': str(docs)})
+            self.assertIn('notes/sop/attributes/example.md', str(config['nav']))
+
+    def test_related_links_are_bidirectional(self):
+        page = SimpleNamespace(file=SimpleNamespace(src_uri='notes/vop/pc-filter.md'), meta=next(n for n in wiki.NOTES if n['note_id'] == 'vop-pc-filter'))
+        page.meta = dict(page.meta, related=[])
+        rendered = wiki.on_page_markdown('# PC Filter\n', page, {}, [])
+        self.assertIn('[PC Open](pc-open.md)', rendered)
+
+    def test_home_totals_and_recent_dates(self):
+        page = SimpleNamespace(file=SimpleNamespace(src_uri='index.md'), meta={})
+        rendered = wiki.on_page_markdown('{{ note_count }} {{ category_count }}\n{{ recent_updated }}', page, {}, [])
+        self.assertTrue(rendered.startswith(f'{len(wiki.NOTES)} {len(wiki.CATEGORIES)}'))
+        self.assertNotIn('{{', rendered)
+
+    def test_vex_has_attribute_and_type_highlighting(self):
+        tokens = list(get_lexer_by_name('vex').get_tokens('vector g = @P; i@class = 2;'))
+        self.assertIn((Keyword.Type, 'vector'), tokens)
+        self.assertIn((Name.Variable, '@P'), tokens)
+        self.assertIn((Name.Variable, 'i@class'), tokens)
+
+if __name__ == '__main__':
+    unittest.main()

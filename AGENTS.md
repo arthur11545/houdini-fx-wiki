@@ -1,0 +1,63 @@
+# Houdini FX Wiki：Codex 維護規範
+
+## 專案與界線
+
+這是繁體中文個人 Houdini FX Wiki。使用 GitHub Pages + Material for MkDocs，免費靜態網站，不使用付費 API、資料庫、遠端圖片或分析追蹤。使用者指定的平台優先，不要改成 Sites、React 或其他主機。
+
+## 開始工作
+
+1. 先檢查 `git status`、README、此檔案與現有筆記，不覆蓋使用者未提交修改。
+2. Windows PowerShell 的 `icm` 是 Invoke-Command 別名，使用 `icm.exe`。工作前執行 `icm.exe recall "Houdini FX Wiki 相關主題"`。
+3. 若本機有 `C:/Users/arthu/.codex/RTK.md`，讀取並遵守其命令包裝規範；不要把本機檔案內容或記憶資料庫放到網站。
+4. 憑證與網路錯誤需區分沙箱限制，不可把 token 印出、寫入檔案或提交。不能確認時明確回報。
+
+## 架構
+
+- `mkdocs.yml`：主題、搜尋、圖片放大、Markdown extensions、建置 hook。
+- `docs/notes/<category>/`：唯一的筆記來源；可任意新增巢狀子資料夾。
+- `data/categories.yml`：最上層分類的顯示順序及名稱。
+- `hooks/wiki.py`：讀取 metadata，產生 nav、首頁清單、統計、分類索引及相關筆記；只在記憶體中轉換頁面，不回寫 Markdown。
+- `hooks/vex.py`：VEX 語法高亮 lexer；不是 VEX 編譯器。
+- `docs/assets/images/<note_id>/`、`docs/assets/attachments/<note_id>/`：本地圖片與附件。
+- `templates/note.md`：可省略章節的統一模板。
+- `scripts/validate_notes.py`：metadata、識別碼、來源、連結與公開檔案檢查。
+- `.github/workflows/pages.yml`：PR/push 建置；僅在公開核准 gate 開啟後部署 main。
+- `.local/`、`inbox/`、`private/`、`.venv/`、`site/`：不得追蹤；原始對話與機密不得進入 docs。
+
+## 收到新素材的流程
+
+1. 理解截圖、程式碼與對話上下文。先記下 Houdini 版本、節點 context、operator type；看不清楚的欄位標為「待確認」。
+2. 用 `rg` 搜尋名稱、aliases、note_id、node_type、VEX 函式與內容。已有同主題筆記就更新；不同 context 的同名節點可分篇並交叉連結。
+3. 依實際 context 選分類：VOP 節點放 vop，獨立 VEX 技巧放 vex，TOP 節點放 pdg-top，Pyro 工作流程放 pyro。不要為同一文章在多分類複製內容，可在分類索引加連結。
+4. 新筆記參照模板；必填 metadata，章節不必全填。`created` 不變，實質更新才改 `updated`；使用使用者時區的日期。
+5. 保留原文與個人實測資料。必要修正以追加說明或清楚的小範圍 diff 完成，不能整篇用 AI 摘要覆蓋。衝突內容需標明來源與版本。
+6. 閱讀 SideFX 官方頁確認技術，不只看搜尋摘要。記錄 `sources`、`verified_on`、文件版本及實測版本。無法查證的內容標示待確認，不捏造參數、節點名稱、模擬結果或測試成功。
+7. VEX 範例註明 context、Run Over、輸入、必要屬性、型別與版本。Point、Primitive、Vertex、Detail 層級不能混淆；明確區分完整等價實作與概念示例。
+8. 圖片使用本地相對路徑及描述性 alt。不得把示意圖當成 Houdini 截圖；清除公司名稱、帳號、專案路徑與敏感畫面後才公開。未取得素材時可省略圖片欄位。
+9. `related` 填其他文章的 note_id，hook 會產生雙向連結，不要手動複製整篇。新增子目錄會自動加入 nav；新增最上層分類需更新 categories 並建立 index。
+10. `status` 清楚區分官方核對、待實測、實測確認或待確認。`favorite` 只代表作者選定常用，不代表瀏覽統計。
+
+## 驗證與部署
+
+在專案虛擬環境執行（Windows 使用 `.venv/Scripts/python.exe`；其他平台使用 `.venv/bin/python`）：
+
+```text
+python scripts/validate_notes.py
+python -m unittest discover -s tests -v
+python -m mkdocs build --strict
+python scripts/check_site.py
+```
+
+如果改動 hook、依賴、CSS 或搜尋設定，另做瀏覽器驗證。程式碼建置成功不代表 Houdini 範例已實測。
+
+提交前查看完整 diff 與待追蹤檔案，排除 token、密碼、私鑰、帳號設定、公司素材、原始聊天個資與大型模擬檔。掃描工具只提供輔助，不保證查出全部機密。
+
+先確認 remote 與分支。可為工作建立 `codex/` 分支並提交；若使用者已授權本次更新部署且內容位於已批准公開範圍，可推送 main，觀察 Actions 與 Pages 結果。不要只報告 push 成功就宣稱部署成功。
+
+**首次公開、private → public 或新增敏感素材時，須先提供內容清單、預覽與權限範圍，取得使用者確認。** 不得自行開啟 `PAGES_PUBLIC_APPROVED`，除非已取得對應公開批准。日後一般筆記更新若已授權，不重複要求同一權限。
+
+## ICM 持久記憶（專案要求）
+
+在回覆前，符合任一條件就存記憶：解決錯誤 → `errors-resolved`（high）；架構決定 → `decisions-houdini_note`（high）；使用者偏好 → `preferences`（critical）；重要工作完成 → `context-houdini_note`（high）；約 20 次工具呼叫仍未儲存 → 進度摘要。用 `icm.exe store -t TOPIC -c DESCRIPTION -i IMPORTANCE`，錯誤可加 `-k keyword1,keyword2`。
+
+不儲存瑣碎資訊、建置 log、git 狀態或已存在 CLAUDE.md 的內容。若系統未安裝 ICM，誠實回報，不偽稱完成記憶操作。
