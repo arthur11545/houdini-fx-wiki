@@ -14,4 +14,3 @@ Optimization（效能優化） 的節點、原理與實作筆記。分類可依�
 
 - [Pyro Clustering](../pyro/pyro-clustering.md)
 - [ROP Fetch：模擬批次設定](../pdg-top/rop-fetch.md)
-
