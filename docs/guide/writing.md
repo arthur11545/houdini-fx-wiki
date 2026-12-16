@@ -12,10 +12,9 @@ title: 筆記規範
 
 ## Metadata
 
-必填：`title`、`note_id`、`category`、`summary`、`created`、`updated`、`status`、`houdini_version`。`note_id` 是永久且唯一的識別碼，移動檔案後仍應保留。
+必填：`title`、`note_id`、`category`、`summary`、`created`、`updated`、`status`。`note_id` 是永久且唯一的識別碼，移動檔案後仍應保留。
 
 - `aliases`：舊名、中文別名、函式名稱，協助 AI 判斷是否重複。
-- `related`：其他文章的 `note_id`，建置時產生雙向連結。
 - `sources`：官方來源網址。
 - `verified_on`：實際核對官方來源的日期。
 - `favorite: true`：顯示在首頁常用筆記。
@@ -24,7 +23,7 @@ title: 筆記規範
 
 ## 章節與程式碼
 
-模板在專案的 `templates/note.md`。章節可省略，不要為填滿欄位編造內容。VEX 使用 `vex` code fence，Python 使用 `python` code fence。
+模板在專案的 `templates/note.md`。章節可省略，不要為填滿欄位編造內容。需要連到其他節點時，在解說處直接連至本站筆記；官方來源保留在隱藏的 `sources` metadata。若特定文章確實需要程式碼，可在相關說明中使用 `vex` 或 `python` code fence。
 
 ```python
 # 可貼入 Houdini Python Shell；這只是讀取目前版本的示例。

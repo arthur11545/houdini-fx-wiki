@@ -55,11 +55,10 @@ class WikiTests(unittest.TestCase):
         self.assertIn('controls preload="metadata"', rendered)
         self.assertIn('[Smoke 1](smoke-01.md)', rendered)
 
-    def test_related_links_are_bidirectional(self):
+    def test_notes_do_not_append_related_section(self):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='notes/vop/pc-filter.md'), meta=next(n for n in wiki.NOTES if n['note_id'] == 'vop-pc-filter'))
-        page.meta = dict(page.meta, related=[])
         rendered = wiki.on_page_markdown('# PC Filter\n', page, {}, [])
-        self.assertIn('[PC Open](pc-open.md)', rendered)
+        self.assertNotIn('相關筆記', rendered)
 
     def test_home_totals_and_recent_dates(self):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='index.md'), meta={})

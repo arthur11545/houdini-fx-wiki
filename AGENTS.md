@@ -16,7 +16,7 @@
 - `mkdocs.yml`：主題、搜尋、圖片放大、Markdown extensions、建置 hook。
 - `docs/notes/<category>/`：唯一的筆記來源；可任意新增巢狀子資料夾。
 - `data/categories.yml`：最上層分類的顯示順序及名稱。
-- `hooks/wiki.py`：讀取 metadata，產生 nav、首頁清單、統計、分類索引及相關筆記；只在記憶體中轉換頁面，不回寫 Markdown。
+- `hooks/wiki.py`：讀取 metadata，產生 nav、首頁清單、統計及分類索引；只在記憶體中轉換頁面，不回寫 Markdown。
 - `hooks/vex.py`：VEX 語法高亮 lexer；不是 VEX 編譯器。
 - `docs/assets/images/<note_id>/`、`docs/assets/attachments/<note_id>/`：本地圖片與附件。
 - `templates/note.md`：可省略章節的統一模板。
@@ -31,14 +31,14 @@
 1. 理解截圖、程式碼與對話上下文。先記下 Houdini 版本、節點 context、operator type；看不清楚的欄位標為「待確認」。
 2. 用 `rg` 搜尋名稱、aliases、note_id、node_type、VEX 函式與內容。已有同主題筆記就更新；不同 context 的同名節點可分篇並交叉連結。
 3. 依實際 context 選分類：VOP 節點放 vop，獨立 VEX 技巧放 vex，TOP 節點放 pdg-top，Pyro 工作流程放 pyro；一個實際作品的製作過程放 project-log（網站名稱「專案製作紀錄」）。不要為同一文章在多分類複製內容，可在分類索引加連結。
-4. 新筆記參照模板；必填 metadata，章節不必全填。`created` 不變，實質更新才改 `updated`；使用使用者時區的日期。
+4. 新筆記參照模板；必填 metadata，章節不必全填。訪客筆記不加入「VEX 對應寫法」「官方文件連結」「適用 Houdini 版本」「相關筆記」獨立章節。`created` 不變，實質更新才改 `updated`；使用使用者時區的日期。
 5. 保留原文與個人實測資料。必要修正以追加說明或清楚的小範圍 diff 完成，不能整篇用 AI 摘要覆蓋。衝突內容需標明來源與版本。
 6. 閱讀 SideFX 官方頁確認技術，不只看搜尋摘要。記錄 `sources`、`verified_on`、文件版本及實測版本。無法查證的內容標示待確認，不捏造參數、節點名稱、模擬結果或測試成功。
-7. VEX 範例註明 context、Run Over、輸入、必要屬性、型別與版本。Point、Primitive、Vertex、Detail 層級不能混淆；明確區分完整等價實作與概念示例。
+7. 不主動加入 VEX 對應寫法。若使用者明確提供或要求程式碼，放在相關說明中，並註明 context、Run Over、輸入、必要屬性與型別。Point、Primitive、Vertex、Detail 層級不能混淆；明確區分完整等價實作與概念示例。
 8. 圖片使用本地相對路徑及描述性 alt。不得把示意圖當成 Houdini 截圖；清除公司名稱、帳號、專案路徑與敏感畫面後才公開。未取得素材時可省略圖片欄位。
 8a. 整理實際作品時，先確認作品名稱、素材來源、版本及公開權限。保留作者自己的製作順序和失敗嘗試，用文字、節點截圖與結果圖交錯呈現；不得把參考教學的圖片或文字當成使用者作品，也不得編造未提供的製作步驟。
 8b. 多元素專案先盤點全部素材，建立 `docs/notes/project-log/<專案代號>/index.md` 作為簡潔專案頁，可選本地封面與 MP4 影片；下方效果連結由同資料夾文章自動產生。再以 `particle-01.md`、`smoke-01.md` 等檔案分效果整理圖片與文字。素材可以分批加入；同一效果已有文章就更新。分類入口只顯示專案標題／縮圖，訪客頁面不可加入模板說明、檔案路徑、整理規則或不存在的範例內容。
-9. `related` 填其他文章的 note_id，hook 會產生雙向連結，不要手動複製整篇。新增子目錄會自動加入 nav；新增最上層分類需更新 categories 並建立 index。
+9. 在提到節點的地方直接連結本站筆記，不產生頁尾「相關筆記」區塊。新增子目錄會自動加入 nav；新增最上層分類需更新 categories 並建立 index。
 10. `status` 清楚區分官方核對、待實測、實測確認或待確認。`favorite` 只代表作者選定常用，不代表瀏覽統計。
 
 ## 驗證與部署

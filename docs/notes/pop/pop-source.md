@@ -9,9 +9,7 @@ summary: 在 POP 模擬中從指定幾何發射粒子。
 created: 2026-12-17
 updated: 2026-12-17
 status: 依截圖整理・待實測
-houdini_version: 待確認
 favorite: false
-related: []
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/dop/popsource.html
 ---

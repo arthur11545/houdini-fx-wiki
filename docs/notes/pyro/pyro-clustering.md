@@ -9,10 +9,8 @@ summary: 將分散來源拆成多個獨立容器，避免以單一巨大容器�
 created: 2026-12-16
 updated: 2026-12-16
 status: 官方文件已核對・版本流程待確認
-houdini_version: '官方線上文件 22.0；傳統 DOP clustering 工作流程'
 verified_on: 2026-12-16
 favorite: false
-related: [top-wedge, top-rop-fetch]
 sources:
   - https://www.sidefx.com/docs/houdini/pyro/clustering.html
   - https://www.sidefx.com/docs/houdini/dyno/distribute.html
@@ -30,7 +28,7 @@ sources:
 
 ## 運作原理
 
-來源點先分群，各群對應獨立 fluid container。容器可重疊，但不交換 density 等模擬資料；視覺上的重疊不等於物理上的互通。[官方 clustering 文件](https://www.sidefx.com/docs/houdini/pyro/clustering.html)
+來源點先分群，各群對應獨立 fluid container。容器可重疊，但不交換 density 等模擬資料；視覺上的重疊不等於物理上的互通。
 
 ## Input / Output
 
@@ -50,22 +48,9 @@ Input 是來源點及分群設定；中間有發射用 instance points 與控制
 
 適合研究長距離移動來源或分散煙柱。先以低解析度檢查各容器邊界、重疊區與來源分配，再比較單容器的成本與外觀。
 
-## VEX 對應寫法
-
-不適用於單一等價函式。VEX 可以輔助來源與分群屬性，但無法用一段 point wrangle 取代完整 Pyro 求解流程。
-
 ## 注意事項
 
 !!! warning "版本與 Sparse Pyro 的差異"
     官方 distributed simulation 文件指出：目前以 Sparse Pyro 為基礎的 shelf setup 不預設支援該文件描述的分散式模擬；其 dense DOP 流程需另行設定。不要把這篇當作現代 SOP Pyro Solver 的通用按鈕教學。
 
-Clustering 的獨立容器與互相溝通邊界資料的 slicing 不同。是否適合某個 shot，需依煙火交互作用及分群邊界測試。[官方分散式模擬文件](https://www.sidefx.com/docs/houdini/dyno/distribute.html)
-
-## 官方文件連結
-
-- [Clustering smoke and pyro simulations](https://www.sidefx.com/docs/houdini/pyro/clustering.html)
-- [Distributing simulations](https://www.sidefx.com/docs/houdini/dyno/distribute.html)
-
-## 適用 Houdini 版本
-
-2026-12-16 核對官方線上 Houdini 22.0 文件。此篇限定傳統 DOP clustering 概念；使用者實際 Houdini 版本、shelf 是否存在及重建步驟均待確認。
+Clustering 的獨立容器與互相溝通邊界資料的 slicing 不同。是否適合某個 shot，需依煙火交互作用及分群邊界測試。

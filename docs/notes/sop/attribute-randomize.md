@@ -9,9 +9,7 @@ summary: 為點或其他元素產生隨機屬性值。
 created: 2026-12-17
 updated: 2026-12-17
 status: 依截圖整理・待實測
-houdini_version: 待確認
 favorite: false
-related: []
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/attribrandomize.html
 ---

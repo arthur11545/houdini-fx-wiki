@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from hooks.wiki import read_note
 
-REQUIRED = {'title', 'note_id', 'category', 'summary', 'created', 'updated', 'status', 'houdini_version'}
+REQUIRED = {'title', 'note_id', 'category', 'summary', 'created', 'updated', 'status'}
+REMOVED_SECTIONS = {'VEX 對應寫法', '官方文件連結', '適用 Houdini 版本', '相關筆記'}
 SECRET_PATTERNS = [
     re.compile(r'gh[pousr]_[A-Za-z0-9]{30,}'),
     re.compile(r'github_pat_[A-Za-z0-9_]{40,}'),
@@ -35,6 +36,9 @@ def validate(root=ROOT):
         if missing:
             errors.append(f'{rel}: missing metadata {sorted(missing)}')
             continue
+        for old_field in ('related', 'houdini_version'):
+            if old_field in meta:
+                errors.append(f'{rel}: obsolete metadata {old_field}')
         identity = meta['note_id']
         if not isinstance(identity, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', identity):
             errors.append(f'{rel}: invalid note_id')
@@ -56,7 +60,7 @@ def validate(root=ROOT):
                 errors.append(f'{rel}: updated before created')
         except (ValueError, TypeError):
             errors.append(f'{rel}: invalid ISO date')
-        for key in ['aliases', 'tags', 'related', 'sources']:
+        for key in ['aliases', 'tags', 'sources']:
             if key in meta and not isinstance(meta[key], list):
                 errors.append(f'{rel}: {key} must be a list')
         if not isinstance(meta.get('favorite', False), bool):
@@ -76,13 +80,10 @@ def validate(root=ROOT):
                         errors.append(f'{rel}: {field} must be an existing local {sorted(suffixes)} file in docs')
         if not re.search(r'^# .+', body, re.M):
             errors.append(f'{rel}: missing H1')
+        for heading in REMOVED_SECTIONS:
+            if re.search(rf'^## {re.escape(heading)}\s*$', body, re.M):
+                errors.append(f'{rel}: removed section {heading}')
         notes.append((rel, meta))
-    for rel, meta in notes:
-        for other in meta.get('related', []):
-            if other not in ids:
-                errors.append(f'{rel}: unknown related note {other}')
-            elif other == meta['note_id']:
-                errors.append(f'{rel}: related cannot reference itself')
     for path in docs.rglob('*'):
         if not path.is_file():
             continue

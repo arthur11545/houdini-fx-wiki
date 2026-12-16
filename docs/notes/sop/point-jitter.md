@@ -9,9 +9,7 @@ summary: 隨機微調輸入點的位置。
 created: 2026-12-17
 updated: 2026-12-17
 status: 依截圖整理・待實測
-houdini_version: 待確認
 favorite: false
-related: []
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/pointjitter.html
 ---

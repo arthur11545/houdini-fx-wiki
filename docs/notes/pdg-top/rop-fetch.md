@@ -9,10 +9,8 @@ summary: 把既有 ROP 的 cook 或 render 工作接入 PDG 排程。
 created: 2026-12-16
 updated: 2026-12-16
 status: 官方文件已核對・流程待實測
-houdini_version: '官方線上文件 22.0；自 17.5 提供；實測待確認'
 verified_on: 2026-12-16
 favorite: false
-related: [top-wedge, pyro-clustering]
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/top/ropfetch.html
 ---
@@ -29,7 +27,7 @@ sources:
 
 ## 運作原理
 
-可執行目前或外部 `.hip` 中的 ROP 節點／網路，依 frame 設定產生 work items。也可把多個 frames 合併成同一個 batch job，減少重複載入場景的成本。[官方說明](https://www.sidefx.com/docs/houdini/nodes/top/ropfetch.html)
+可執行目前或外部 `.hip` 中的 ROP 節點／網路，依 frame 設定產生 work items。也可把多個 frames 合併成同一個 batch job，減少重複載入場景的成本。
 
 ## Input / Output
 
@@ -59,11 +57,3 @@ Wedge 產生不同設定，ROP Fetch 負責執行。先單獨測試目標 ROP，
 - 輸出路徑要包含變體識別，避免不同 work items 覆寫同一檔案。
 - 自訂 ROP 的輸出未必會自動被 PDG 辨識，需核對 output parameter 或官方的輸出記錄機制。
 - 不提供聲稱等價的 VEX，因為這是工作排程節點。
-
-## 官方文件連結
-
-- [ROP Fetch TOP](https://www.sidefx.com/docs/houdini/nodes/top/ropfetch.html)
-
-## 適用 Houdini 版本
-
-官方線上 Houdini 22.0 文件，2026-12-16 核對；文件標示自 17.5 提供。實際 ROP 相容性與場景執行待確認。

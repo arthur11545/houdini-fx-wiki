@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" role="img" aria-labelledby="title desc">
+  <title id="title">Volume Gradient 在圓形 volume 內的向量圖解</title>
+  <desc id="desc">左側圓形是中心數值高、外側數值低的 scalar volume 二維剖面。在圓右側的取樣點 P，Volume Gradient 輸出的橘色向量指向中心，因為那裡的數值增加最快。右側說明輸出是 gx、gy、gz 組成的 vector；向量方向代表增加最快方向，長度代表局部變化率。</desc>
+  <defs>
+    <radialGradient id="density" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffc178"/>
+      <stop offset="0.30" stop-color="#d58f6e"/>
+      <stop offset="0.62" stop-color="#805e70"/>
+      <stop offset="1" stop-color="#354255"/>
+    </radialGradient>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#ff9b56"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+    .mono { font-family: Consolas, "Liberation Mono", monospace; }
+    .white { fill: #f0f3f6; }
+    .muted { fill: #aeb9c5; }
+  </style>
+
+  <rect width="1180" height="600" rx="20" fill="#171c22"/>
+  <text x="37" y="58" class="zh white" font-size="30" font-weight="700">Volume Gradient：在 volume 裡取得一個 vector</text>
+
+  <rect x="35" y="94" width="660" height="435" rx="15" fill="#232b34" stroke="#3e4c5b" stroke-width="2"/>
+  <text x="60" y="130" class="zh white" font-size="21" font-weight="700">圓形 volume 的 2D 剖面（以 density 為例）</text>
+
+  <path d="M75 307 H649 M350 160 V497" stroke="#6d7a89" stroke-opacity="0.36" stroke-width="1.5"/>
+  <circle cx="350" cy="321" r="166" fill="url(#density)" stroke="#8291a2" stroke-width="2"/>
+  <circle cx="350" cy="321" r="125" fill="none" stroke="#f6d5b6" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5 7"/>
+  <circle cx="350" cy="321" r="82" fill="none" stroke="#ffdfb9" stroke-opacity="0.30" stroke-width="2" stroke-dasharray="5 7"/>
+
+  <text x="274" y="300" class="zh" font-size="21" font-weight="700" fill="#2c2d36">數值高</text>
+  <text x="548" y="294" class="zh muted" font-size="19">數值低</text>
+  <path d="M546 299 L497 312" stroke="#aeb9c5" stroke-width="2"/>
+
+  <circle cx="488" cy="321" r="9" fill="#ffffff" stroke="#1d232b" stroke-width="3"/>
+  <text x="505" y="336" class="mono white" font-size="22" font-weight="700">P</text>
+  <path d="M476 321 H392" stroke="#ff9b56" stroke-width="7" fill="none" marker-end="url(#arrow-orange)"/>
+  <text x="394" y="275" class="mono" font-size="20" font-weight="700" fill="#ffb680">gradient(P)</text>
+  <text x="176" y="484" class="zh white" font-size="18">在 P 取樣：往左數值增加最快，向量便指向左</text>
+
+  <rect x="714" y="94" width="431" height="435" rx="15" fill="#232b34" stroke="#3e4c5b" stroke-width="2"/>
+  <text x="742" y="137" class="zh white" font-size="22" font-weight="700">回傳值是一個 vector</text>
+  <text x="742" y="180" class="mono" font-size="24" font-weight="700" fill="#ffb680">grad = (gx, gy, gz)</text>
+  <text x="742" y="216" class="zh muted" font-size="18">gx、gy、gz 分別是 X、Y、Z 方向的</text>
+  <text x="742" y="240" class="zh muted" font-size="18">數值變化率</text>
+  <path d="M742 260 H1115" stroke="#465461" stroke-width="2"/>
+  <text x="742" y="302" class="zh white" font-size="20">方向 → 數值增加最快處</text>
+  <text x="742" y="346" class="zh white" font-size="20">長度 → 附近數值變化有多快</text>
+  <path d="M742 371 H1115" stroke="#465461" stroke-width="2"/>
+  <text x="742" y="408" class="zh muted" font-size="19">此圖的 P 在右側，故 gx &lt; 0</text>
+  <text x="742" y="447" class="zh muted" font-size="19">Normalize：只留下方向，長度變成 1</text>
+  <text x="742" y="491" class="zh" font-size="17" fill="#ffb680">梯度只回傳向量，不會自動移動 P</text>
+
+  <text x="42" y="568" class="zh muted" font-size="17">這是數值場的示意圖；如果換成其他 volume，gradient 方向會跟著數值分布改變。</text>
+  <text x="1139" y="569" text-anchor="end" class="zh" font-size="13" fill="#84909e">非 Houdini 截圖</text>
+</svg>

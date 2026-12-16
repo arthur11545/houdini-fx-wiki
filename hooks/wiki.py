@@ -115,8 +115,4 @@ def on_page_markdown(markdown, page, config, files):
         meta = page.meta
         info = f"<div class='note-meta'><span>{html.escape(CATEGORIES.get(meta['category'], meta['category']))}</span><span>更新 {meta['updated']}</span><span>{html.escape(meta.get('status', '待確認'))}</span></div>\n\n"
         markdown = re.sub(r'(^# .+\n)', lambda m: m.group(1) + '\n' + info, markdown, count=1, flags=re.M)
-        related_ids = set(meta.get('related', []))
-        related = [n for n in NOTES if n['note_id'] in related_ids or meta['note_id'] in n.get('related', [])]
-        if related:
-            markdown += '\n\n## 相關筆記\n\n' + listing(related, source) + '\n'
     return markdown

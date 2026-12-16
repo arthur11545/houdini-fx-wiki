@@ -9,10 +9,8 @@ summary: 沿 vector VDB 速度場移動點，亦可投射或約束在表面。
 created: 2026-12-16
 updated: 2026-12-16
 status: 官方文件已核對・流程待實測
-houdini_version: '官方線上文件 22.0；自 12.5 提供；實測待確認'
 verified_on: 2026-12-16
 favorite: false
-related: [vop-volume-gradient]
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/vdbadvectpoints.html
 ---
@@ -29,7 +27,7 @@ sources:
 
 ## 運作原理
 
-節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 Solver 的回饋流程中。[官方說明](https://www.sidefx.com/docs/houdini/nodes/sop/vdbadvectpoints.html)
+節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 Solver 的回饋流程中。
 
 ## Input / Output
 
@@ -61,18 +59,6 @@ Output 通常是移動後的幾何；開啟 **Output Streamlines** 時可產生�
 
 製作沿速度場的細線或移動點。先用簡單、固定方向的速度場確認位移方向，再使用複雜流場。
 
-## VEX 對應寫法
-
-待確認：完整節點包含積分、投射與約束模式，這裡不提供宣稱完全等價的單行 VEX。
-
 ## 注意事項
 
 第三個輸入要求 closest-point vector field，不能直接以 scalar SDF 代替。模擬結果也受 timestep、場的解析度與有效區域影響。
-
-## 官方文件連結
-
-- [VDB Advect Points SOP](https://www.sidefx.com/docs/houdini/nodes/sop/vdbadvectpoints.html)
-
-## 適用 Houdini 版本
-
-官方線上 Houdini 22.0 文件，2026-12-16 核對；文件標示自 12.5 提供。節點設定與動畫流程尚未實測。

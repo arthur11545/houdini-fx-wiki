@@ -48,9 +48,12 @@ def check():
     if '{{ note_count }}' in home or '{{ category_cards }}' in home:
         errors.append('Home placeholders not rendered')
     note = (SITE / 'notes/vop/xyz-distance/index.html').read_text(encoding='utf-8')
-    for marker in ['language-vex', 'class="kt"', 'glightbox', '相關筆記', 'content.code.copy']:
+    for marker in ['glightbox', 'content.code.copy']:
         if marker not in note:
             errors.append(f'Note missing feature marker {marker}')
+    for heading in ['VEX 對應寫法', '官方文件連結', '適用 Houdini 版本', '相關筆記']:
+        if heading in note:
+            errors.append(f'Note still shows removed heading {heading}')
     runtime = json.loads(re.search(r'<script id="__config" type="application/json">(.*?)</script>', note).group(1))
     if runtime['translations']['clipboard.copy'] != '複製':
         errors.append('Copy button translation is not Traditional Chinese')

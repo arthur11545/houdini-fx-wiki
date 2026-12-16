@@ -9,10 +9,8 @@ summary: 產生帶有不同參數屬性的 work items，批次比較效果。
 created: 2026-12-16
 updated: 2026-12-16
 status: 官方文件已核對・流程待實測
-houdini_version: '官方線上文件 22.0；自 17.5 提供；實測待確認'
 verified_on: 2026-12-16
 favorite: false
-related: [top-rop-fetch, pyro-clustering]
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/top/wedge.html
 ---
@@ -29,7 +27,7 @@ sources:
 
 ## 運作原理
 
-Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點才執行作業。值可由範圍、清單或隨機方式產生。[官方說明](https://www.sidefx.com/docs/houdini/nodes/top/wedge.html)
+Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點才執行作業。值可由範圍、清單或隨機方式產生。
 
 ## Input / Output
 
@@ -58,11 +56,3 @@ Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點
 - **Push**：透過 Target Parameter 在執行時覆寫目標參數。
 - Wedge 只建立變體；先確認下游有使用該屬性。
 - VEX 不直接等價於 TOP 的排程行為，因此不附偽等價 VEX。
-
-## 官方文件連結
-
-- [Wedge TOP](https://www.sidefx.com/docs/houdini/nodes/top/wedge.html)
-
-## 適用 Houdini 版本
-
-官方線上 Houdini 22.0 文件，2026-12-16 核對；文件標示自 17.5 提供。實際參數介面與範例場景待確認。

@@ -8,9 +8,7 @@ summary: 以環繞曲線引導粒子，再整理拖尾並轉成煙霧體積。
 created: 2026-12-17
 updated: 2026-12-17
 status: 依截圖整理，細節待實測
-houdini_version: 待確認
 favorite: false
-related: []
 sources: []
 ---
 

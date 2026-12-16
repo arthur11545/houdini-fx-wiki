@@ -32,9 +32,9 @@ macOS／Linux 改用 `.venv/bin/python`。不必啟用虛擬環境，因此不�
 
 1. 先搜尋 `docs/notes/`，確認沒有相同節點或主題。
 2. 複製 `templates/note.md` 到對應分類，使用英文小寫與連字號命名。
-3. 更新 metadata：唯一 note_id、title、category、summary、日期、狀態與 Houdini 版本。正文欄位可自由省略。
+3. 更新 metadata：唯一 note_id、title、category、summary、日期與狀態。正文欄位可自由省略。
 4. 圖片放 `docs/assets/images/<note_id>/`，附件放 `docs/assets/attachments/<note_id>/`。使用相對連結，不把本機磁碟路徑寫進頁面。
-5. `related` 填其他筆記 note_id，建置時自動產生雙向相關連結。
+5. 在解說中直接連結相關的本站筆記；官方來源網址只放在隱藏的 `sources` metadata。
 6. 想放到首頁常用區，設定 `favorite: true`。
 
 `created` 保持建立日期；`updated` 在內容更新時改為當天。初始 10 篇在同一天建立，因此最初兩份最近清單可能相同。

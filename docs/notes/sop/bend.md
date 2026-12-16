@@ -9,9 +9,7 @@ summary: 在捕捉區域內對幾何做彎曲、扭轉或收縮。
 created: 2026-12-17
 updated: 2026-12-17
 status: 依截圖整理・待實測
-houdini_version: 待確認
 favorite: false
-related: []
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/bend.html
 ---
