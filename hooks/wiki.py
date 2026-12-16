@@ -78,7 +78,8 @@ def project_cards(source):
         if cover:
             asset = (Path(note['path']).parent / cover).as_posix()
             picture = f'<img src="{html.escape(relative(source, asset), quote=True)}" alt="{title} 縮圖" loading="lazy">'
-        cards.append(f'<a class="project-card" href="{html.escape(relative(source, note["path"]), quote=True)}">{picture}<span>{title}</span></a>')
+        page_url = relative(source, note['path']).removesuffix('index.md')
+        cards.append(f'<a class="project-card" href="{html.escape(page_url, quote=True)}">{picture}<span>{title}</span></a>')
     return '<div class="project-grid">' + ''.join(cards) + '</div>'
 
 def on_page_markdown(markdown, page, config, files):

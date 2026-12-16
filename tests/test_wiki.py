@@ -47,7 +47,9 @@ class WikiTests(unittest.TestCase):
             {'title': 'Smoke 1', 'note_id': 'project-test-smoke', 'category': 'project-log', 'path': 'notes/project-log/test/smoke-01.md'},
         ]
         landing = SimpleNamespace(file=SimpleNamespace(src_uri='notes/project-log/index.md'), meta={})
-        self.assertIn('Test Project', wiki.on_page_markdown('{{ project_cards }}', landing, {}, []))
+        cards = wiki.on_page_markdown('{{ project_cards }}', landing, {}, [])
+        self.assertIn('Test Project', cards)
+        self.assertIn('href="test/"', cards)
         review = SimpleNamespace(file=SimpleNamespace(src_uri='notes/project-log/test/index.md'), meta={'video': '../../../assets/videos/test/final.mp4'})
         rendered = wiki.on_page_markdown('# Test Project\n{{ project_video }}\n{{ project_effects }}', review, {}, [])
         self.assertIn('controls preload="metadata"', rendered)
