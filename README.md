@@ -41,6 +41,10 @@ macOS／Linux 改用 `.venv/bin/python`。不必啟用虛擬環境，因此不�
 
 新增子分類只需建立資料夾，可選擇附上 index.md。新增主要分類則更新 `data/categories.yml` 並建立 `docs/notes/<slug>/index.md`。分類索引用 `{{ category_notes }}` 自動產生清單。
 
+### 專案製作紀錄
+
+左側「專案製作紀錄」收納一個作品從開始到成果的圖文過程。新作品請複製 `templates/project-log.md` 到 `docs/notes/project-log/`；同一作品需要多篇時，可建立同名子資料夾，依製作階段拆篇。每一步可穿插文字、節點截圖、參數表與效果圖片。圖片放在該文章 `note_id` 對應的本地資料夾，使用 Markdown 相對路徑。這個分類目前是可直接使用的空架構，收到你的專案素材後再整理成文章。
+
 ## AI 整理
 
 未來把節點截圖、VEX、教學摘要或 ChatGPT 對話交給 Codex，請它先讀 `AGENTS.md`。規範要求去重、保留原文、管理附件、核對官方資料、補相關連結及建置測試。

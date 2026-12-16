@@ -16,5 +16,6 @@ python: Python
 expression: Expression
 attribute: Attribute
 workflow: Workflow
+project-log: 專案製作紀錄
 troubleshooting: Troubleshooting（問題排查）
 optimization: Optimization（效能優化）

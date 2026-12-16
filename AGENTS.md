@@ -20,6 +20,7 @@
 - `hooks/vex.py`：VEX 語法高亮 lexer；不是 VEX 編譯器。
 - `docs/assets/images/<note_id>/`、`docs/assets/attachments/<note_id>/`：本地圖片與附件。
 - `templates/note.md`：可省略章節的統一模板。
+- `templates/project-log.md`：專案製作紀錄的圖文模板；一個作品可按階段拆多篇。
 - `scripts/validate_notes.py`：metadata、識別碼、來源、連結與公開檔案檢查。
 - `.github/workflows/pages.yml`：PR/push 建置；僅在公開核准 gate 開啟後部署 main。
 - `.local/`、`inbox/`、`private/`、`.venv/`、`site/`：不得追蹤；原始對話與機密不得進入 docs。
@@ -28,12 +29,13 @@
 
 1. 理解截圖、程式碼與對話上下文。先記下 Houdini 版本、節點 context、operator type；看不清楚的欄位標為「待確認」。
 2. 用 `rg` 搜尋名稱、aliases、note_id、node_type、VEX 函式與內容。已有同主題筆記就更新；不同 context 的同名節點可分篇並交叉連結。
-3. 依實際 context 選分類：VOP 節點放 vop，獨立 VEX 技巧放 vex，TOP 節點放 pdg-top，Pyro 工作流程放 pyro。不要為同一文章在多分類複製內容，可在分類索引加連結。
+3. 依實際 context 選分類：VOP 節點放 vop，獨立 VEX 技巧放 vex，TOP 節點放 pdg-top，Pyro 工作流程放 pyro；一個實際作品的製作過程放 project-log（網站名稱「專案製作紀錄」）。不要為同一文章在多分類複製內容，可在分類索引加連結。
 4. 新筆記參照模板；必填 metadata，章節不必全填。`created` 不變，實質更新才改 `updated`；使用使用者時區的日期。
 5. 保留原文與個人實測資料。必要修正以追加說明或清楚的小範圍 diff 完成，不能整篇用 AI 摘要覆蓋。衝突內容需標明來源與版本。
 6. 閱讀 SideFX 官方頁確認技術，不只看搜尋摘要。記錄 `sources`、`verified_on`、文件版本及實測版本。無法查證的內容標示待確認，不捏造參數、節點名稱、模擬結果或測試成功。
 7. VEX 範例註明 context、Run Over、輸入、必要屬性、型別與版本。Point、Primitive、Vertex、Detail 層級不能混淆；明確區分完整等價實作與概念示例。
 8. 圖片使用本地相對路徑及描述性 alt。不得把示意圖當成 Houdini 截圖；清除公司名稱、帳號、專案路徑與敏感畫面後才公開。未取得素材時可省略圖片欄位。
+8a. 整理實際作品時，先確認作品名稱、素材來源、版本及公開權限。保留作者自己的製作順序和失敗嘗試，用文字、節點截圖與結果圖交錯呈現；不得把參考教學的圖片或文字當成使用者作品，也不得編造未提供的製作步驟。
 9. `related` 填其他文章的 note_id，hook 會產生雙向連結，不要手動複製整篇。新增子目錄會自動加入 nav；新增最上層分類需更新 categories 並建立 index。
 10. `status` 清楚區分官方核對、待實測、實測確認或待確認。`favorite` 只代表作者選定常用，不代表瀏覽統計。
 
