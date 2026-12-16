@@ -26,7 +26,7 @@ sources:
 
 ## Demon 專案中的用法
 
-Demon 以 `id_orig` 產生每條引導線的 `twist`，也用於後續每組拖尾的位移量。 [看製作截圖](../project-log/demon/surrounding-smoke.md)。
+Demon 以 `id_orig` 產生每條引導線的 `twist`，也用於每組煙霧內縮與外炸時的位移倍率。 [看製作截圖](../project-log/demon/surrounding-smoke.md)。
 
 ## 注意
 

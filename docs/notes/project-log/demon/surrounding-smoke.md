@@ -90,7 +90,7 @@ sources: []
 
 `Height_limit` 取 `P.y`，加上由 Random 經 Fit 映射到 `-1–1` 的數值；比較結果大於 `3` 就刪掉該點。這讓高度界線帶些變化，避免上緣被切成完全水平的一條線。
 
-## 整理模擬後的形狀
+## 整理拖尾與收放動態
 
 ### 12｜取得最大粒子年齡
 
@@ -110,11 +110,11 @@ sources: []
 
 `attribvop3` 同時讀入原始 `P` 和 Blur 後的 `P`。`age`、`age_max` 經 Subtract 與 Fit 形成 `Mix` 的 bias，再輸出混合後的位置；因此不是整條拖尾都套用相同的模糊量。
 
-### 15｜再次塑造拖尾方向
+### 15｜製作內縮與外炸的動態
 
-![push_out2 以方向、隨機值和 Flow Noise 調整位置](../../../assets/images/demon-surrounding-smoke/Snipaste_2026-12-17_00-36-03.png)
+![push_out2 製作向中心內縮與向外炸開的位移](../../../assets/images/demon-surrounding-smoke/Snipaste_2026-12-17_00-36-03.png)
 
-`push_out2` 先取得從 `(0, 15, 0)` 指向目前 `P` 的方向，將方向正規化，再以 `(1, 0.3, 1)` 降低垂直分量。`id_orig → Random → Fit` 讓各組位移量不同；[Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md) 的 offset 也接入 `id_orig`，讓各組有不同的雜訊紋理。兩路位移最後加回 `P`。
+這段 `push_out2` 是用來做**向中心內縮、再向外炸開**的動態。先用 `P - (0, 15, 0)` 取得放射方向，正規化後乘 `(1, 0.3, 1)`，讓垂直方向的位移較小；再由 `input5` 和 `id_orig → Random → Fit` 控制位移量。[Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md) 加入隨時間變化的擾動，並以 `id_orig` 錯開各組的 Noise 紋理，最後把位移加回 `P`。截圖沒有顯示 `input5` 的外部動畫設定，因此無法僅憑這張圖還原收縮與外炸的切換時序。
 
 ## 轉成煙霧體積
 
