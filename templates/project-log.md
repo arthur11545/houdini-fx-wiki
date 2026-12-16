@@ -1,10 +1,10 @@
 ---
-title: 作品名稱｜製作紀錄
-note_id: project-unique-slug
+title: 專案名稱｜效果名稱
+note_id: project-unique-slug-element-name
 category: project-log
 aliases: []
 tags: [Houdini, 專案]
-summary: 用一句話描述作品效果和這篇紀錄的重點。
+summary: 用一句話描述這個效果與本篇製作重點。
 created: 2026-12-16
 updated: 2026-12-16
 status: 製作中
@@ -14,18 +14,20 @@ related: []
 sources: []
 ---
 
-# 作品名稱｜製作紀錄
+# 專案名稱｜效果名稱
 
 <!-- 這是可刪減的圖文模板，請用自己作品的實際內容取代提示。不要提交未完成的範例或不存在的圖片連結。 -->
 
-## 作品概覽
+## 效果概覽
 
+- **所屬專案：**連回專案 Review
+- **畫面中的位置與用途：**
 - **目標效果：**
 - **使用工具：** Houdini 版本、Renderer、必要外掛
 - **目前進度：**
 - **素材來源與公開權限：**
 
-<!-- 有自己的成果圖後，放在概覽下方。圖片存 docs/assets/images/<note_id>/。 -->
+<!-- 有自己的效果圖後，放在概覽下方。各效果圖片分開存 docs/assets/images/<note_id>/。 -->
 
 ## 製作流程
 

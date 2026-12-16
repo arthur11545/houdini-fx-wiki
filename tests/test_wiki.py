@@ -32,6 +32,15 @@ class WikiTests(unittest.TestCase):
             config = wiki.on_config({'docs_dir': str(docs)})
             self.assertIn('notes/sop/attributes/example.md', str(config['nav']))
 
+    def test_project_review_index_is_counted_as_a_note(self):
+        with TemporaryDirectory() as folder:
+            docs = Path(folder)
+            review = docs / 'notes/project-log/example/index.md'
+            review.parent.mkdir(parents=True)
+            review.write_text('---\ntitle: Example Review\nnote_id: project-example-review\ncategory: project-log\n---\n# Example Review', encoding='utf-8')
+            found = wiki.collect(docs)
+            self.assertEqual([n['note_id'] for n in found], ['project-example-review'])
+
     def test_related_links_are_bidirectional(self):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='notes/vop/pc-filter.md'), meta=next(n for n in wiki.NOTES if n['note_id'] == 'vop-pc-filter'))
         page.meta = dict(page.meta, related=[])

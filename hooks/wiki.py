@@ -28,7 +28,7 @@ def collect(docs):
     notes = []
     for path in sorted((docs / 'notes').rglob('*.md')):
         meta, _ = read_note(path)
-        if path.name != 'index.md':
+        if path.name != 'index.md' or len(path.relative_to(docs / 'notes').parts) > 2:
             notes.append(dict(meta, path=path.relative_to(docs).as_posix()))
     return notes
 

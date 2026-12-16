@@ -4,17 +4,28 @@ title: 專案製作紀錄
 
 # 專案製作紀錄
 
-以一個作品為一篇文章，依製作順序記下目標、節點網路、關鍵設定、效果變化、遇到的問題與最後成果。文章可以交錯放圖片和文字，像圖文教學一樣逐步說明。
+先為每個作品建立一頁 **專案 Review**，整理作品目標、整體進度與效果清單。再把粒子、煙霧、破碎等效果分成獨立文章，依製作順序放文字與圖片。
 
 ## 目前的紀錄
 
 {{ category_notes }}
 
-## 新增一篇作品
+## 一個專案，多個效果
 
-從專案的 `templates/project-log.md` 複製一份到 `docs/notes/project-log/<作品代號>.md`。一個作品可拆成 `01-source.md`、`02-simulation.md` 等多篇，放在同名子資料夾；左側目錄會自動出現子分類。
+每個專案使用自己的資料夾。`index.md` 是專案 Review；其餘文章依效果分開，例如 `particle-01.md`、`particle-02.md`、`smoke-01.md`、`smoke-02.md`。這些只是檔名示意，不代表已有實際作品。左側目錄會自動把文章收在專案名稱底下。
 
-圖片放在 `docs/assets/images/<note_id>/`，依段落穿插於內文，寫清楚圖中要觀察的地方。例如：
+```text
+docs/notes/project-log/<專案代號>/
+├─ index.md           專案 Review：目標、進度、效果清單、整體成果
+├─ particle-01.md     粒子效果 1：製作流程、圖片、問題與結果
+├─ particle-02.md     粒子效果 2
+├─ smoke-01.md        煙霧效果 1
+└─ smoke-02.md        煙霧效果 2
+```
+
+專案 Review 參照 `templates/project-review.md`；效果文章參照 `templates/project-log.md`。不必一次完成整個專案：先收集資料、做初步 Review，再依元素逐篇補齊。每篇用 `related` 連到同專案的其他效果及已有的節點筆記。
+
+圖片放在 `docs/assets/images/<note_id>/`，每個效果有自己的圖片資料夾。依段落穿插於內文，寫清楚圖中要觀察的地方。例如：
 
 ```markdown
 ## 02｜建立發射源

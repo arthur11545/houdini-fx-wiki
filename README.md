@@ -43,7 +43,7 @@ macOS／Linux 改用 `.venv/bin/python`。不必啟用虛擬環境，因此不�
 
 ### 專案製作紀錄
 
-左側「專案製作紀錄」收納一個作品從開始到成果的圖文過程。新作品請複製 `templates/project-log.md` 到 `docs/notes/project-log/`；同一作品需要多篇時，可建立同名子資料夾，依製作階段拆篇。每一步可穿插文字、節點截圖、參數表與效果圖片。圖片放在該文章 `note_id` 對應的本地資料夾，使用 Markdown 相對路徑。這個分類目前是可直接使用的空架構，收到你的專案素材後再整理成文章。
+左側「專案製作紀錄」先以 `templates/project-review.md` 建立一頁專案 Review，整理整體目標、進度和效果清單。再於 `docs/notes/project-log/<專案代號>/` 內，以 `templates/project-log.md` 分別建立粒子 1、粒子 2、煙霧 1 等效果文章。每篇可穿插文字、節點截圖、參數表與效果圖片。圖片依各文章的 `note_id` 存在本地資料夾，使用 Markdown 相對路徑。資料可分批提供，先分類再逐篇補充；沒有你的實際素材就不建立假的作品文章。
 
 ## AI 整理
 

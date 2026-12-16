@@ -27,7 +27,7 @@ def validate(root=ROOT):
         if not (docs / 'notes' / category / 'index.md').exists():
             errors.append(f'Missing category index: {category}')
     for path in sorted((docs / 'notes').rglob('*.md')):
-        if path.name == 'index.md':
+        if path.name == 'index.md' and len(path.relative_to(docs / 'notes').parts) == 2:
             continue
         rel = path.relative_to(docs).as_posix()
         meta, body = read_note(path)

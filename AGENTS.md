@@ -20,7 +20,8 @@
 - `hooks/vex.py`：VEX 語法高亮 lexer；不是 VEX 編譯器。
 - `docs/assets/images/<note_id>/`、`docs/assets/attachments/<note_id>/`：本地圖片與附件。
 - `templates/note.md`：可省略章節的統一模板。
-- `templates/project-log.md`：專案製作紀錄的圖文模板；一個作品可按階段拆多篇。
+- `templates/project-review.md`：每個作品的專案 Review 模板，作為效果清單與總入口。
+- `templates/project-log.md`：每個粒子、煙霧等效果的獨立圖文模板。
 - `scripts/validate_notes.py`：metadata、識別碼、來源、連結與公開檔案檢查。
 - `.github/workflows/pages.yml`：PR/push 建置；僅在公開核准 gate 開啟後部署 main。
 - `.local/`、`inbox/`、`private/`、`.venv/`、`site/`：不得追蹤；原始對話與機密不得進入 docs。
@@ -36,6 +37,7 @@
 7. VEX 範例註明 context、Run Over、輸入、必要屬性、型別與版本。Point、Primitive、Vertex、Detail 層級不能混淆；明確區分完整等價實作與概念示例。
 8. 圖片使用本地相對路徑及描述性 alt。不得把示意圖當成 Houdini 截圖；清除公司名稱、帳號、專案路徑與敏感畫面後才公開。未取得素材時可省略圖片欄位。
 8a. 整理實際作品時，先確認作品名稱、素材來源、版本及公開權限。保留作者自己的製作順序和失敗嘗試，用文字、節點截圖與結果圖交錯呈現；不得把參考教學的圖片或文字當成使用者作品，也不得編造未提供的製作步驟。
+8b. 多元素專案先盤點全部素材，建立 `docs/notes/project-log/<專案代號>/index.md` 作為專案 Review，再以 `particle-01.md`、`smoke-01.md` 等檔案分效果整理。素材可以分批加入；同一效果已有文章就更新，不按每批重建新文章。每個效果保存自己的圖片資料夾，從 Review 連到各效果，並用 `related` 連到其他筆記。
 9. `related` 填其他文章的 note_id，hook 會產生雙向連結，不要手動複製整篇。新增子目錄會自動加入 nav；新增最上層分類需更新 categories 並建立 index。
 10. `status` 清楚區分官方核對、待實測、實測確認或待確認。`favorite` 只代表作者選定常用，不代表瀏覽統計。
 
