@@ -68,6 +68,19 @@ def listing(notes, source, dated=None):
         rows.append(f"- [{note['title']}]({relative(source, note['path'])}){stamp} — {note.get('summary', '')}")
     return '\n'.join(rows)
 
+def project_cards(source):
+    projects = [n for n in NOTES if n['path'].startswith('notes/project-log/') and n['path'].endswith('/index.md')]
+    cards = []
+    for note in projects:
+        title = html.escape(note['title'])
+        cover = note.get('cover')
+        picture = ''
+        if cover:
+            asset = (Path(note['path']).parent / cover).as_posix()
+            picture = f'<img src="{html.escape(relative(source, asset), quote=True)}" alt="{title} 縮圖" loading="lazy">'
+        cards.append(f'<a class="project-card" href="{html.escape(relative(source, note["path"]), quote=True)}">{picture}<span>{title}</span></a>')
+    return '<div class="project-grid">' + ''.join(cards) + '</div>'
+
 def on_page_markdown(markdown, page, config, files):
     source = page.file.src_uri
     if source == 'index.md':
@@ -85,7 +98,19 @@ def on_page_markdown(markdown, page, config, files):
     if '{{ category_notes }}' in markdown:
         prefix = str(Path(source).parent).replace('\\', '/') + '/'
         markdown = markdown.replace('{{ category_notes }}', listing([n for n in NOTES if n['path'].startswith(prefix)], source))
-    if page.meta.get('note_id'):
+    if '{{ project_cards }}' in markdown:
+        markdown = markdown.replace('{{ project_cards }}', project_cards(source))
+    if '{{ project_effects }}' in markdown:
+        folder = str(Path(source).parent).replace('\\', '/') + '/'
+        effects = [n for n in NOTES if n['path'].startswith(folder) and n['path'] != source]
+        markdown = markdown.replace('{{ project_effects }}', '\n'.join(f'- [{n["title"]}]({relative(source, n["path"])})' for n in effects))
+    if '{{ project_video }}' in markdown:
+        video = page.meta.get('video')
+        poster = page.meta.get('cover')
+        poster_attr = f' poster="{html.escape(poster, quote=True)}"' if poster else ''
+        player = f'<video class="project-video" controls preload="metadata"{poster_attr}><source src="{html.escape(video, quote=True)}" type="video/mp4">您的瀏覽器不支援影片播放。</video>' if video else ''
+        markdown = markdown.replace('{{ project_video }}', player)
+    if page.meta.get('note_id') and page.meta.get('category') != 'project-log':
         meta = page.meta
         info = f"<div class='note-meta'><span>{html.escape(CATEGORIES.get(meta['category'], meta['category']))}</span><span>更新 {meta['updated']}</span><span>{html.escape(meta.get('status', '待確認'))}</span></div>\n\n"
         markdown = re.sub(r'(^# .+\n)', lambda m: m.group(1) + '\n' + info, markdown, count=1, flags=re.M)

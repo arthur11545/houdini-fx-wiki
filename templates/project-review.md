@@ -1,10 +1,10 @@
 ---
-title: 專案名稱｜Review
+title: 專案名稱
 note_id: project-unique-slug-review
 category: project-log
 aliases: []
-tags: [Houdini, 專案, Review]
-summary: 專案目標、整體進度與效果清單。
+tags: [Houdini, 專案]
+summary: 專案名稱或一行簡述。
 created: 2026-12-16
 updated: 2026-12-16
 status: 整理中
@@ -12,39 +12,15 @@ houdini_version: 待確認
 favorite: false
 related: []
 sources: []
+# 可選：相對於本頁的本地封面與 MP4 路徑
+# cover: ../../../assets/images/project-unique-slug-review/cover.jpg
+# video: ../../../assets/videos/project-unique-slug-review/final.mp4
 ---
 
-# 專案名稱｜Review
+# 專案名稱
 
-<!-- 放在 docs/notes/project-log/<專案代號>/index.md。取得實際資料後再填寫；不要提交含私人或公司素材的草稿。 -->
+{{ project_video }}
 
-## 作品目標
+## 效果製作
 
-這個專案想呈現什麼？目前有哪些已完成或待製作的部分？
-
-## 效果總覽
-
-| 效果 | 目標與畫面位置 | 目前進度 | 詳細紀錄 |
-| --- | --- | --- | --- |
-| 粒子 1 |  | 待整理 | 整理後連結 |
-| 粒子 2 |  | 待整理 | 整理後連結 |
-| 煙霧 1 |  | 待整理 | 整理後連結 |
-| 煙霧 2 |  | 待整理 | 整理後連結 |
-
-<!-- 以上列名只是示意。依專案實際元素增刪，避免空列留在正式網站。 -->
-
-## 整體製作流程
-
-用簡短文字說明素材、發射源、模擬、合成或渲染之間的關係。放自己的總覽圖後，標出各效果的位置。
-
-## 目前成果
-
-放全景圖、測試圖或畫面對照，註明日期與是否已定稿。
-
-## 待處理與下一步
-
-列出跨效果的共通問題與下一步。細節寫在各效果文章。
-
-## 版本與素材來源
-
-記錄 Houdini 版本、使用工具、素材來源與可公開範圍。
+{{ project_effects }}

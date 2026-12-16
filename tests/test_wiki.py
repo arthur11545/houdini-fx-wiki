@@ -41,6 +41,18 @@ class WikiTests(unittest.TestCase):
             found = wiki.collect(docs)
             self.assertEqual([n['note_id'] for n in found], ['project-example-review'])
 
+    def test_project_pages_show_only_cards_video_and_effect_links(self):
+        wiki.NOTES = [
+            {'title': 'Test Project', 'note_id': 'project-test-review', 'category': 'project-log', 'path': 'notes/project-log/test/index.md'},
+            {'title': 'Smoke 1', 'note_id': 'project-test-smoke', 'category': 'project-log', 'path': 'notes/project-log/test/smoke-01.md'},
+        ]
+        landing = SimpleNamespace(file=SimpleNamespace(src_uri='notes/project-log/index.md'), meta={})
+        self.assertIn('Test Project', wiki.on_page_markdown('{{ project_cards }}', landing, {}, []))
+        review = SimpleNamespace(file=SimpleNamespace(src_uri='notes/project-log/test/index.md'), meta={'video': '../../../assets/videos/test/final.mp4'})
+        rendered = wiki.on_page_markdown('# Test Project\n{{ project_video }}\n{{ project_effects }}', review, {}, [])
+        self.assertIn('controls preload="metadata"', rendered)
+        self.assertIn('[Smoke 1](smoke-01.md)', rendered)
+
     def test_related_links_are_bidirectional(self):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='notes/vop/pc-filter.md'), meta=next(n for n in wiki.NOTES if n['note_id'] == 'vop-pc-filter'))
         page.meta = dict(page.meta, related=[])

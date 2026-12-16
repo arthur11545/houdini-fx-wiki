@@ -23,3 +23,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC
 .md-typeset code { font-family: Consolas, "Cascadia Code", monospace; }
 .md-typeset img { border-radius: 5px; }
 @media (max-width: 600px) { .wiki-hero { padding: 1.1rem; } .wiki-hero h1 { font-size: 1.65rem; } .wiki-stats { gap: .5rem 1rem; } }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 1rem; margin-top: 1.3rem; }
+.project-card { display: block; border: 1px solid #80808040; border-radius: 6px; overflow: hidden; color: var(--md-default-fg-color) !important; font-weight: 650; }
+.project-card:hover { border-color: var(--md-primary-fg-color); }
+.project-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 0; }
+.project-card span { display: block; padding: .8rem; }
+.project-video { display: block; width: 100%; max-height: 75vh; margin: 1rem 0 1.5rem; background: #111; }

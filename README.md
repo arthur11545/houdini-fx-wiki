@@ -43,7 +43,7 @@ macOS／Linux 改用 `.venv/bin/python`。不必啟用虛擬環境，因此不�
 
 ### 專案製作紀錄
 
-左側「專案製作紀錄」先以 `templates/project-review.md` 建立一頁專案 Review，整理整體目標、進度和效果清單。再於 `docs/notes/project-log/<專案代號>/` 內，以 `templates/project-log.md` 分別建立粒子 1、粒子 2、煙霧 1 等效果文章。每篇可穿插文字、節點截圖、參數表與效果圖片。圖片依各文章的 `note_id` 存在本地資料夾，使用 Markdown 相對路徑。資料可分批提供，先分類再逐篇補充；沒有你的實際素材就不建立假的作品文章。
+「專案製作紀錄」網站入口只顯示專案名稱與可選封面。每個專案放在 `docs/notes/project-log/<專案代號>/`，以 `templates/project-review.md` 建立 `index.md`：填入可選的本地 MP4 影片及封面，效果清單會依同資料夾文章自動產生。每個粒子、煙霧效果各用 `templates/project-log.md` 建立一篇圖文紀錄，圖片依文章 `note_id` 存到本地資料夾。整理方式與路徑規則只寫在 README 和 AGENTS，不放到訪客頁面。大型影片先壓縮並確認 GitHub Pages 限額；不要把原始大檔直接提交。
 
 ## AI 整理
 

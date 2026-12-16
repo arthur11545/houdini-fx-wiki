@@ -67,6 +67,13 @@ def validate(root=ROOT):
         for url in meta.get('sources', []):
             if not re.match(r'https://[^/]+/', str(url)):
                 errors.append(f'{rel}: sources must be HTTPS URLs')
+        if category == 'project-log' and path.name == 'index.md':
+            for field, suffixes in [('cover', {'.jpg', '.jpeg', '.png', '.webp'}), ('video', {'.mp4'})]:
+                asset = meta.get(field)
+                if asset:
+                    target = (path.parent / str(asset)).resolve()
+                    if not target.is_relative_to(docs.resolve()) or not target.is_file() or target.suffix.lower() not in suffixes:
+                        errors.append(f'{rel}: {field} must be an existing local {sorted(suffixes)} file in docs')
         if not re.search(r'^# .+', body, re.M):
             errors.append(f'{rel}: missing H1')
         notes.append((rel, meta))
