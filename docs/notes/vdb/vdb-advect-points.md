@@ -7,9 +7,9 @@ aliases: [點平流, VDB 點位移]
 tags: [SOP, VDB, 速度場, 平流]
 summary: 沿 vector VDB 速度場移動點，亦可投射或約束在表面。
 created: 2026-12-16
-updated: 2026-12-16
-status: 官方文件已核對・流程待實測
-verified_on: 2026-12-16
+updated: 2026-12-18
+status: 官方文件已核對・單一速度場選取已實測
+verified_on: 2026-12-18
 favorite: false
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/vdbadvectpoints.html
@@ -44,7 +44,7 @@ Output 通常是移動後的幾何；開啟 **Output Streamlines** 時可產生�
 | 參數 | 用途 |
 | --- | --- |
 | Operation | Advection、Projection、Constrained Advection |
-| Velocity VDB | 指定速度 VDB |
+| Velocity VDB | 選取第二個 input 的速度 VDB；只有一個向量場時可留空 |
 | Timestep | 此次移動的時間，單位為秒 |
 | Substeps | 提高平流步進精度 |
 | Integration | 選擇積分方法 |
@@ -62,3 +62,5 @@ Output 通常是移動後的幾何；開啟 **Output Streamlines** 時可產生�
 ## 注意事項
 
 第三個輸入要求 closest-point vector field，不能直接以 scalar SDF 代替。模擬結果也受 timestep、場的解析度與有效區域影響。
+
+Houdini 21.0.440 單一向量 VDB 測試：第二個 input 接名為 `vel` 的 VDB，Velocity VDB 欄位留空時，測試點沿場移動；填 `@name=vel` 得到相同位移。直接填 `vel` 則出現 `Invalid group`。這裡留空的是**選取欄位**，第二個 input 仍必須接入向量速度場。

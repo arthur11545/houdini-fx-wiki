@@ -79,7 +79,7 @@ verified_on: 2026-12-18
 
 ![VDB Advect Points 讓表面曲線沿 vel 場往內移動](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-47-34.png)
 
-`vdbadvectpoints1` 接收曲線與 `vel_field`，使用 **Advection**，畫面顯示 Timestep `0.41`、Substeps `10`。這個專案的輸入場只輸出 `vel`，所以 Velocity VDB 欄位雖留空，曲線仍沿這個向內的場移動，從角色表面靠近身體中心。
+`vdbadvectpoints1` 的第二個 input 接 `vel_field`，使用 **Advection**；畫面顯示 Timestep `0.41`、Substeps `10`。這個輸入只有一個向量 VDB `vel`，Velocity VDB 選取欄位可以留空，曲線仍會沿場往角色內部移動。已用 Houdini 21.0.440 的單場測試確認：留空與填 `@name=vel` 的位移相同。
 
 ### 10｜平滑、重取樣並取得曲線方向
 
