@@ -123,7 +123,9 @@ verified_on: 2026-12-18
 
 ![PC Open、PC Filter、Subtract、Cross 建立沿線和環繞方向](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-32-05.png)
 
-[PC Open](../../vop/pc-open.md) 查詢附近曲線點，[PC Filter](../../vop/pc-filter.md) 分別取篩選後的 `P` 和 `N`。`P_粒子 − P_曲線` 得到粒子相對曲線的偏移方向；正規化後與曲線切線 `N` 做 **Cross**，得到繞著曲線的切向方向。另一支直接用 `N` 作沿線前進方向。圖中的 `Bind rest → Turbulence Noise.pos` 讓每個粒子固定以自己的原始位置取樣 Noise，不因粒子移動而改變取樣位置。再以 `age` 控制一段位移，將各分支相加並接到 `P`。Cross 只提供方向；粒子怎麼移動還取決於各分支的倍率與逐幀求值。
+[PC Open](../../vop/pc-open.md) 查詢附近曲線點，[PC Filter](../../vop/pc-filter.md) 分別取篩選後的 `P` 和 `N`。`P_粒子 − P_曲線` 得到粒子相對曲線的偏移方向；正規化後與曲線切線 `N` 做 **Cross**，得到繞著曲線的切向方向。另一支直接用 `N` 作沿線前進方向。圖中的 `Bind rest → Turbulence Noise.pos` 讓每個粒子固定以自己的原始位置取樣 Noise，不因粒子移動而改變取樣位置。
+
+下方用 `age` 控制一段反向位移，讓新生粒子起初不會飛得太遠；畫面註解標示 **`age` 超過 1 後不再限制**。最後將各分支相加並接到 `P`。Cross 只提供方向；粒子怎麼移動還取決於各分支的倍率與逐幀求值。
 
 ### 17｜再加兩層 Curl Noise
 
@@ -136,7 +138,3 @@ verified_on: 2026-12-18
 ![Point Deform、Trail 和 Attribute Delete 整理動畫粒子輸出](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-35-17.png)
 
 POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，讓粒子隨角色動作變形。`trail1` 設為 **Compute Velocity**，勾選 **Match by Attribute**，以 `id` 對應不同幀的同一粒子，再計算速度；`attribdelete1` 清掉不需要的屬性，輸出至 `prt_velocities`。左側是目前截圖可見的粒子環繞效果。
-
-## 待確認
-
-- `age` 分支的實際映射範圍沒有完整顯示，待確認。
