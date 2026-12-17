@@ -79,7 +79,7 @@ verified_on: 2026-12-18
 
 ![VDB Advect Points 讓表面曲線沿 vel 場往內移動](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-47-34.png)
 
-`vdbadvectpoints1` 接收曲線與 `vel_field`，使用 **Advection**，畫面顯示 Timestep `0.41`、Substeps `10`。它沿向內的速度場移動曲線點，讓原本在表面的線靠近身體中心。此節點對當前輸入做位移；只憑這張圖不能判定它本身有逐幀回饋模擬。
+`vdbadvectpoints1` 接收曲線與 `vel_field`，使用 **Advection**，畫面顯示 Timestep `0.41`、Substeps `10`。這個專案的輸入場只輸出 `vel`，所以 Velocity VDB 欄位雖留空，曲線仍沿這個向內的場移動，從角色表面靠近身體中心。
 
 ### 10｜平滑、重取樣並取得曲線方向
 
@@ -101,11 +101,11 @@ verified_on: 2026-12-18
 
 `attribvop1` 以時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，經 [Fit Range](../../vop/fit-range.md) 後與 `0.01` 比較；條件成立時，畫面中的 Snippet 執行 `removepoint(0, @ptnum)`。用途是把均勻散點打散成不規則的發射分布；Noise 的其他參數未在圖中完整顯示。
 
-### 13｜保存靜止位置，送進 POP
+### 13｜保存 Noise 的原始取樣位置
 
 ![Rest SOP 位於發射點整理與 POP Network 之間](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-02-32.png)
 
-來源點經 `rest1` 後進入 `popnet`。`rest` 可保存一組供後續取樣參考的位置；這批截圖未顯示它在 POP 內的具體接法，所以下一步只記錄能看到的輸入與力場。
+來源點經 `rest1` 保存初始位置，再進入 `popnet`。後面 `pop_force` 內會用這個 `rest` 位置取樣 Noise：粒子移動時，Noise 不會因為目前的 `P` 改變而在粒子身上滑動。
 
 ### 14｜POP Force 讀入引導曲線
 
@@ -123,7 +123,7 @@ verified_on: 2026-12-18
 
 ![PC Open、PC Filter、Subtract、Cross 建立沿線和環繞方向](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-32-05.png)
 
-[PC Open](../../vop/pc-open.md) 查詢附近曲線點，[PC Filter](../../vop/pc-filter.md) 分別取篩選後的 `P` 和 `N`。`P_粒子 − P_曲線` 得到粒子相對曲線的偏移方向；正規化後與曲線切線 `N` 做 **Cross**，得到繞著曲線的切向方向。另一支直接用 `N` 作沿線前進方向。再加入 Turbulence Noise、以 `age` 控制的一段位移，將各分支相加並接到 `P`。Cross 只提供方向；粒子怎麼移動還取決於各分支的倍率與逐幀求值。
+[PC Open](../../vop/pc-open.md) 查詢附近曲線點，[PC Filter](../../vop/pc-filter.md) 分別取篩選後的 `P` 和 `N`。`P_粒子 − P_曲線` 得到粒子相對曲線的偏移方向；正規化後與曲線切線 `N` 做 **Cross**，得到繞著曲線的切向方向。另一支直接用 `N` 作沿線前進方向。圖中的 `Bind rest → Turbulence Noise.pos` 讓每個粒子固定以自己的原始位置取樣 Noise，不因粒子移動而改變取樣位置。再以 `age` 控制一段位移，將各分支相加並接到 `P`。Cross 只提供方向；粒子怎麼移動還取決於各分支的倍率與逐幀求值。
 
 ### 17｜再加兩層 Curl Noise
 
@@ -139,6 +139,4 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ## 待確認
 
-- `rest1` 的屬性在 `pop_force` 內如何使用，以及 `age` 分支的實際映射範圍，這批畫面沒有完整顯示。
-- `vdbadvectpoints1` 的 Velocity VDB 欄位在截圖中看似空白；若要確認實際選到哪個 VDB，需要節點參數近照或 `.hip` 檔。
-- 本文依截圖解讀網路，尚未在 Houdini 重新執行；最終速度場、POP 動態與快取結果仍以原專案檔為準。
+- `age` 分支的實際映射範圍沒有完整顯示，待確認。
