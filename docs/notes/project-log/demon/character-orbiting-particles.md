@@ -4,7 +4,7 @@ note_id: demon-character-orbiting-particles
 category: project-log
 aliases: []
 tags: [Houdini, POP, 粒子]
-summary: 從角色表面建立引導曲線，再以曲線方向、環繞力與 Noise 驅動粒子。
+summary: 建立角色環繞粒子，將粒子轉成煙霧，再用煙霧場驅動另一批粒子。
 created: 2026-12-18
 updated: 2026-12-18
 status: 依截圖整理，細節待實測
@@ -16,12 +16,17 @@ sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/findshortestpath.html
   - https://www.sidefx.com/docs/houdini/nodes/sop/vdbadvectpoints.html
   - https://www.sidefx.com/docs/houdini/nodes/sop/trail.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/volumerasterizeattributes.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/pyrosolver.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/volumeanalysis.html
+  - https://www.sidefx.com/docs/houdini/nodes/dop/popadvectbyvolumes.html
+  - https://www.sidefx.com/docs/houdini/nodes/vop/minpos.html
 verified_on: 2026-12-18
 ---
 
 # 角色環繞粒子
 
-從角色表面做出貼身曲線，選取四肢作為發射區，再用 POP 讓粒子沿角色流動、繞著曲線旋轉。以下依這批截圖的順序整理；畫面沒有顯示的參數與模擬結果不推測。
+從角色表面做出貼身曲線，選取四肢作為發射區，再用 POP 讓粒子沿角色流動、繞著曲線旋轉。接著把這批粒子轉成煙霧，並用煙霧場帶動另一批粒子。以下依截圖順序記錄；尚未截到的後續步驟會再補上。
 
 ## 網路總覽
 
@@ -29,7 +34,7 @@ verified_on: 2026-12-18
 
 ![角色放大、中心線、環繞粒子及煙霧驅動的 SOP 網路總覽](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-30-42.png)
 
-網路由左至右標成「角色放大」「角色中心線」「角色環繞粒子」「利用粒子環繞煙霧」「利用環繞煙霧驅動粒子」。這篇聚焦**角色中心線與環繞粒子**，最後一段的煙霧製作可接著看 [周圍環繞煙霧](surrounding-smoke.md)。
+網路由左至右標成「角色放大」「角色中心線」「角色環繞粒子」「利用粒子環繞煙霧」「利用環繞煙霧驅動粒子」。這篇依序記錄後四段的串接；另外一套獨立的煙霧做法見 [周圍環繞煙霧](surrounding-smoke.md)。
 
 ## 建立貼身的引導曲線
 
@@ -138,3 +143,91 @@ verified_on: 2026-12-18
 ![Point Deform、Trail 和 Attribute Delete 整理動畫粒子輸出](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-35-17.png)
 
 POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，讓粒子隨角色動作變形。`trail1` 設為 **Compute Velocity**，勾選 **Match by Attribute**，以 `id` 對應不同幀的同一粒子，再計算速度；`attribdelete1` 清掉不需要的屬性，輸出至 `prt_velocities`。左側是目前截圖可見的粒子環繞效果。
+
+## 由環繞粒子產生煙霧
+
+### 19｜接入環繞粒子輸出
+
+![將前段角色環繞粒子輸出接到煙霧製作網路](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-02-12.png)
+
+`object_merge7` 讀入前段的 `OUT_PRT_velocities`，作為這一段煙霧的來源。圖中同時標出煙霧來源、Pyro 以及右邊另一批受煙霧驅動的粒子，方便對照整條製作線。
+
+### 20｜用粒子顏色建立密度
+
+![set_density Wrangle 將粒子 Cd.x 寫入 density](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-02-23.png)
+
+`set_density` 在 **Run Over: Points** 中執行 `@density = @Cd.x;`，把粒子顏色的紅色分量轉成 `density`，供下一步體積化。左邊可見來源粒子集中在角色四肢周圍。
+
+### 21｜分別轉出密度與速度體積
+
+![兩個 Volume Rasterize Attributes 分別輸出 density 與 v](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-04-25.png)
+
+兩個 [Volume Rasterize Attributes](../../sop/volume-rasterize-attributes.md) 分別把點上的 `density` 和 `v` 轉成 VDB，Voxel Size 都是 `0.035`；`density` 的 Particle Scale 為 `0.04`，`v` 為 `0.05`。把 `v` 的取樣範圍設得稍寬，是要讓密度所在區域能讀到速度。兩支都啟用 Velocity Blur，再由 `merge1` 合併送入 Pyro。
+
+### 22｜以動畫角色建立碰撞場
+
+![VDB from Polygons 將動畫角色轉成 collision SDF 和 v](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-06-19.png)
+
+動畫角色經 `trail2` 後進入 `vdbfrompolygons2`，產生名為 `collision` 的 SDF，並將表面 `point.v` 建成向量 VDB `v`。Voxel Size 為 `0.035`，Exterior Band 為 `0.175`（約 5 個 voxel），且啟用 Fill Interior。外側距離場與 `v` 的覆蓋帶因此較寬；**碰撞表面的 0 值位置並沒有被往外推**。這條支線接到 Pyro Solver 的碰撞輸入。
+
+### 23｜以密度和速度模擬煙霧
+
+![Pyro Solver 的碰撞、來源、形狀與輸出設定](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-08-40.png)
+
+`pyrosolver1` 從第 `30` 幀開始、Voxel Size 為 `0.035`。來源設定把 `density` 加進同名場，並把 `v` 以 Source Scale `0.2` 加進 `vel`；碰撞欄使用 `collision` SDF 和 `v`。畫面還顯示 Density Dissipation `0.2`、Turbulence `0.25`；輸出勾選 `density` 與 `vel`。煙霧結果由 `ch_smoke` 快取，後續可讀取 `out_vel`。
+
+### 24｜從煙霧密度取得梯度
+
+![Volume Analysis 對煙霧 density 執行 Gradient 分析](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-09-35.png)
+
+`volumeanalysis1` 以 `@name=density` 選取快取後的密度場，Analysis 設為 **Gradient**，求出密度往增加方向變化最快的向量，輸出到 `Out_Gradient`。這裡使用的是 Pyro 輸出的 Houdini Volume；截圖中的 **Convert to VDB** 未勾選。
+
+## 用煙霧場驅動另一批粒子
+
+### 25｜在角色表面散佈新來源點
+
+![scatter2 在角色表面產生大量點作為第二批粒子來源](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-24-21.png)
+
+另一條線從 `geo_rest` 讀入角色，經 `group2`、`blast3` 後用 [Scatter](../../sop/scatter.md) 建立點。畫面中的 **Force Total Count** 為 `820000`，這是散點設定值；後面仍會依遮罩刪去部分點。
+
+### 26｜放置中心參考點
+
+![Add SOP 在角色身體中央放置單一參考點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-24-46.png)
+
+`add1` 建立單一參考點，放在角色身體中央附近。它接到下一個 [Attribute VOP](../../sop/attribute-vop.md) 的另一個輸入，供每個來源點計算與中心的距離。
+
+### 27｜觀察遮罩隨時間往內推進
+
+![attribvop2 的第 1 幀和第 175 幀結果對比](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-28-18.png)
+
+`attribvop2` 整理散點的保留範圍。對照圖中第 `1` 幀與第 `175` 幀，可見保留的點逐漸沿四肢擴展；畫面右側露出一個 `offset` 參數，值為 `-1.4`。這一步的 Noise 與距離遮罩連線見下一張。
+
+### 28｜Noise 乘上由外往內的距離遮罩
+
+![attribvop2 內部的 Noise、中心距離、Fit 與刪點網路](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-29-48.png)
+
+上方以位置與時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，再經 [Fit Range](../../vop/fit-range.md) 調整。下方用 `importpoint1` 讀取第 `1` 號中心參考點的 `P`，以 `distance1` 計算每個來源點離中心的距離；經 `add1`、`fit2` 後形成由遠到近的遮罩。兩支相乘，與 `0.01` 比較；條件成立時 Snippet 執行 `removepoint(0, @ptnum)`。因此畫面的亮點／保留範圍可隨時間向角色中心推進；`fit2` 目前使用預設參數，這裡不記成自訂數值。
+
+### 29｜保存原始位置並帶回角色動畫
+
+![Rest、Point Deform、Trail 與 Attribute Transfer 把角色速度交給新粒子](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-29-50.png)
+
+篩選後的點先經 `rest2` 保存原始位置，再以 `pointdeform2` 跟隨動畫角色。另一條動畫角色支線經 `trail3`，由 `attribtransfer1` 將 `v` 傳給點，讓粒子起始運動帶有角色本身的動態。整理後送入 `popnet1`。
+
+### 30｜先受煙霧速度驅動，再受密度梯度影響
+
+![POP Advect by Volumes 讀取煙霧 vel 與 density 梯度](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-38-05.png)
+
+在 `popnet1` 中，第一個 `POP Advect by Volumes` 從 `out_vel` 讀取 `vel`，Velocity Scale `0.8`、Velocity Blend `0.7`；第二個從 `Out_Gradient` 讀取名為 `density` 的梯度場，Velocity Scale `0.025`、Velocity Blend `0.2`。兩者都設為 **Update Velocity**，依序將煙霧流動與密度變化方向混入粒子速度。
+
+### 31｜提供動畫角色給回拉節點
+
+![move_back_to_geo_ 的 Geometry VOP 第一輸入指向 geo_anim](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-38-50.png)
+
+兩個 Advect 節點之後接 `move_back_to_geo_`。它的 **Input 1** 設為動畫角色的 `geo_anim`，供內部節點尋找角色表面；當粒子被煙霧帶得太遠時，可逐步把它拉回角色周圍。
+
+### 32｜按離角色表面的距離逐步拉回
+
+![Minimum Position、Distance、Fit Range 和 Mix 控制粒子回拉](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-48-28.png)
+
+`minpos1` 找到動畫角色表面上離目前粒子最近的位置；`distance1` 計算粒子到該位置的距離。[Fit Range](../../vop/fit-range.md) 將距離 `0–4` 映射為 Mix 權重 `0–0.1`。`mix1` 在原本的 `P` 與最近的表面位置間插值，輸出新的 `P`：離角色越遠，回拉比例越大；距離達 `4` 以上時，單次混合比例最多為 `0.1`。這張圖顯示的是一次求值的回拉權重，實際軌跡仍由 POP 逐幀模擬決定。
