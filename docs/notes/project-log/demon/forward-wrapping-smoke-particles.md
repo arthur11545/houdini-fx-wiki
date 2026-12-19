@@ -161,13 +161,13 @@ POP 之後用 Attribute Delete 的 **Delete Non Selected** 保留 `v`、`curveu_
 
 ![push1 依 curveu_id 查詢曲線，以 age、Worley Noise 與 curveu 控制位置混合](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_22-14-11.png)
 
-`push1` 用 Find Attribute Value 找到相同 `curveu_id` 的曲線編號，搭配 [XYZ Distance](../../vop/xyz-distance.md) 的參數位置，由 [Primitive UV](../../vop/primitive-uv.md) 讀取參考 `P`。多層 Mix 以 `age`、Worley Noise 與 `curveu` 控制粒子向曲線靠攏的程度，形成粗細不均、前段集中而尾端較散的束狀分布。
+`push1` 用 [Find Attribute Value](../../vop/find-attribute-value.md) 找到相同 `curveu_id` 的曲線編號，搭配 [XYZ Distance](../../vop/xyz-distance.md) 的參數位置，由 [Primitive UV](../../vop/primitive-uv.md) 讀取參考 `P`。多層 Mix 以 `age`、[Worley Noise](../../vop/worley-noise.md) 與 `curveu` 控制粒子向曲線靠攏的程度，形成粗細不均、前段集中而尾端較散的束狀分布。
 
 ### 22｜保存 Worley 的分束識別
 
 ![以 worley_seed 顯示粒子分束，供後續旋轉差異使用](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_22-14-37.png)
 
-Worley Noise 的 seed 輸出存為 `worley_seed`，保留各個細束的識別。圖中的顏色用來查看分束結果，後面再用這個值讓不同束產生不同的旋轉量。
+[Worley Noise](../../vop/worley-noise.md) 的 seed 輸出存為 `worley_seed`，保留各個細束的識別。圖中的顏色用來查看分束結果，後面再用這個值讓不同束產生不同的旋轉量。
 
 ### 23｜讓細束繞著曲線纏繞
 
