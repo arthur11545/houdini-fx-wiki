@@ -6,7 +6,7 @@ aliases: []
 tags: [Houdini, POP, 粒子]
 summary: 建立角色環繞粒子，將粒子轉成煙霧，再用煙霧場驅動另一批粒子。
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 status: 依截圖整理，細節待實測
 favorite: false
 sources:
@@ -21,7 +21,9 @@ sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/volumeanalysis.html
   - https://www.sidefx.com/docs/houdini/nodes/dop/popadvectbyvolumes.html
   - https://www.sidefx.com/docs/houdini/nodes/vop/minpos.html
-verified_on: 2026-12-18
+  - https://www.sidefx.com/docs/houdini/nodes/vop/aaflownoise.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/rest.html
+verified_on: 2026-12-19
 ---
 
 # 角色環繞粒子
@@ -231,3 +233,29 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 ![Minimum Position、Distance、Fit Range 和 Mix 控制粒子回拉](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-48-28.png)
 
 `minpos1` 找到動畫角色表面上離目前粒子最近的位置；`distance1` 計算粒子到該位置的距離。[Fit Range](../../vop/fit-range.md) 將距離 `0–4` 映射為 Mix 權重 `0–0.1`。`mix1` 在原本的 `P` 與最近的表面位置間插值，輸出新的 `P`：離角色越遠，回拉比例越大；距離達 `4` 以上時，單次混合比例最多為 `0.1`。這張圖顯示的是一次求值的回拉權重，實際軌跡仍由 POP 逐幀模擬決定。
+
+## 整理粒子形狀與輸出
+
+### 33｜從粒子快取接續調整形狀
+
+![ch_prt_final 快取後的 push_out 主線與第 175 幀粒子效果](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-33-23.png)
+
+`popnet1` 的結果先經 `attribdelete2`、`ch_prt_final` 快取，再交給 `push_out` [Attribute VOP](../../sop/attribute-vop.md)。畫面是第 `175` 幀，`push_out` 顯示 Strength `3.41188`、Noise `0.698`；左側可見被推成一團的粒子形狀。這條主線接著進入 `remove` 篩點與輸出整理。
+
+### 34｜以中心方向和 Noise 向外推散
+
+![push_out 的 VOP 將中心放射方向與 Anti-Aliased Flow Noise 相加](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-34-34.png)
+
+`push_out` 先用目前 `P` 減去參考位置 `(0, 3, 0)`，正規化後取得**相對中心向外**的方向，再用 `(1, 0.3, 1)` 降低垂直分量。另一支以位置與時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，加入不規則位移。兩支位移合成後加回原本的 `P`；此專案用 Strength 控制向外推散的幅度，Noise 讓邊緣不會整齊地一起移動。
+
+### 35｜用固定位置的 Noise 刪出破碎輪廓
+
+![remove VOP 以 rest 取樣 Flow Noise 並透過 Compare 刪點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-35-31.png)
+
+`remove` 讀取粒子的 `rest` 作為 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md) 的取樣位置，再將結果送進 `Add`、`Compare`。畫面標示判斷為 **`> 0`**；條件成立時 Snippet 執行 `removepoint(0, @ptnum)`，刪去對應點，讓粒子團產生不規則的空洞與邊緣。使用 `rest` 可讓 Noise 圖案跟著原始粒子位置，不因當前 `P` 的推拉而滑動。
+
+### 36｜清理屬性、調整尺寸與預覽顏色
+
+![輸出前的 Attribute Delete、pscale、Transform、Color 與 preview Wrangle](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-37-54.png)
+
+刪點後依序經 `attribdelete3` 清理屬性、`set_pscale` 設定點尺寸、`transform2` 將前面放大的製作比例調回輸出比例，再由 `color2` 整理顏色，輸出到 `OUT_PRT`。截圖沒有顯示刪除的屬性名稱、`pscale` 值與縮放倍率，這裡不補造數字。`OUT_PRT` 後面的 `preview` [Attribute Wrangle](../../sop/attribute-wrangle.md) 只供檢視：畫面中 `@Cd *= ch("Cd_mult");` 將顏色乘以 `15`，`@Alpha = ch("alpha");` 設為 `0.0583`。左側橘色畫面是這個預覽效果，不會回寫到前面的 `OUT_PRT`。
