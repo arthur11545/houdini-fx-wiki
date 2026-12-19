@@ -6,7 +6,7 @@ aliases: []
 tags: [Houdini, 專案]
 summary: Demon 專案成品與效果製作紀錄。
 created: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-20
 status: 整理中
 favorite: false
 sources: []
