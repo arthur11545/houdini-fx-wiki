@@ -60,7 +60,7 @@
   const vectorRow=(name,vals,kind,color)=>'<div class="mx-rowhead" style="color:'+color+'">'+name+'</div>'+vals.map((v,i)=>input(name+" "+"XYZ"[i],v,kind,i)).join("");
   const head='<div></div><div class="mx-heading">X</div><div class="mx-heading">Y</div><div class="mx-heading">Z</div>';
   const view=(value)=>'<label class="mx-control">座標視角<select data-view>'+["3D","XY","XZ","YZ"].map(v=>'<option '+(v===value?'selected':'')+'>'+v+'</option>').join("")+'</select></label>';
-  const figure=(name)=>'<figure><div data-plot="'+name+'"></div><figcaption data-caption="'+name+'"></figcaption></figure>';
+  const figure=(name,showScalar=false)=>'<figure>'+(showScalar?'<div class="mx-scalar"><strong data-scalar-value></strong><span data-scalar-detail></span></div>':'')+'<div data-plot="'+name+'"></div><figcaption data-caption="'+name+'"></figcaption></figure>';
   const legend=(items)=>'<div class="mx-legend">'+items.map(i=>'<span><i style="--swatch:'+i[1]+'"></i>'+esc(i[0])+'</span>').join("")+'</div>';
   const result='<div class="mx-result" aria-live="polite"><div data-result-label>運算結果</div><strong data-result></strong><div class="mx-detail" data-detail></div></div><div class="mx-alert" data-alert role="status"></div>';
   function mount(root){
@@ -80,8 +80,8 @@
       body+='<div class="mx-actions"><button type="button" data-preset="reset">重設</button><button type="button" data-preset="swap">交換 A / B</button>'+(type!=="vector"?'<button type="button" data-preset="parallel">同向</button><button type="button" data-preset="orthogonal">垂直</button><button type="button" data-preset="opposite">反向</button>':'')+'</div>';
     }
     root.innerHTML=body+'<div class="mx-controls">'+controls+'</div>'+result+
-      '<div class="mx-plots '+(matrix?'':'mx-single')+'">'+figure("before")+(matrix?figure("after"):"")+'</div>'+
-      legend(matrix?[["原始向量",colors.a],["轉換後",colors.r],["新 X",colors.x],["新 Y",colors.y],["新 Z",colors.z]]:[["A",colors.a],["B",colors.b],[type==="dot"?"A 投影到 B":"運算結果",colors.r]]);
+      '<div class="mx-plots '+(matrix?'':'mx-single')+'">'+figure("before",type==="dot")+(matrix?figure("after"):"")+'</div>'+
+      legend(matrix?[["原始向量",colors.a],["轉換後",colors.r],["新 X",colors.x],["新 Y",colors.y],["新 Z",colors.z]]:[["A",colors.a],["B",colors.b],[type==="dot"?"投影輔助線（非 Dot 結果）":"運算結果",colors.r]]);
     const q=s=>root.querySelector(s), qa=s=>Array.from(root.querySelectorAll(s));
     const get=kind=>qa('[data-kind="'+kind+'"]').map(e=>e.valueAsNumber);
     const put=(kind,values)=>qa('[data-kind="'+kind+'"]').forEach((e,i)=>e.value=String(Number(values[i].toPrecision(12))));
@@ -105,7 +105,10 @@
       if(type==="dot"){
         const d=dot(A,B),theta=angle(A,B);
         r=len(B)?mul(B,d/dot(B,B)):zero;
-        output("Dot Product（純量）",fmt(d),"夾角："+(theta===null?"未定義":fmt(theta)+"°")+"　｜　Normalize 後 Dot："+(theta===null?"未定義":fmt(d/len(A)/len(B)))+"　｜　A 在 B 方向上的投影長度："+(len(B)?fmt(d/len(B)):"未定義"));
+        const component=len(B)?d/len(B):null;
+        output("Dot Product（純量）",fmt(d),"夾角："+(theta===null?"未定義":fmt(theta)+"°")+"　｜　Normalize 後 Dot："+(theta===null?"未定義":fmt(d/len(A)/len(B)))+"　｜　A 沿 B 的有向分量："+(component===null?"未定義":fmt(component)));
+        q("[data-scalar-value]").textContent="運算結果：A · B = "+fmt(d)+"（純量）";
+        q("[data-scalar-detail]").textContent=component===null?"B 為零向量，沒有投影方向。":"紫色箭頭表示投影；"+fmt(component)+" × |B| "+fmt(len(B))+" = "+fmt(d)+"。";
         segments=len(B)?[[A,r,colors.r]]:[];
         label="投影";
       }else if(type==="cross"){

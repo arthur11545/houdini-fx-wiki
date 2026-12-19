@@ -6,7 +6,7 @@ aliases: [dot, 點積, 內積, 夾角, 投影]
 tags: [Math, Houdini, VOP]
 summary: 透過純量結果判斷兩個方向的相似程度及投影。
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 status: 官方文件已核對・圖解為概念示意
 verified_on: 2026-12-19
 favorite: false
@@ -27,7 +27,7 @@ A · B = Ax × Bx + Ay × By + Az × Bz
 
 ## 互動圖解
 
-改變 A、B，觀察 Dot、夾角，以及 A 投影到 B 的位置。角度由完整的三維向量計算，不是螢幕上投影後的夾角。
+改變 A、B，觀察圖中的純量 Dot 結果。紫色箭頭只是 A 在 B 方向上的投影，並非 Dot 輸出的向量。
 
 <div class="fx-math-lab" data-lab="dot">
   <p>互動示意需要啟用 JavaScript；下方筆記仍可正常閱讀。</p>

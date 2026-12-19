@@ -19,6 +19,9 @@
 .fx-math-lab .mx-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}
 .fx-math-lab .mx-plots.mx-single{grid-template-columns:1fr}
 .fx-math-lab figure{margin:0;min-width:0;border:1px solid var(--mx-line);border-radius:8px;padding:.3rem;overflow:hidden;background:var(--md-code-bg-color)}
+.fx-math-lab .mx-scalar{display:grid;gap:.1rem;margin:.1rem 0 .35rem;padding:.35rem .5rem;border-left:3px solid var(--md-accent-fg-color);background:var(--md-default-bg-color);border-radius:4px;font-variant-numeric:tabular-nums}
+.fx-math-lab .mx-scalar strong{font-size:.8rem;color:var(--md-default-fg-color)}
+.fx-math-lab .mx-scalar span{font-size:.65rem;color:var(--md-default-fg-color--light)}
 .fx-math-lab figure svg{width:100%;height:auto;display:block;max-height:340px;overflow:hidden}
 .fx-math-lab figcaption{text-align:center;font-size:.65rem;margin:.3rem 0;color:var(--md-default-fg-color--light);font-style:normal;max-width:none}
 .fx-math-lab .mx-legend{display:flex;flex-wrap:wrap;gap:.35rem .7rem;font-size:.65rem}
