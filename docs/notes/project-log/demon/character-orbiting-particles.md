@@ -44,19 +44,19 @@ verified_on: 2026-12-19
 
 ![角色網格經 Object Merge、Blast、Transform 和 Time Shift](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-32-05.png)
 
-`object_merge1` 讀入角色，經 `blast1` 篩選後由 `transform1` 將 **Uniform Scale 設為 3**。這條線另分出 `geo_rest` 與 `geo_anim`，供後面建立曲線及把粒子帶回動畫角色。
+`object_merge1` 讀入角色，經 `blast1` 篩選後由 `transform1` 放大製作。這條線另分出 `geo_rest` 與 `geo_anim`，供後面建立曲線及把粒子帶回動畫角色。
 
 ### 03｜將角色表面轉成 SDF
 
 ![VDB from Polygons 從角色表面建立 surface 距離場](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-32-36.png)
 
-`vdbfrompolygons1` 的 Voxel Size 為 `0.02`，啟用 Distance VDB `surface` 與 **Fill Interior**。這會把角色內部的 signed distance 值延伸到中心，供後面的梯度計算使用。這裡的 SDF 表面值是 `0`、內部為負值；它本身不是 `0–1` 的霧密度漸層。
+`vdbfrompolygons1` 將角色表面轉成 `surface` SDF，並以 **Fill Interior** 延伸內部距離值，供後面計算梯度。SDF 在表面為零、內部為負值。
 
 ### 04｜準備向量 VDB
 
 ![Convert VDB 將體素值類型改為 Vector Float](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-35-08.png)
 
-`convertvdb1` 保持輸出為 VDB，並把 VDB Type 改為 **Vector Float**、Precision 設為 **32-bit**。此時只是把 scalar 值轉成向量型別；真正的方向向量在後面的 `vel_field` 才計算出來。
+`convertvdb1` 將場轉為向量 VDB；真正的方向向量在後面的 `vel_field` 才計算出來。
 
 ### 05｜將輸出場命名為 vel
 
@@ -80,13 +80,13 @@ verified_on: 2026-12-19
 
 ![Find Shortest Path 從上背一個起點連向四肢四個終點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-46-31.png)
 
-`findshortestpath1` 以角色網格上的點作起終點：Start Points 顯示 `3725`，End Points 顯示 `2411 3255 6237 7081`。它沿網格邊找出從背部通往手腳的路徑；畫面也顯示 Point Number Attribute 為 `origpt`。這些點號屬於此版網格，改動拓樸後需重查。
+`findshortestpath1` 從背部的起點沿網格邊尋找通往四肢的路徑，作為粒子運動的引導曲線。
 
 ### 09｜把路徑推向身體內部
 
 ![VDB Advect Points 讓表面曲線沿 vel 場往內移動](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-47-34.png)
 
-`vdbadvectpoints1` 的第二個 input 接 `vel_field`，使用 **Advection**；畫面顯示 Timestep `0.41`、Substeps `10`。這個輸入只有一個向量 VDB `vel`，Velocity VDB 選取欄位可以留空，曲線仍會沿場往角色內部移動。已用 Houdini 21.0.440 的單場測試確認：留空與填 `@name=vel` 的位移相同。
+`vdbadvectpoints1` 讀取 `vel_field`，讓引導曲線沿向內的速度場移動。第二個輸入只有 `vel` 這個向量 VDB 時，Velocity VDB 欄位留空仍可運作。
 
 ### 10｜平滑、重取樣並取得曲線方向
 
@@ -100,13 +100,13 @@ verified_on: 2026-12-19
 
 ![Scatter 在手腳的篩選區域產生發射點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-56-31.png)
 
-另一條線從角色 `geo_rest` 出發，經 `group1`、`blast2` 留下手腳區域，再用 [Scatter](../../sop/scatter.md) 產生來源點。畫面顯示 **Force Total Count 12500**；這是散點目標數，最終保留數量仍受後續刪點影響。
+另一條線從角色 `geo_rest` 出發，經 `group1`、`blast2` 留下手腳區域，再用 [Scatter](../../sop/scatter.md) 產生粒子來源點。
 
 ### 12｜用 Noise 打散來源點
 
 ![Attribute VOP 用 Anti-Aliased Flow Noise 與門檻刪去部分點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-59-06.png)
 
-`attribvop1` 以時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，經 [Fit Range](../../vop/fit-range.md) 後與 `0.01` 比較；條件成立時，畫面中的 Snippet 執行 `removepoint(0, @ptnum)`。用途是把均勻散點打散成不規則的發射分布；Noise 的其他參數未在圖中完整顯示。
+`attribvop1` 以時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，經 [Fit Range](../../vop/fit-range.md) 和門檻判斷後刪去部分點，把均勻散點打散成不規則的發射分布。
 
 ### 13｜保存 Noise 的原始取樣位置
 
@@ -132,13 +132,13 @@ verified_on: 2026-12-19
 
 [PC Open](../../vop/pc-open.md) 查詢附近曲線點，[PC Filter](../../vop/pc-filter.md) 分別取篩選後的 `P` 和 `N`。`P_粒子 − P_曲線` 得到粒子相對曲線的偏移方向；正規化後與曲線切線 `N` 做 **Cross**，得到繞著曲線的切向方向。另一支直接用 `N` 作沿線前進方向。圖中的 `Bind rest → Turbulence Noise.pos` 讓每個粒子固定以自己的原始位置取樣 Noise，不因粒子移動而改變取樣位置。
 
-下方用 `age` 控制一段反向位移，讓新生粒子起初不會飛得太遠；畫面註解標示 **`age` 超過 1 後不再限制**。最後將各分支相加並接到 `P`。Cross 只提供方向；粒子怎麼移動還取決於各分支的倍率與逐幀求值。
+下方用 `age` 控制新生粒子的位移，避免起初飛得太遠。最後將各分支合成，決定粒子如何沿曲線前進並環繞。
 
 ### 17｜再加兩層 Curl Noise
 
 ![兩組不同尺度的 Curl Noise 疊加到粒子運動](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-33-12.png)
 
-兩組 [Curl Noise](../../vop/curl-noise.md) 使用不同的空間與時間倍率，再加到前面的運動向量，打破規則環繞，讓肩膀、手臂及腿部周圍的粒子形成局部起伏。畫面可見兩支分別由 `P × 1`、`P × 2` 輸入；其餘看不清的 Noise 參數不在此記成固定值。
+兩組 [Curl Noise](../../vop/curl-noise.md) 以不同尺度疊加到運動方向，打破規則環繞，讓角色周圍的粒子形成局部起伏。
 
 ### 18｜跟隨動畫並計算輸出速度
 
@@ -164,19 +164,19 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![兩個 Volume Rasterize Attributes 分別輸出 density 與 v](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-04-25.png)
 
-兩個 [Volume Rasterize Attributes](../../sop/volume-rasterize-attributes.md) 分別把點上的 `density` 和 `v` 轉成 VDB，Voxel Size 都是 `0.035`；`density` 的 Particle Scale 為 `0.04`，`v` 為 `0.05`。把 `v` 的取樣範圍設得稍寬，是要讓密度所在區域能讀到速度。兩支都啟用 Velocity Blur，再由 `merge1` 合併送入 Pyro。
+兩個 [Volume Rasterize Attributes](../../sop/volume-rasterize-attributes.md) 分別把粒子的 `density` 與 `v` 轉成 VDB。速度場的覆蓋範圍略寬，讓煙霧來源能讀到粒子速度；兩支合併後送入 Pyro。
 
 ### 22｜以動畫角色建立碰撞場
 
 ![VDB from Polygons 將動畫角色轉成 collision SDF 和 v](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-06-19.png)
 
-動畫角色經 `trail2` 後進入 `vdbfrompolygons2`，產生名為 `collision` 的 SDF，並將表面 `point.v` 建成向量 VDB `v`。Voxel Size 為 `0.035`，Exterior Band 為 `0.175`（約 5 個 voxel），且啟用 Fill Interior。外側距離場與 `v` 的覆蓋帶因此較寬；**碰撞表面的 0 值位置並沒有被往外推**。這條支線接到 Pyro Solver 的碰撞輸入。
+動畫角色經 `trail2` 後進入 `vdbfrompolygons2`，產生 `collision` SDF 與表面速度場 `v`。Exterior Band 擴大場在表面外的覆蓋範圍，讓煙霧更早讀到角色運動；碰撞表面本身不會因此外移。這條支線接到 Pyro Solver 的碰撞輸入。
 
 ### 23｜以密度和速度模擬煙霧
 
 ![Pyro Solver 的碰撞、來源、形狀與輸出設定](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-08-40.png)
 
-`pyrosolver1` 從第 `30` 幀開始、Voxel Size 為 `0.035`。來源設定把 `density` 加進同名場，並把 `v` 以 Source Scale `0.2` 加進 `vel`；碰撞欄使用 `collision` SDF 和 `v`。畫面還顯示 Density Dissipation `0.2`、Turbulence `0.25`；輸出勾選 `density` 與 `vel`。煙霧結果由 `ch_smoke` 快取，後續可讀取 `out_vel`。
+`pyrosolver1` 讀取粒子提供的 `density` 和 `v`，以及角色提供的 `collision` 與碰撞速度，模擬跟隨角色運動的煙霧。結果由 `ch_smoke` 快取，後續從 `out_vel` 取得煙霧速度。
 
 ### 24｜從煙霧密度取得梯度
 
@@ -190,7 +190,7 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![scatter2 在角色表面產生大量點作為第二批粒子來源](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-24-21.png)
 
-另一條線從 `geo_rest` 讀入角色，經 `group2`、`blast3` 後用 [Scatter](../../sop/scatter.md) 建立點。畫面中的 **Force Total Count** 為 `820000`，這是散點設定值；後面仍會依遮罩刪去部分點。
+另一條線從 `geo_rest` 讀入角色，經 `group2`、`blast3` 後用 [Scatter](../../sop/scatter.md) 建立第二批粒子來源點；後面再依遮罩刪去部分點。
 
 ### 26｜放置中心參考點
 
@@ -202,13 +202,13 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![attribvop2 的第 1 幀和第 175 幀結果對比](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-28-18.png)
 
-`attribvop2` 整理散點的保留範圍。對照圖中第 `1` 幀與第 `175` 幀，可見保留的點逐漸沿四肢擴展；畫面右側露出一個 `offset` 參數，值為 `-1.4`。這一步的 Noise 與距離遮罩連線見下一張。
+`attribvop2` 控制散點的保留範圍。對照兩個時間點，可見保留的點逐漸沿四肢擴展；Noise 與距離遮罩的連線見下一張。
 
 ### 28｜Noise 乘上由外往內的距離遮罩
 
 ![attribvop2 內部的 Noise、中心距離、Fit 與刪點網路](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-29-48.png)
 
-上方以位置與時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，再經 [Fit Range](../../vop/fit-range.md) 調整。下方用 `importpoint1` 讀取第 `1` 號中心參考點的 `P`，以 `distance1` 計算每個來源點離中心的距離；經 `add1`、`fit2` 後形成由遠到近的遮罩。兩支相乘，與 `0.01` 比較；條件成立時 Snippet 執行 `removepoint(0, @ptnum)`。因此畫面的亮點／保留範圍可隨時間向角色中心推進；`fit2` 目前使用預設參數，這裡不記成自訂數值。
+上方以位置與時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)；下方計算來源點到中心參考點的距離，形成由遠到近的遮罩。兩者結合後刪去不符合條件的點，讓保留範圍隨時間向角色中心推進。
 
 ### 29｜保存原始位置並帶回角色動畫
 
@@ -220,7 +220,7 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![POP Advect by Volumes 讀取煙霧 vel 與 density 梯度](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-38-05.png)
 
-在 `popnet1` 中，第一個 `POP Advect by Volumes` 從 `out_vel` 讀取 `vel`，Velocity Scale `0.8`、Velocity Blend `0.7`；第二個從 `Out_Gradient` 讀取名為 `density` 的梯度場，Velocity Scale `0.025`、Velocity Blend `0.2`。兩者都設為 **Update Velocity**，依序將煙霧流動與密度變化方向混入粒子速度。
+在 `popnet1` 中，第一個 `POP Advect by Volumes` 用煙霧 `vel` 帶動粒子；第二個讀取煙霧密度梯度，讓粒子朝煙霧較密的區域聚集。兩者依序影響粒子速度。
 
 ### 31｜提供動畫角色給回拉節點
 
@@ -232,7 +232,7 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![Minimum Position、Distance、Fit Range 和 Mix 控制粒子回拉](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-48-28.png)
 
-`minpos1` 找到動畫角色表面上離目前粒子最近的位置；`distance1` 計算粒子到該位置的距離。[Fit Range](../../vop/fit-range.md) 將距離 `0–4` 映射為 Mix 權重 `0–0.1`。`mix1` 在原本的 `P` 與最近的表面位置間插值，輸出新的 `P`：離角色越遠，回拉比例越大；距離達 `4` 以上時，單次混合比例最多為 `0.1`。這張圖顯示的是一次求值的回拉權重，實際軌跡仍由 POP 逐幀模擬決定。
+`minpos1` 找到角色表面離粒子最近的位置；`distance1` 算出距離，再由 [Fit Range](../../vop/fit-range.md) 控制 `mix1` 的回拉比例。粒子離角色越遠，就越朝表面位置移動。
 
 ## 整理粒子形狀與輸出
 
@@ -240,22 +240,22 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![ch_prt_final 快取後的 push_out 主線與第 175 幀粒子效果](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-33-23.png)
 
-`popnet1` 的結果先經 `attribdelete2`、`ch_prt_final` 快取，再交給 `push_out` [Attribute VOP](../../sop/attribute-vop.md)。畫面是第 `175` 幀，`push_out` 顯示 Strength `3.41188`、Noise `0.698`；左側可見被推成一團的粒子形狀。這條主線接著進入 `remove` 篩點與輸出整理。
+`popnet1` 的結果經 `ch_prt_final` 快取後，進入 `push_out` [Attribute VOP](../../sop/attribute-vop.md) 向外推散，再由 `remove` 刪出不規則輪廓，最後整理輸出。
 
 ### 34｜以中心方向和 Noise 向外推散
 
 ![push_out 的 VOP 將中心放射方向與 Anti-Aliased Flow Noise 相加](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-34-34.png)
 
-`push_out` 先用目前 `P` 減去參考位置 `(0, 3, 0)`，正規化後取得**相對中心向外**的方向，再用 `(1, 0.3, 1)` 降低垂直分量。另一支以位置與時間驅動 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，加入不規則位移。兩支位移合成後加回原本的 `P`；此專案用 Strength 控制向外推散的幅度，Noise 讓邊緣不會整齊地一起移動。
+`push_out` 用目前 `P` 減去參考中心，取得向外方向，並壓低垂直位移；再疊加 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md) 打散推開的方向。合成後加回 `P`，讓粒子向外擴散並形成不規則邊緣。
 
 ### 35｜用固定位置的 Noise 刪出破碎輪廓
 
 ![remove VOP 以 rest 取樣 Flow Noise 並透過 Compare 刪點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-35-31.png)
 
-`remove` 讀取粒子的 `rest` 作為 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md) 的取樣位置，再將結果送進 `Add`、`Compare`。畫面標示判斷為 **`> 0`**；條件成立時 Snippet 執行 `removepoint(0, @ptnum)`，刪去對應點，讓粒子團產生不規則的空洞與邊緣。使用 `rest` 可讓 Noise 圖案跟著原始粒子位置，不因當前 `P` 的推拉而滑動。
+`remove` 用粒子的 `rest` 取樣 [Anti-Aliased Flow Noise](../../vop/anti-aliased-flow-noise.md)，依 Noise 結果刪去部分點，形成空洞與破碎邊緣。固定以原始位置取樣，可避免圖案隨粒子移動而滑動。
 
 ### 36｜清理屬性、調整尺寸與預覽顏色
 
 ![輸出前的 Attribute Delete、pscale、Transform、Color 與 preview Wrangle](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-19_14-37-54.png)
 
-刪點後依序經 `attribdelete3` 清理屬性、`set_pscale` 設定點尺寸、`transform2` 將前面放大的製作比例調回輸出比例，再由 `color2` 整理顏色，輸出到 `OUT_PRT`。截圖沒有顯示刪除的屬性名稱、`pscale` 值與縮放倍率，這裡不補造數字。`OUT_PRT` 後面的 `preview` [Attribute Wrangle](../../sop/attribute-wrangle.md) 只供檢視：畫面中 `@Cd *= ch("Cd_mult");` 將顏色乘以 `15`，`@Alpha = ch("alpha");` 設為 `0.0583`。左側橘色畫面是這個預覽效果，不會回寫到前面的 `OUT_PRT`。
+刪點後清理屬性、設定 `pscale`、恢復輸出比例並整理顏色，輸出到 `OUT_PRT`。後面的 `preview` [Attribute Wrangle](../../sop/attribute-wrangle.md) 只調整顯示用的顏色與透明度，方便檢查粒子效果。
