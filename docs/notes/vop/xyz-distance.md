@@ -7,7 +7,7 @@ aliases: [xyzdist, 最近表面距離]
 tags: [VOP, VEX, 最近點, 表面採樣]
 summary: 找到表面最近位置，取得距離、primitive 編號與參數座標。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・範例待實測
 verified_on: 2026-12-16
 favorite: true
@@ -30,15 +30,29 @@ sources:
 
 查找最近的 primitive，同時回傳該 primitive 內的參數座標。接著以 `primuv()` 讀取該位置的 `P` 或其他屬性。`xyzdist()` 本身不移動點。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | 項目 | 說明 |
 | --- | --- |
 | Input Geometry | 被查詢的幾何；VOP 可使用檔案或 `op:` 路徑 |
 | Position | 查詢位置，應與目標幾何處於相同座標空間 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
 | Distance | 到最近表面位置的距離 |
 | Primitive | 最近 primitive 編號；找不到時為 `-1` |
 | Primitive UV | primitive 的參數座標，並非貼圖 `uv` 屬性 |
+
+</div>
+</div>
 
 ## 參數說明
 

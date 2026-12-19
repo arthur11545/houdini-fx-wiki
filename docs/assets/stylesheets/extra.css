@@ -29,3 +29,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC
 .project-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 0; }
 .project-card span { display: block; padding: .8rem; }
 .project-video { display: block; width: 100%; max-height: 75vh; margin: 1rem 0 1.5rem; background: #111; }
+.io-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+.io-grid > div { min-width: 0; }
+.md-typeset .io-grid h2 { margin-top: .5rem; }
+.md-typeset .io-grid table { width: 100%; }
+@media (max-width: 960px) { .io-grid { grid-template-columns: 1fr; gap: .4rem; } }

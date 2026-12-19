@@ -7,7 +7,7 @@ aliases: [點平流, VDB 點位移]
 tags: [SOP, VDB, 速度場, 平流]
 summary: 沿 vector VDB 速度場移動點，亦可投射或約束在表面。
 created: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-19
 status: 官方文件已核對・單一速度場選取已實測
 verified_on: 2026-12-18
 favorite: false
@@ -29,7 +29,10 @@ sources:
 
 節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 Solver 的回饋流程中。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | Input | 內容 |
 | --- | --- |
@@ -37,7 +40,18 @@ sources:
 | 2 | vector-valued velocity VDB |
 | 3 | 投射用 closest-point VDB；依模式選用 |
 
-Output 通常是移動後的幾何；開啟 **Output Streamlines** 時可產生流線。
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| 幾何 | 移動後的點 |
+| 流線 | 開啟 **Output Streamlines** 時產生 |
+
+</div>
+</div>
 
 ## 參數說明
 

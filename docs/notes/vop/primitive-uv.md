@@ -7,7 +7,7 @@ aliases: [Primitive Attribute, primuv, 表面屬性採樣]
 tags: [VOP, VEX, 插值, 屬性]
 summary: 使用 primitive 編號與參數座標讀取表面屬性。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・範例待實測
 verified_on: 2026-12-16
 favorite: true
@@ -30,7 +30,10 @@ sources:
 
 `primuv()` 使用 primitive 固有的參數座標。讀取 point 或 vertex 屬性時，會依所在位置插值；這不是透過貼圖用的 `uv` 屬性查詢。若要以 `uv` 屬性採樣，應參考 `uvsample()`。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | Input | 用途 |
 | --- | --- |
@@ -39,7 +42,17 @@ sources:
 | prim_num | primitive 編號 |
 | uvw | 該 primitive 內的參數位置 |
 
-Output 為指定型別的屬性值。不存在的 primitive 或屬性會回傳 `0`，不能單靠零值判斷查詢成功。
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| value | 指定型別的屬性值；查不到 primitive 或屬性時可能回傳 `0`，不能單靠零值判斷成功與否 |
+
+</div>
+</div>
 
 ## 常用節點搭配
 

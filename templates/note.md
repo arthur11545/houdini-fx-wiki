@@ -30,9 +30,22 @@ sources: []
 
 區分官方文件、實測觀察及待確認推論。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
 
-說明輸入順序、資料型別、必要屬性及輸出。
+## Input
+
+說明輸入順序、資料型別與必要屬性。
+
+</div>
+<div markdown="1">
+
+## Output
+
+說明輸出的埠、幾何或屬性。未確認的項目標記「待確認」。
+
+</div>
+</div>
 
 ## 參數說明
 

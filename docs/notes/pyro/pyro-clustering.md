@@ -7,7 +7,7 @@ aliases: [Pyro Cluster, Smoke Cluster, 煙火分群]
 tags: [Pyro, DOP, Optimization, 分群]
 summary: 將分散來源拆成多個獨立容器，避免以單一巨大容器模擬。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・版本流程待確認
 verified_on: 2026-12-16
 favorite: false
@@ -30,9 +30,30 @@ sources:
 
 來源點先分群，各群對應獨立 fluid container。容器可重疊，但不交換 density 等模擬資料；視覺上的重疊不等於物理上的互通。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
 
-Input 是來源點及分群設定；中間有發射用 instance points 與控制容器位置的 cluster points；Output 是多個模擬容器及其匯出的 volumes。
+## Input
+
+| 項目 | 說明 |
+| --- | --- |
+| 來源點 | 待分群的發射來源 |
+| 分群設定 | 決定來源如何分配至各容器 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| 模擬容器 | 各群獨立的容器 |
+| volumes | 各容器匯出的體積資料 |
+
+製作過程會另外產生發射用的 instance points 與控制容器位置的 cluster points。
+
+</div>
+</div>
 
 ## 參數說明
 

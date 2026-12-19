@@ -7,7 +7,7 @@ aliases: [Point Cloud Filter, pcfilter, 點雲濾波]
 tags: [VOP, VEX, 點雲, 加權平均]
 summary: 對點雲查詢結果做距離加權濾波。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・範例待實測
 verified_on: 2026-12-16
 favorite: false
@@ -29,13 +29,27 @@ sources:
 
 靠近查詢中心的點權重較大，並非普通算術平均。官方給出的權重公式為 `w_i = 1-smooth(0, maxd*1.1, d_i)`，其中 `maxd` 是查詢結果中最遠點的距離。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | 項目 | 說明 |
 | --- | --- |
 | handle | PC Open 查詢結果 |
 | channel | 需要濾波的屬性，例如 `Cd` 或 `v` |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
 | value | 平滑後的屬性值，型別必須符合來源 |
+
+</div>
+</div>
 
 ## 參數說明
 

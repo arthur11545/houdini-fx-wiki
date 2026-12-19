@@ -7,7 +7,7 @@ aliases: [ROP 排程, 模擬批次]
 tags: [PDG, TOP, ROP, Cache]
 summary: 把既有 ROP 的 cook 或 render 工作接入 PDG 排程。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・流程待實測
 verified_on: 2026-12-16
 favorite: false
@@ -29,9 +29,27 @@ sources:
 
 可執行目前或外部 `.hip` 中的 ROP 節點／網路，依 frame 設定產生 work items。也可把多個 frames 合併成同一個 batch job，減少重複載入場景的成本。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
 
-Input 為上游 work items 與相依關係；Output 為執行 ROP 的工作項目，以及 PDG 辨識到的輸出檔案記錄。
+## Input
+
+| 項目 | 說明 |
+| --- | --- |
+| work items | 上游工作項目與相依關係 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| work items | 執行 ROP 的工作項目 |
+| 檔案記錄 | PDG 辨識到的輸出檔案 |
+
+</div>
+</div>
 
 ## 參數說明
 

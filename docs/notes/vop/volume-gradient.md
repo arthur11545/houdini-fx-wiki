@@ -7,7 +7,7 @@ aliases: [volumegradient, 體積梯度]
 tags: [VOP, VEX, VDB, 梯度, SDF]
 summary: 取得 scalar volume 數值增加最快的方向與變化率。
 created: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-19
 status: 官方文件已核對・圖解為概念示意
 verified_on: 2026-12-16
 favorite: true
@@ -38,14 +38,28 @@ sources:
 
 圖中以中心數值較高的 density volume 示意，因此 `P` 的梯度指向中心。若改用負內正外的 SDF，梯度方向則朝外。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | 項目 | 說明 |
 | --- | --- |
 | geometry | 體積來源 |
 | primnum / volumename | volume 的 primitive 編號或名稱 |
 | pos | 採樣位置 |
-| Output | 梯度 vector；無效輸入可能回傳零向量 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| 梯度 vector | 指向場值增加最快的方向；無效輸入可能回傳零向量 |
+
+</div>
+</div>
 
 ## 常用節點搭配
 

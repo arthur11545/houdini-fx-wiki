@@ -7,7 +7,7 @@ aliases: [Point Cloud Open, pcopen, 點雲搜尋]
 tags: [VOP, VEX, 點雲]
 summary: 依搜尋半徑與點數上限建立點雲查詢 handle。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・範例待實測
 verified_on: 2026-12-16
 favorite: false
@@ -30,7 +30,10 @@ sources:
 
 搜尋 `radius` 內最多 `maxpoints` 個最近點。回傳的是整數 handle，並非 point 編號陣列；可交給 PC Filter，或以 `pciterate()` 逐點讀取。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
+
+## Input
 
 | 輸入 / 參數 | 說明 |
 | --- | --- |
@@ -39,7 +42,18 @@ sources:
 | P | 查詢中心 |
 | radius | 搜尋半徑 |
 | maxpoints | 最多回傳的點數 |
-| handle（輸出） | 後續點雲操作使用的控制代碼 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| handle | 後續點雲操作使用的控制代碼 |
+
+</div>
+</div>
 
 ## 常用節點搭配
 

@@ -7,7 +7,7 @@ aliases: [參數變體, wedgeindex]
 tags: [PDG, TOP, 參數測試]
 summary: 產生帶有不同參數屬性的 work items，批次比較效果。
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 status: 官方文件已核對・流程待實測
 verified_on: 2026-12-16
 favorite: false
@@ -29,9 +29,26 @@ sources:
 
 Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點才執行作業。值可由範圍、清單或隨機方式產生。
 
-## Input / Output
+<div class="io-grid" markdown="1">
+<div markdown="1">
 
-可接受上游 work items；輸出帶有變體屬性的 work items，不是直接輸出 SOP 幾何。
+## Input
+
+| 項目 | 說明 |
+| --- | --- |
+| work items | 可接收上游工作項目 |
+
+</div>
+<div markdown="1">
+
+## Output
+
+| 項目 | 說明 |
+| --- | --- |
+| work items | 帶有變體屬性；不是 SOP 幾何 |
+
+</div>
+</div>
 
 ## 參數說明
 
