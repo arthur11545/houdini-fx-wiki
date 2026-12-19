@@ -138,7 +138,7 @@
     const plots=qa('[data-plot]');
     const canRotate=()=>q('[data-view]').value==="3D";
     const turn=(drag,x,y)=>{
-      camera.yaw+=(x-drag.x)*.012;
+      camera.yaw-=(x-drag.x)*.012;
       camera.pitch=Math.max(-1.45,Math.min(1.45,camera.pitch+(y-drag.y)*.012));
       drag.x=x;drag.y=y;render();
     };
