@@ -1,0 +1,28 @@
+/* Math interactives: scoped to standalone learning panels. */
+.fx-math-lab{--mx-red:#e07979;--mx-green:#39b69b;--mx-blue:#7199ec;--mx-gold:#e5aa48;--mx-purple:#aa83ea;--mx-line:var(--md-default-fg-color--lightest);margin:1.2rem 0;padding:.85rem;border:1px solid var(--mx-line);border-radius:12px;background:var(--md-default-bg-color);font-size:.78rem}
+.fx-math-lab *, .fx-math-lab *::before,.fx-math-lab *::after{box-sizing:border-box}
+.fx-math-lab .mx-grid{display:grid;gap:.4rem;grid-template-columns:minmax(2.6rem,.8fr) repeat(3,minmax(0,1fr));align-items:center;margin:.6rem 0}
+.fx-math-lab .mx-heading{font-weight:600;text-align:center;color:var(--md-default-fg-color--light)}
+.fx-math-lab .mx-rowhead{font-weight:650}
+.fx-math-lab input[type=number],.fx-math-lab select{border:1px solid var(--mx-line);border-radius:6px;background:var(--md-code-bg-color);color:var(--md-default-fg-color);width:100%;padding:.36rem .38rem;min-width:0;font:inherit;font-variant-numeric:tabular-nums}
+.fx-math-lab input[type=range]{width:100%;accent-color:var(--md-accent-fg-color)}
+.fx-math-lab input:focus,.fx-math-lab select:focus,.fx-math-lab button:focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:2px}
+.fx-math-lab input[aria-invalid=true]{border-color:var(--mx-red)}
+.fx-math-lab .mx-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin:.65rem 0}
+.fx-math-lab button{border:1px solid var(--mx-line);border-radius:7px;padding:.35rem .55rem;color:var(--md-default-fg-color);background:var(--md-code-bg-color);font:inherit;cursor:pointer}
+.fx-math-lab button:hover{border-color:var(--md-accent-fg-color)}
+.fx-math-lab .mx-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.5rem;align-items:end;margin:.6rem 0}
+.fx-math-lab label.mx-control{display:grid;gap:.22rem;color:var(--md-default-fg-color--light)}
+.fx-math-lab .mx-result{border-top:1px solid var(--mx-line);border-bottom:1px solid var(--mx-line);padding:.6rem 0;margin:.65rem 0;overflow-wrap:anywhere}
+.fx-math-lab .mx-result strong{display:block;font-size:1.17rem;font-variant-numeric:tabular-nums;color:var(--md-default-fg-color)}
+.fx-math-lab .mx-detail{margin:.25rem 0;color:var(--md-default-fg-color--light);line-height:1.6;font-variant-numeric:tabular-nums}
+.fx-math-lab .mx-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}
+.fx-math-lab .mx-plots.mx-single{grid-template-columns:1fr}
+.fx-math-lab figure{margin:0;min-width:0;border:1px solid var(--mx-line);border-radius:8px;padding:.3rem;overflow:hidden;background:var(--md-code-bg-color)}
+.fx-math-lab figure svg{width:100%;height:auto;display:block;max-height:340px;overflow:hidden}
+.fx-math-lab figcaption{text-align:center;font-size:.65rem;margin:.3rem 0;color:var(--md-default-fg-color--light);font-style:normal;max-width:none}
+.fx-math-lab .mx-legend{display:flex;flex-wrap:wrap;gap:.35rem .7rem;font-size:.65rem}
+.fx-math-lab .mx-legend span{display:inline-flex;align-items:center;gap:.3rem}
+.fx-math-lab .mx-legend i{height:3px;width:.7rem;border-radius:3px;background:var(--swatch)}
+.fx-math-lab .mx-alert{min-height:1em;color:var(--mx-red);font-size:.65rem}
+@media(max-width:560px){.fx-math-lab{padding:.55rem}.fx-math-lab .mx-plots{grid-template-columns:1fr}.fx-math-lab .mx-grid{gap:.25rem}.fx-math-lab .mx-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}

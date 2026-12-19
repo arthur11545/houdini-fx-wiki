@@ -61,6 +61,9 @@ markdown_extensions:
       alternate_style: true
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/math-lab.css
+extra_javascript:
+  - assets/javascripts/math-lab.js
 extra:
   generator: false
 copyright: 個人學習筆記 · 非 SideFX 官方文件 · 技術內容請搭配適用版本閱讀
