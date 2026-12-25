@@ -4,10 +4,10 @@ note_id: demon-forward-wrapping-smoke-particles
 category: project-log
 aliases: [前射粒子, 纏繞粒子]
 tags: [Houdini, POP, 粒子, 煙霧, 曲線]
-summary: 以曲線控制前射路徑，建立連續粒子束，再用收束、旋轉與 Noise 製作發光及漫反射兩組粒子。
+summary: 以曲線引導前射粒子，分出發光、漫反射與煙霧三層，再以 density 與曲線速度場驅動 Pyro。
 created: 2026-12-20
-updated: 2026-12-20
-status: 整理中・依作者截圖記錄，細節待實測
+updated: 2026-12-25
+status: 依作者截圖記錄・官方節點已核對，完整流程待實測
 favorite: false
 sources:
   - https://www.sidefx.com/docs/houdini/nodes/sop/resample.html
@@ -20,14 +20,18 @@ sources:
   - https://www.sidefx.com/docs/houdini/nodes/vop/findattribval.html
   - https://www.sidefx.com/docs/houdini/nodes/vop/worleynoise.html
   - https://www.sidefx.com/docs/houdini/nodes/vop/rotate.html
-verified_on: 2026-12-20
+  - https://www.sidefx.com/docs/houdini/nodes/sop/volumerasterizeattributes.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/volumevelocity.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/volumetrail.html
+  - https://www.sidefx.com/docs/houdini/nodes/sop/pyrosolver.html
+verified_on: 2026-12-25
 documentation_version: Houdini 22.0 線上文件
-tested_version: 待確認；本篇未重新執行 Houdini 實測
+tested_version: 作者截圖為 Houdini FX 21.0.440；本篇未重新執行 Houdini 實測
 ---
 
 # 前射纏繞煙霧粒子
 
-先用曲線固定前射路徑，再讓發射點沿線前進，留下連續粒子束。接著把粒子分束、向曲線收攏並繞軸旋轉，做出纏繞的發光與漫反射層。本篇持續整理中，目前記錄到兩組粒子的形狀處理；煙霧分支的細部流程後續再補。
+先用曲線固定前射路徑，再讓發射點沿線前進，留下連續粒子束。接著把粒子分束、向曲線收攏並繞軸旋轉，做出纏繞的發光與漫反射層。煙霧分支再沿用這組造型，將粒子密度與曲線速度轉成體積，交給 Pyro 產生流動與膨脹。
 
 ## 網路總覽
 
@@ -200,3 +204,87 @@ Color 設定橘色 `Cd`，Attribute Delete 保留 `Cd` 與 `v`，再輸出 `out_
 ![add_noise 以位置與時間取樣 Curl Noise，並以 age 控制振幅](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-20_01-07-43.png)
 
 漫反射分支另外加入 `add_noise`：位置與時間組成 [Curl Noise](../../vop/curl-noise.md) 的取樣座標，`curveu_id` 錯開 Offset，`age` 控制振幅，再把結果加回 `P`。粒子越老，擾動越強，讓外層逐漸鬆散、向周圍擴開。
+
+## 煙霧來源與粒子造型
+
+### 28｜從同一組曲線分出煙霧
+
+![煙霧分支由粒子造型與曲線速度兩路組成，再合併進 Pyro Solver](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-27-43.png)
+
+煙霧分成兩路：左側把粒子整理成 `density`，右側從引導曲線建立速度場。兩者經 Merge 送進 Pyro Solver，模擬後快取並輸出 `out_trail_volume`。
+
+### 29｜另存點數較少的煙霧來源
+
+![作者標註煙霧使用點數較少的 low 版粒子快取](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-29-11.png)
+
+煙霧沿用基礎粒子的發射方式，但另外建立點數較少的 `prt_src_volume_low`。粒子在這裡主要提供煙霧來源的形狀，不必維持發光與漫反射層的粒子密度。
+
+### 30｜沿用原本的引導曲線
+
+![煙霧來源與 Out_Curves 引導曲線的對應關係](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-30-07.png)
+
+煙霧的 Object Merge 仍讀取 `Out_Curves`，讓低密度粒子保留相同的路徑參考。曲線一方面供粒子收攏與旋轉，另一方面分出去建立速度場。
+
+### 31｜共用漫反射層的造型流程
+
+![煙霧與漫反射分支共用 Noise、收攏、擾動及旋轉設定](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-36-28.png)
+
+作者標註煙霧與漫反射分支使用相同的造型設定：先以 Noise 篩點，再向曲線收攏、加入擾動並繞線旋轉。煙霧因此延續粒子束的纏繞輪廓，之後才轉成體積。
+
+### 32｜先在點上計算 density
+
+`Set_density` 是 SOP 的 Point [Attribute VOP](../../sop/attribute-vop.md)。作者的內部截圖以 `age` 經 Fit 得到衰減，再將 `Cd` 的 X 分量經另一個 Fit 重映射，兩者相乘後寫出 float Point 屬性 `density`，並將結果送到 `Cd` 供檢視。低於門檻的點會被刪除，避免保留幾乎沒有密度的尾端。
+
+### 33｜把粒子密度轉成體積
+
+![Volume Rasterize Attributes 將 density 點屬性轉為煙霧來源體積](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-37-23.png)
+
+[Volume Rasterize Attributes](../../sop/volume-rasterize-attributes.md) 的 **Attributes** 設為 `density`，把點上的密度轉為 VDB。圖中也開啟 **Velocity Blur**，沿粒子的速度路徑分布取樣，讓移動來源在體積中更連續。
+
+## 用曲線建立煙霧速度場
+
+### 34｜以曲線切線的反向建立 v
+
+![set_v 在曲線點上以 N 的反向建立速度 v](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-37-34.png)
+
+`set_v` [Attribute Wrangle](../../sop/attribute-wrangle.md) 位於 SOP，**Run Over = Points**，輸入是帶有 vector Point 屬性 `N` 的引導曲線；這個 `N` 是前面 PolyFrame 寫入的切線。作者使用以下程式建立 vector Point 屬性 `v`：
+
+```vex
+@v = -@N;
+```
+
+這裡取切線反向作為來源速度，供下一步轉為體積。
+
+### 35｜將 v 轉成體積
+
+![第二個 Volume Rasterize Attributes 將曲線點的 v 轉為速度體積](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-37-53.png)
+
+另一個 [Volume Rasterize Attributes](../../sop/volume-rasterize-attributes.md) 將 **Attributes** 設為 `v`，把曲線點上的向量速度轉成 VDB。這一路提供運動方向，與左側控制煙量的 `density` 分開建立。
+
+### 36｜在速度場上加入 Curl Noise
+
+![Volume Velocity 在曲線速度體積上加入隨時間變化的 Curl Noise](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-38-53.png)
+
+Volume Velocity 開啟 **Add Curl Noise** 與 **Time Dependent**，在曲線速度上疊加隨時間變化的擾動，再以 `v_vel` 輸出。煙霧保留沿線流動的大方向，同時增加局部翻捲。
+
+### 37｜用流線檢查速度場
+
+![Volume Slice、Scatter 與 Volume Trail 顯示速度場中的流線](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-39-20.png)
+
+從速度場取 Volume Slice，在切片上 [Scatter](../../sop/scatter.md) 產生取樣點，再用 Volume Trail 畫出流線，檢查流向與旋渦。這條分支用於檢視；真正送進 Pyro 的是 `density` 與 `v_vel` 兩路體積。
+
+## 合併來源並進行 Pyro 模擬
+
+### 38｜把 density 與 v 對應到模擬欄位
+
+作者的 Pyro 設定截圖中，Merge 後的來源以 **Individual Volumes** 讀取，三個 sourcing 項目皆使用 **Add**：
+
+| Source Volume | Target Field | 作用 |
+| --- | --- | --- |
+| `density` | `density` | 持續補入煙霧密度。 |
+| `v` | `vel` | 將曲線速度場加入模擬速度。 |
+| `density` | `divergence` | 在有來源密度的位置加入膨脹。 |
+
+Shape 關閉 Buoyancy、Wind 與 Disturbance，開啟 Turbulence，並以 `density` 作為控制場。這組設定以曲線速度提供主要走向，再由局部擾動與膨脹把細束發展成煙帶。
+
+Output 勾選 `density`、`vel` 與 `Cd`，並啟用 **Convert to VDB** 和 **Use 16bit Float**，再經 File Cache 保存結果。
