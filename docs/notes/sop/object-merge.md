@@ -29,23 +29,6 @@ sources:
 
 每個 Object 欄位指定來源節點，再依 Transform 設定把資料放進目標座標空間。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 以 Object 路徑參數提供來源，通常不靠上游接線輸入。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 合併讀入的幾何與其屬性。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Object 指向來源 SOP 或物件。

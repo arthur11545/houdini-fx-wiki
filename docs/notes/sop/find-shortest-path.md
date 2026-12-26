@@ -29,23 +29,7 @@ sources:
 
 把連接邊視為可走的網路，依路徑成本選擇路線；開啟 Output Paths 時輸出 polygon curves。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：提供可行走連接邊的表面幾何。
-- 2：可選起終點參考幾何；接入後 Start／End Points 指向此輸入的點。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 找到的路徑曲線，以及依設定保留的來源幾何和路徑屬性。
-
-</div>
-</div>
+路徑沿來源幾何的連通邊行走；另接起終點參考幾何時，Start／End Points 改為選取該參考幾何的點。
 
 ## 使用重點
 

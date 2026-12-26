@@ -29,22 +29,7 @@ sources:
 
 依曲線長度及設定重建取樣。Curve U Attribute 可寫出對應原曲線的單位參數，供後面控制沿線變化。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要重取樣的曲線或可轉成多邊形曲線的幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 重取樣後的曲線；啟用時另有 Point `curveu` 等屬性。
-
-</div>
-</div>
+啟用 Curve U Attribute 時，會在重新取樣的點上建立 `curveu`。
 
 ## 使用重點
 

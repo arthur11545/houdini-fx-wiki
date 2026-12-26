@@ -29,22 +29,7 @@ sources:
 
 按 Style 從邊、曲面或 UV 推導局部方向。輸出向量已正規化，但要互相垂直仍須確認 Make Frame Orthogonal。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要建立局部方向的幾何；使用 UV Gradient 類型時還需要對應 UV。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 帶有啟用之 normal、tangent、bitangent 向量屬性的幾何。
-
-</div>
-</div>
+啟用後可建立 normal、tangent、bitangent 向量；UV Gradient 模式需要有效 UV。
 
 ## 使用重點
 

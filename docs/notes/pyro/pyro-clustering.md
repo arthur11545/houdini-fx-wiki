@@ -30,30 +30,7 @@ sources:
 
 來源點先分群，各群對應獨立 fluid container。容器可重疊，但不交換 density 等模擬資料；視覺上的重疊不等於物理上的互通。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-| 項目 | 說明 |
-| --- | --- |
-| 來源點 | 待分群的發射來源 |
-| 分群設定 | 決定來源如何分配至各容器 |
-
-</div>
-<div markdown="1">
-
-## Output
-
-| 項目 | 說明 |
-| --- | --- |
-| 模擬容器 | 各群獨立的容器 |
-| volumes | 各容器匯出的體積資料 |
-
-製作過程會另外產生發射用的 instance points 與控制容器位置的 cluster points。
-
-</div>
-</div>
+分群後各容器有自己的體積場；instance points 用於發射，cluster points 用於控制容器位置。
 
 ## 參數說明
 

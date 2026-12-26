@@ -29,29 +29,7 @@ sources:
 
 節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 Solver 的回饋流程中。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-| Input | 內容 |
-| --- | --- |
-| 1 | 待移動的點 |
-| 2 | vector-valued velocity VDB |
-| 3 | 投射用 closest-point VDB；依模式選用 |
-
-</div>
-<div markdown="1">
-
-## Output
-
-| 項目 | 說明 |
-| --- | --- |
-| 幾何 | 移動後的點 |
-| 流線 | 開啟 **Output Streamlines** 時產生 |
-
-</div>
-</div>
+將待移動點接到第一個端口、vector velocity VDB 接到第二個端口；表面投射／約束另需第三個端口的 closest-point vector VDB。啟用 Output Streamlines 可產生流線。
 
 ## 參數說明
 

@@ -29,23 +29,6 @@ sources:
 
 建立或編輯 USD Dome Light，使用整個環境方向上的光線；指定環境貼圖時，各方向亮度與顏色來自貼圖。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 可接入既有 USD Stage。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 包含建立或編輯後 Dome Light 的 USD Stage。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Texture File 指定環境貼圖。

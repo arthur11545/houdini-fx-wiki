@@ -29,23 +29,6 @@ sources:
 
 以平面位置和方向判定幾何位於哪一側，再依 Keep 設定裁切或保留。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要裁切的幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 裁切、分組或折線處理後的幾何，依模式而定。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Origin 與 Direction 定義裁切平面。

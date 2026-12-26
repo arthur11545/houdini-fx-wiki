@@ -31,23 +31,7 @@ sources:
 
 按 Run Over 對模擬幾何的元素執行內部 VOP。虛擬 Input 1–4 可另外指定 SOP 參考幾何，供查詢位置與屬性。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- DOP 接線：接入要作用的物件／資料流程。
-- Inputs 頁面的 Input 1–4：虛擬查詢來源，可設為 SOP Path；與外部 DOP 接線用途不同。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 把運算資料接回 DOP 流程；內部啟用寫出的屬性會更新模擬幾何。
-
-</div>
-</div>
+DOP 連線承接模擬資料；Inputs 頁籤的 Input 1–4 是 VOP 內部查詢來源，可指定 SOP Path，與外部 DOP 連線不同。
 
 ## 使用重點
 

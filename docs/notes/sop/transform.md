@@ -29,23 +29,6 @@ sources:
 
 依變換順序及 Pivot 建立矩陣，作用在選取幾何上；帶有對應 transform type 的屬性也可能一起轉換。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要變換的幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 變換後的幾何及受影響的屬性。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Translate、Rotate、Scale 與 Uniform Scale 控制整體變換。

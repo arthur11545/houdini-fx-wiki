@@ -29,26 +29,7 @@ sources:
 
 Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點才執行作業。值可由範圍、清單或隨機方式產生。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-| 項目 | 說明 |
-| --- | --- |
-| work items | 可接收上游工作項目 |
-
-</div>
-<div markdown="1">
-
-## Output
-
-| 項目 | 說明 |
-| --- | --- |
-| work items | 帶有變體屬性；不是 SOP 幾何 |
-
-</div>
-</div>
+變體設定存成 work item 屬性；它不直接產生 SOP 幾何。
 
 ## 參數說明
 

@@ -30,24 +30,6 @@ sources:
 
 把來源圖層納入 USD layer stack，依強弱意見合成相同 prim path 的內容；匯入時保留來源的 prim 結構。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要加入圖層的 Stage。
-- 2：Sublayer Inputs 模式可接入其他 LOP 的多路圖層；檔案模式則由參數指定 USD 檔。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 加入或調整 sublayers 後的 USD Stage。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Sublayer Files／Sublayer Inputs 決定檔案或節點來源。

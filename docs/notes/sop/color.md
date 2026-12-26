@@ -29,23 +29,6 @@ sources:
 
 可指定固定顏色、隨機顏色，或依其他屬性經 Ramp 對應顏色；Cd 是幾何屬性。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要上色的幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 帶有指定層級 vector Cd 的幾何。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Class 決定 Cd 寫在 Point、Primitive、Vertex 或 Detail。

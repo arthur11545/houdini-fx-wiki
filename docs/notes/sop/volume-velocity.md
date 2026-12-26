@@ -29,24 +29,7 @@ sources:
 
 先有速度場的取樣區域，再疊加程序速度。Time Dependent 決定 Noise 是否隨時間改變。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要修改的速度體積。
-- 2：可選的速度取樣點來源。
-- 3：可選遮罩，用於限制速度影響區域。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 加入程序速度後的速度體積。
-
-</div>
-</div>
+可另外指定速度取樣點與遮罩體積，限制程序速度的來源與作用區域。
 
 ## 使用重點
 

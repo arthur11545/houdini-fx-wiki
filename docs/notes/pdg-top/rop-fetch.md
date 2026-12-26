@@ -29,27 +29,7 @@ sources:
 
 可執行目前或外部 `.hip` 中的 ROP 節點／網路，依 frame 設定產生 work items。也可把多個 frames 合併成同一個 batch job，減少重複載入場景的成本。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-| 項目 | 說明 |
-| --- | --- |
-| work items | 上游工作項目與相依關係 |
-
-</div>
-<div markdown="1">
-
-## Output
-
-| 項目 | 說明 |
-| --- | --- |
-| work items | 執行 ROP 的工作項目 |
-| 檔案記錄 | PDG 辨識到的輸出檔案 |
-
-</div>
-</div>
+PDG 會保留工作相依關係，並記錄能辨識的 ROP 輸出檔案。
 
 ## 參數說明
 

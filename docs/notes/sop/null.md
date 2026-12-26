@@ -31,23 +31,6 @@ sources:
 
 通常直接傳遞輸入。把下游引用接到有固定名稱的 Null，便能在它上游增加處理而不必更改所有路徑。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要傳遞的 SOP 幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 通常為未改變的輸入幾何。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Copy Input 控制是否傳遞輸入資料。

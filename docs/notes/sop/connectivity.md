@@ -29,27 +29,6 @@ sources:
 
 在一般 primitive 模式下，共享 point 的 primitives 會被視為連通。節點產生分類屬性，不會自動建立獨立 SOP 分支或打包物件。位置看似重疊，但未共享 point 的幾何，不應僅憑畫面判斷連通。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-| 項目 | 說明 |
-| --- | --- |
-| 幾何 | 待分類的幾何 |
-
-</div>
-<div markdown="1">
-
-## Output
-
-| 項目 | 說明 |
-| --- | --- |
-| 幾何 | 保留原本幾何，新增 point 或 primitive 分類屬性；由 Connectivity Type 決定 |
-
-</div>
-</div>
-
 ## 參數說明
 
 | 參數 | 說明 |

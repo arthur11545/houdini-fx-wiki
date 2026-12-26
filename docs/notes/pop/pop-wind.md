@@ -29,23 +29,6 @@ sources:
 
 寫入 targetv 與 airresist，讓粒子速度受風場牽引；Noise 可增加局部變化。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- POP／DOP 流程接線；可由上游粒子 stream 限定作用範圍。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 接回求解流程的風場資料；更新 targetv、airresist。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Wind Velocity 決定主風向，Wind Speed 控制倍率。

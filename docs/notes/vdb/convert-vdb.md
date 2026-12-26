@@ -29,23 +29,7 @@ sources:
 
 Convert To 決定幾何表示；VDB Class、VDB Type 與 Precision 則控制場的語意、體素值型別及精度。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要轉換的 VDB 或 Volume。
-- 2、3：轉成多邊形時可選用參考表面及遮罩／適應度場。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 依 Convert To 輸出 VDB、Volume、Polygons 或 Polygon Soup。
-
-</div>
-</div>
+依 Convert To 轉成 VDB、Volume、Polygons 或 Polygon Soup；多邊形轉換也可指定參考表面與遮罩。
 
 ## 使用重點
 

@@ -29,23 +29,6 @@ sources:
 
 依 Primitive Type 產生不同表示的球體；各軸 Radius 可以讓球面呈橢球形。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 通常直接由參數產生；可選輸入幾何供估算球體範圍。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 指定表示類型的球體幾何。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Primitive Type 決定 Polygon、Polygon Mesh 等表示。

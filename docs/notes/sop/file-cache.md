@@ -29,23 +29,6 @@ sources:
 
 先 Save to Disk，再開啟 Load from Disk 讀取已保存結果，讓後續造型與算圖不用反覆計算上游。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要儲存的幾何或體積。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 上游幾何，或已從磁碟載入的快取幾何，依模式而定。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Time Dependent Cache 決定單檔或逐幀快取。

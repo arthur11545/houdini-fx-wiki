@@ -30,6 +30,7 @@ sources: []
 
 區分官方文件、實測觀察及待確認推論。
 
+<!-- 以下 Input／Output 僅供 VOP 類型使用；非 VOP 刪除整個 io-grid，以原理與常用設定說明。 -->
 <div class="io-grid" markdown="1">
 <div markdown="1">
 

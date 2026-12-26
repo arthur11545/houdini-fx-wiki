@@ -29,23 +29,6 @@ sources:
 
 Make Invisible 寫入可見性意見；Deactivate 停用目標及其子層，讓後續 USD 遍歷不再處理它們。這些是圖層覆寫，不會刪除來源檔。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要篩選 prim 的 USD Stage。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 套用隱藏或停用意見後的 USD Stage。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Target Rules／Primitive Pattern 指定 prim 路徑。

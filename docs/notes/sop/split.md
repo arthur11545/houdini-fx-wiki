@@ -29,23 +29,7 @@ sources:
 
 依 Group 和 Group Type 選取點或 Primitive，再分送到兩個輸出；Invert Selection 可交換兩組意義。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要分組的幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 輸出 1：符合 Group 的部分，未開啟 Invert Selection 時。
-- 輸出 2：其餘部分。
-
-</div>
-</div>
+依 Group 條件把幾何分到兩條分支；Invert Selection 會交換選取邏輯。
 
 ## 使用重點
 

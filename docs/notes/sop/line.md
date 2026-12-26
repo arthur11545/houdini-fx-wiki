@@ -29,23 +29,6 @@ sources:
 
 先設定空間方向，再以 Points 指定沿線的取樣點數；Primitive Type 決定是否建立曲線連接。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 由節點參數產生，不需輸入幾何。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 直線曲線或沿線點列。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Origin、Direction、Length 定義直線。

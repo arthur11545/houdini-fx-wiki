@@ -29,24 +29,6 @@ sources:
 
 在粒子位置讀取向量場，再依 Advection Type 更新力、速度或位置。Velocity Blend 控制速度更新的混合程度。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- POP／DOP 流程接線。
-- Velocity Source 參數指定 SOP、DOP 或 context geometry 的場來源。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 供求解器使用的粒子更新資料；具體改變取決於 Advection Type。
-
-</div>
-</div>
-
 ## 使用重點
 
 - SOP 與 Field Name 選取真正的向量場。

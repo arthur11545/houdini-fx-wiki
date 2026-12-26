@@ -111,8 +111,4 @@ def on_page_markdown(markdown, page, config, files):
         poster_attr = f' poster="{html.escape(poster, quote=True)}"' if poster else ''
         player = f'<video class="project-video" controls preload="metadata"{poster_attr}><source src="{html.escape(video, quote=True)}" type="video/mp4">您的瀏覽器不支援影片播放。</video>' if video else ''
         markdown = markdown.replace('{{ project_video }}', player)
-    if page.meta.get('note_id') and page.meta.get('category') != 'project-log':
-        meta = page.meta
-        info = f"<div class='note-meta'><span>{html.escape(CATEGORIES.get(meta['category'], meta['category']))}</span><span>更新 {meta['updated']}</span><span>{html.escape(meta.get('status', '待確認'))}</span></div>\n\n"
-        markdown = re.sub(r'(^# .+\n)', lambda m: m.group(1) + '\n' + info, markdown, count=1, flags=re.M)
     return markdown

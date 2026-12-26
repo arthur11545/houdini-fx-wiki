@@ -29,23 +29,7 @@ sources:
 
 依 Point、Vertex、Primitive、Detail 分別處理屬性名稱。開啟 Delete Non Selected 後，清單會成為保留名單。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要整理屬性的幾何。
-- 2：可選參考幾何，搭配 Prepend with Attributes from Reference Geometry 提供屬性清單。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 幾何元素保留，指定屬性被刪除或保留下來。
-
-</div>
-</div>
+可用參考幾何建立待處理屬性清單；刪除屬性不會刪掉幾何元素。
 
 ## 使用重點
 

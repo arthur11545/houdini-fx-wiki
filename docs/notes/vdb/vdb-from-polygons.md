@@ -29,23 +29,7 @@ sources:
 
 Distance VDB 記錄到表面的距離，SDF 在內部為負；Fog VDB 記錄填充密度。Surface Attributes 可另把 v 等表面屬性轉為場。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：多邊形表面。
-- 2：可選參考 VDB，供複製體素尺寸與方向。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 依開關產生 SDF、Fog 或屬性 VDB。
-
-</div>
-</div>
+可從參考 VDB 複用體素大小與方向，並依需求建立 SDF、Fog 或屬性 VDB。
 
 ## 使用重點
 

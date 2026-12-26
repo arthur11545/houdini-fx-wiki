@@ -30,23 +30,7 @@ sources:
 
 封裝內部 DOP 求解網路。Sourcing 將來源體積對應到 density、vel、divergence 等模擬欄位，結果隨時間演化。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：用於 sourcing 的具名 Volume／VDB。
-- 2：碰撞幾何或 SDF 及運動資料，依 Collision 設定使用。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- Output 頁面勾選的模擬欄位；可依設定轉成 VDB。
-
-</div>
-</div>
+來源使用具名 Volume／VDB，碰撞則依 Collision 設定使用 SDF 與運動資料；Output 頁籤選擇要保留的模擬場與格式。
 
 ## 使用重點
 

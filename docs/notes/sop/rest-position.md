@@ -31,23 +31,7 @@ sources:
 
 Store Rest 將當下位置存進 `rest`；後續即使 `P` 隨動畫或模擬改變，仍能用保存的座標取樣程序紋理。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要寫入 rest 的幾何。
-- 2：可選的參考幾何；使用時須與第一輸入拓樸對應。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 帶有參考位置屬性的幾何；預設 Point vector 屬性為 `rest`。
-
-</div>
-</div>
+預設建立 Point vector 屬性 `rest`；若使用另一份參考幾何，它的拓撲需要與目標對應。
 
 ## 使用重點
 

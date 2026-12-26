@@ -59,6 +59,18 @@ class WikiTests(unittest.TestCase):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='notes/vop/pc-filter.md'), meta=next(n for n in wiki.NOTES if n['note_id'] == 'vop-pc-filter'))
         rendered = wiki.on_page_markdown('# PC Filter\n', page, {}, [])
         self.assertNotIn('相關筆記', rendered)
+        self.assertNotIn('note-meta', rendered)
+
+    def test_only_vop_notes_have_io_sections(self):
+        for path in (ROOT / 'docs/notes').rglob('*.md'):
+            meta, body = wiki.read_note(path)
+            if meta.get('category') != 'vop':
+                self.assertNotIn('## Input', body, str(path))
+                self.assertNotIn('## Output', body, str(path))
+                self.assertNotIn('io-grid', body, str(path))
+        _, vop = wiki.read_note(ROOT / 'docs/notes/vop/bind.md')
+        self.assertIn('## Input', vop)
+        self.assertIn('## Output', vop)
 
     def test_home_totals_and_recent_dates(self):
         page = SimpleNamespace(file=SimpleNamespace(src_uri='index.md'), meta={})

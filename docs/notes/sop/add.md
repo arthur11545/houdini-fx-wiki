@@ -29,23 +29,6 @@ sources:
 
 沒有輸入時直接建立幾何；有輸入時可追加點、重建連線，或保留點而移除原本連線。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：可選的既有幾何；建立獨立參考點時可不接輸入。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 新增或重新連接後的點與多邊形。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Points 設定新增點的位置。

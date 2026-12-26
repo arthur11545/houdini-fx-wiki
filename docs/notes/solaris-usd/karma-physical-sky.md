@@ -29,23 +29,6 @@ sources:
 
 將程序天空與遠距太陽光整合，用太陽高度、方位等設定控制日光方向及天空照明。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 可接入既有 USD Stage，將照明 prim 加入同一場景。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 帶有天空與太陽照明的 USD Stage。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Solar Altitude、Solar Azimuth 控制太陽方向。

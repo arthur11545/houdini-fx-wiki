@@ -25,6 +25,8 @@ title: 筆記規範
 
 模板在專案的 `templates/note.md`。章節可省略，不要為填滿欄位編造內容。需要連到其他節點時，在解說處直接連至本站筆記；官方來源保留在隱藏的 `sources` metadata。若特定文章確實需要程式碼，可在相關說明中使用 `vex` 或 `python` code fence。
 
+筆記以運作原理與常用設定為主。僅 VOP 類型保留分開的 Input／Output 章節；其他節點把必要資料流寫進原理，不列獨立輸入、輸出區塊。分類、日期與核對狀態保留在 metadata，文章標題下不顯示這些標籤。
+
 ```python
 # 可貼入 Houdini Python Shell；這只是讀取目前版本的示例。
 import hou

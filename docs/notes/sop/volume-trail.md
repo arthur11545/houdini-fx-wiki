@@ -29,23 +29,7 @@ sources:
 
 在空間中反覆取樣速度並延伸線段，形成 polygon streamers；顏色可依速度大小視覺化。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：流線起點。
-- 2：提供空間速度的體積場。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 沿場延伸的流線；啟用視覺化時可帶有 Cd。
-
-</div>
-</div>
+把起始點與速度體積場分別接入，沿速度場追蹤成流線；啟用視覺化時也可帶出 `Cd`。
 
 ## 使用重點
 

@@ -29,22 +29,7 @@ sources:
 
 Compute Velocity 由相鄰時間的位置差估算 Point vector 屬性 `v`，並換算為每秒速度；拖尾模式則輸出跨幀的幾何軌跡。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：可在不同時間求值的幾何；點數或順序變動時需要穩定的識別屬性。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 依 Result Type 輸出拖尾幾何，或帶有 `v` 的幾何。
-
-</div>
-</div>
+跨時間比對點時，需要穩定的點對應；點數或順序改變時應檢查識別屬性。
 
 ## 使用重點
 

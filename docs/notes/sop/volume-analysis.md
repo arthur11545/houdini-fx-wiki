@@ -29,22 +29,7 @@ sources:
 
 利用相鄰體素計算導數。Gradient 的方向指向數值增加最快處，長度反映變化有多陡。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：標準 Houdini Volume；以 Source Group 選擇要分析的場。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 分析後的 scalar 或 vector volumes，依操作而定；需要新建向量分量時使用 .x、.y、.z 名稱。
-
-</div>
-</div>
+分析標準 Houdini Volume，結果依操作為 scalar 或 vector volumes；新建向量分量時使用 `.x`、`.y`、`.z` 名稱。
 
 ## 使用重點
 

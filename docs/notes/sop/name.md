@@ -29,23 +29,6 @@ sources:
 
 預設建立或修改字串屬性 `name`。對體積而言，名稱讓下游依欄位尋找資料；改名不會改變體素內的數值。
 
-<div class="io-grid" markdown="1">
-<div markdown="1">
-
-## Input
-
-- 1：要命名的幾何；體積名稱通常設在 Primitive 層級。
-
-</div>
-<div markdown="1">
-
-## Output
-
-- 帶有指定名稱屬性的原幾何。
-
-</div>
-</div>
-
 ## 使用重點
 
 - Class 決定名稱所屬層級。
