@@ -6,7 +6,7 @@ aliases: []
 tags: [Houdini, POP, 粒子]
 summary: 建立角色環繞粒子，將粒子轉成煙霧，再用煙霧場驅動另一批粒子。
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-27
 status: 依截圖整理，細節待實測
 favorite: false
 sources:
@@ -44,25 +44,25 @@ verified_on: 2026-12-19
 
 ![角色網格經 Object Merge、Blast、Transform 和 Time Shift](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-32-05.png)
 
-`object_merge1` 讀入角色，經 `blast1` 篩選後由 `transform1` 放大製作。這條線另分出 `geo_rest` 與 `geo_anim`，供後面建立曲線及把粒子帶回動畫角色。
+`object_merge1` 讀入角色，經 `blast1` 篩選後由 `transform1` [Transform](../../sop/transform.md) 放大製作。這條線另分出 `geo_rest` 與 `geo_anim`，供後面建立曲線及把粒子帶回動畫角色。
 
 ### 03｜將角色表面轉成 SDF
 
 ![VDB from Polygons 從角色表面建立 surface 距離場](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-32-36.png)
 
-`vdbfrompolygons1` 將角色表面轉成 `surface` SDF，並以 **Fill Interior** 延伸內部距離值，供後面計算梯度。SDF 在表面為零、內部為負值。
+`vdbfrompolygons1` [VDB from Polygons](../../vdb/vdb-from-polygons.md) 將角色表面轉成 `surface` SDF，並以 **Fill Interior** 延伸內部距離值，供後面計算梯度。SDF 在表面為零、內部為負值。
 
 ### 04｜準備向量 VDB
 
 ![Convert VDB 將體素值類型改為 Vector Float](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-35-08.png)
 
-`convertvdb1` 將場轉為向量 VDB；真正的方向向量在後面的 `vel_field` 才計算出來。
+`convertvdb1` [Convert VDB](../../vdb/convert-vdb.md) 將場轉為向量 VDB；真正的方向向量在後面的 `vel_field` 才計算出來。
 
 ### 05｜將輸出場命名為 vel
 
 ![Name SOP 把 VDB primitive 的名稱設成 vel](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-35-20.png)
 
-`name1` 在 Primitive 層級把場命名為 `vel`。這個名稱讓下游以同名欄位讀取速度場；命名本身不會產生速度。
+`name1` [Name](../../sop/name.md) 在 Primitive 層級把場命名為 `vel`。這個名稱讓下游以同名欄位讀取速度場；命名本身不會產生速度。
 
 ### 06｜梯度反向，形成指向角色內部的場
 
@@ -80,7 +80,7 @@ verified_on: 2026-12-19
 
 ![Find Shortest Path 從上背一個起點連向四肢四個終點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-46-31.png)
 
-`findshortestpath1` 從背部的起點沿網格邊尋找通往四肢的路徑，作為粒子運動的引導曲線。
+`findshortestpath1` [Find Shortest Path](../../sop/find-shortest-path.md) 從背部的起點沿網格邊尋找通往四肢的路徑，作為粒子運動的引導曲線。
 
 ### 09｜把路徑推向身體內部
 
@@ -92,7 +92,7 @@ verified_on: 2026-12-19
 
 ![Smooth、Resample 和 PolyFrame 整理曲線並輸出 N](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-17_23-48-03.png)
 
-內移後依序經 `smooth2`、`resample1`、`polyframe2`，輸出 `OUT_Curve`。`polyframe2` 勾選 **Tangent Name** 並命名為 `N`，所以後續 POP 中讀到的 `N` 是沿引導曲線的切線方向；畫面中的藍線是整理後的曲線。
+內移後依序經 `smooth2`、`resample1`、`polyframe2`，輸出至 `OUT_Curve` [Null](../../sop/null.md)。`polyframe2` [PolyFrame](../../sop/polyframe.md) 勾選 **Tangent Name** 並命名為 `N`，所以後續 POP 中讀到的 `N` 是沿引導曲線的切線方向；畫面中的藍線是整理後的曲線。
 
 ## 建立粒子來源與模擬
 
@@ -112,19 +112,19 @@ verified_on: 2026-12-19
 
 ![Rest SOP 位於發射點整理與 POP Network 之間](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-02-32.png)
 
-來源點經 `rest1` 保存初始位置，再進入 `popnet`。後面 `pop_force` 內會用這個 `rest` 位置取樣 Noise：粒子移動時，Noise 不會因為目前的 `P` 改變而在粒子身上滑動。
+來源點經 `rest1` [Rest Position](../../sop/rest-position.md) 保存初始位置，再進入 `popnet`。後面 `pop_force` 內會用這個 `rest` 位置取樣 Noise：粒子移動時，Noise 不會因為目前的 `P` 改變而在粒子身上滑動。
 
-### 14｜POP Force 讀入引導曲線
+### 14｜Geometry VOP 讀入引導曲線
 
 ![POP Network 內 Geometry VOP 的第一個 SOP 輸入指向 OUT_Curve](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-03-53.png)
 
-在 `popnet` 內，`pop_force` Geometry VOP 的 **Input 1** 設為 SOP Path，連向前面輸出的 `OUT_Curve`。因此 VOP 裡的點雲節點可以查詢曲線的位置與 `N`，用來決定粒子的主方向和旋轉方向。
+在 `popnet` 內，`pop_force` [Geometry VOP](../../dop/geometry-vop.md) 的 **Input 1** 設為 SOP Path，連向前面輸出的 `OUT_Curve`。因此 VOP 裡的點雲節點可以查詢曲線的位置與 `N`，用來決定粒子的主方向和旋轉方向。
 
 ### 15｜POP 力場總覽
 
 ![pop_force 的點雲、旋轉、Noise 和輸出分支總覽](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-30-58.png)
 
-這張是 `pop_force` 的完整網路：左側讀取曲線點雲，中間組合前進、環繞與擾動，右側把合成結果接到 Geometry VOP 的 `P` 輸出。因整張截圖很寬，細節以接下來兩張放大的局部圖為準。
+這張是 `pop_force` 的完整網路：左側讀取曲線點雲，中間組合前進、環繞與擾動，右側把合成結果接到 [Geometry VOP](../../dop/geometry-vop.md) 的 `P` 輸出。因整張截圖很寬，細節以接下來兩張放大的局部圖為準。
 
 ### 16｜沿曲線前進，同時繞曲線轉
 
@@ -144,7 +144,7 @@ verified_on: 2026-12-19
 
 ![Point Deform、Trail 和 Attribute Delete 整理動畫粒子輸出](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_00-35-17.png)
 
-POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，讓粒子隨角色動作變形。`trail1` 設為 **Compute Velocity**，勾選 **Match by Attribute**，以 `id` 對應不同幀的同一粒子，再計算速度；`attribdelete1` 清掉不需要的屬性，輸出至 `prt_velocities`。左側是目前截圖可見的粒子環繞效果。
+POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1` [Point Deform](../../sop/point-deform.md)，讓粒子隨角色動作變形。`trail1` [Trail](../../sop/trail.md) 設為 **Compute Velocity**，勾選 **Match by Attribute**，以 `id` 對應不同幀的同一粒子，再計算速度；`attribdelete1` [Attribute Delete](../../sop/attribute-delete.md) 清掉不需要的屬性，輸出至 `prt_velocities`。左側是目前截圖可見的粒子環繞效果。
 
 ## 由環繞粒子產生煙霧
 
@@ -170,19 +170,19 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![VDB from Polygons 將動畫角色轉成 collision SDF 和 v](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-06-19.png)
 
-動畫角色經 `trail2` 後進入 `vdbfrompolygons2`，產生 `collision` SDF 與表面速度場 `v`。Exterior Band 擴大場在表面外的覆蓋範圍，讓煙霧更早讀到角色運動；碰撞表面本身不會因此外移。這條支線接到 Pyro Solver 的碰撞輸入。
+動畫角色經 `trail2` 後進入 `vdbfrompolygons2`，產生 `collision` SDF 與表面速度場 `v`。Exterior Band 擴大場在表面外的覆蓋範圍，讓煙霧更早讀到角色運動；碰撞表面本身不會因此外移。這條支線接到 [Pyro Solver](../../pyro/pyro-solver.md) 的碰撞輸入。
 
 ### 23｜以密度和速度模擬煙霧
 
 ![Pyro Solver 的碰撞、來源、形狀與輸出設定](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-08-40.png)
 
-`pyrosolver1` 讀取粒子提供的 `density` 和 `v`，以及角色提供的 `collision` 與碰撞速度，模擬跟隨角色運動的煙霧。結果由 `ch_smoke` 快取，後續從 `out_vel` 取得煙霧速度。
+`pyrosolver1` [Pyro Solver](../../pyro/pyro-solver.md) 讀取粒子提供的 `density` 和 `v`，以及角色提供的 `collision` 與碰撞速度，模擬跟隨角色運動的煙霧。結果由 `ch_smoke` 快取，後續從 `out_vel` 取得煙霧速度。
 
 ### 24｜從煙霧密度取得梯度
 
 ![Volume Analysis 對煙霧 density 執行 Gradient 分析](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-09-35.png)
 
-`volumeanalysis1` 以 `@name=density` 選取快取後的密度場，Analysis 設為 **Gradient**，求出密度往增加方向變化最快的向量，輸出到 `Out_Gradient`。這裡使用的是 Pyro 輸出的 Houdini Volume；截圖中的 **Convert to VDB** 未勾選。
+`volumeanalysis1` [Volume Analysis](../../sop/volume-analysis.md) 以 `@name=density` 選取快取後的密度場，Analysis 設為 **Gradient**，求出密度往增加方向變化最快的向量，輸出到 `Out_Gradient`。這裡使用的是 Pyro 輸出的 Houdini Volume；截圖中的 **Convert to VDB** 未勾選。
 
 ## 用煙霧場驅動另一批粒子
 
@@ -196,7 +196,7 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![Add SOP 在角色身體中央放置單一參考點](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-24-46.png)
 
-`add1` 建立單一參考點，放在角色身體中央附近。它接到下一個 [Attribute VOP](../../sop/attribute-vop.md) 的另一個輸入，供每個來源點計算與中心的距離。
+`add1` [Add](../../sop/add.md) 建立單一參考點，放在角色身體中央附近。它接到下一個 [Attribute VOP](../../sop/attribute-vop.md) 的另一個輸入，供每個來源點計算與中心的距離。
 
 ### 27｜觀察遮罩隨時間往內推進
 
@@ -214,7 +214,7 @@ POP 結果經 `retime1`，與靜止及動畫角色一起送進 `pointdeform1`，
 
 ![Rest、Point Deform、Trail 與 Attribute Transfer 把角色速度交給新粒子](../../../assets/images/demon-character-orbiting-particles/Snipaste_2026-12-18_02-29-50.png)
 
-篩選後的點先經 `rest2` 保存原始位置，再以 `pointdeform2` 跟隨動畫角色。另一條動畫角色支線經 `trail3`，由 `attribtransfer1` 將 `v` 傳給點，讓粒子起始運動帶有角色本身的動態。整理後送入 `popnet1`。
+篩選後的點先經 `rest2` 保存原始位置，再以 `pointdeform2` 跟隨動畫角色。另一條動畫角色支線經 `trail3`，由 `attribtransfer1` [Attribute Transfer](../../sop/attribute-transfer.md) 將 `v` 傳給點，讓粒子起始運動帶有角色本身的動態。整理後送入 `popnet1`。
 
 ### 30｜先受煙霧速度驅動，再受密度梯度影響
 

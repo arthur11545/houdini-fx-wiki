@@ -6,7 +6,7 @@ aliases: []
 tags: [Houdini, POP, 煙霧]
 summary: 以環繞曲線引導粒子，再整理拖尾並轉成煙霧體積。
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-27
 status: 依截圖整理，細節待實測
 favorite: false
 sources: []
@@ -34,7 +34,7 @@ sources: []
 
 ![id_orig 經 Random 和 Fit 寫入 twist](../../../assets/images/demon-surrounding-smoke/Snipaste_2026-12-16_23-17-22.png)
 
-在 [Attribute VOP](../../sop/attribute-vop.md) 中，以 `id_orig` 作為 [Random](../../vop/random.md) 的輸入，經 [Fit Range](../../vop/fit-range.md) 調整後寫入 `twist`。同一原始 ID 會得到一致的數值，讓各條曲線的扭轉量不同；Fit 的實際輸出範圍需看節點參數確認。
+在 [Attribute VOP](../../sop/attribute-vop.md) 中，以 `id_orig` 作為 [Random](../../vop/random.md) 的輸入，經 [Fit Range](../../vop/fit-range.md) 調整後由 [Bind](../../vop/bind.md) 寫入 `twist`。同一原始 ID 會得到一致的數值，讓各條曲線的扭轉量不同；Fit 的實際輸出範圍需看節點參數確認。
 
 ### 04｜沿曲線施加扭轉
 

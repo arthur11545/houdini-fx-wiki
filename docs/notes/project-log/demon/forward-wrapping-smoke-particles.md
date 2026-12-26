@@ -53,7 +53,7 @@ tested_version: 作者截圖為 Houdini FX 21.0.440；本篇未重新執行 Houd
 
 ![Sphere、Clip、Scatter 建立前方起點，Add 提供角色後方參考點](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_14-55-16.png)
 
-Sphere 經 Clip 保留需要的區域，再用 [Scatter](../../sop/scatter.md) 產生角色前方的起點。Add 在角色後方提供參考點，送進 `set_n` [Attribute VOP](../../sop/attribute-vop.md) 計算向外的方向。
+[Sphere](../../sop/sphere.md) 經 [Clip](../../sop/clip.md) 保留需要的區域，再用 [Scatter](../../sop/scatter.md) 產生角色前方的起點。[Add](../../sop/add.md) 在角色後方提供參考點，送進 `set_n` [Attribute VOP](../../sop/attribute-vop.md) 計算向外的方向。
 
 ### 04｜以位置差建立 N
 
@@ -71,13 +71,13 @@ Sphere 經 Clip 保留需要的區域，再用 [Scatter](../../sop/scatter.md) �
 
 ![Copy to Points 將 Line 複製到起點，形成向前展開的直線](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_14-56-44.png)
 
-Line 先沿局部 Z 軸建立，[Copy to Points](../../sop/copy-to-points.md) 再依起點的 `N` 定向，形成從角色前方向外展開的一組直線。
+[Line](../../sop/line.md) 先沿局部 Z 軸建立，[Copy to Points](../../sop/copy-to-points.md) 再依起點的 `N` 定向，形成從角色前方向外展開的一組直線。
 
 ### 07｜重取樣並產生 curveu
 
 ![Resample 增加曲線取樣點並啟用 Curve U Attribute](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_14-56-59.png)
 
-Resample 增加曲線上的取樣點，讓後面的變形有足夠細節；同時啟用 **Curve U Attribute**，產生沿線的 `curveu`，用來控制不同位置的效果強弱。
+[Resample](../../sop/resample.md) 增加曲線上的取樣點，讓後面的變形有足夠細節；同時啟用 **Curve U Attribute**，產生沿線的 `curveu`，用來控制不同位置的效果強弱。
 
 ### 08｜讓各條曲線使用不同的 Noise
 
@@ -95,7 +95,7 @@ Resample 增加曲線上的取樣點，讓後面的變形有足夠細節；同�
 
 ![PolyFrame 將 Tangent Name 設為 N，輸出曲線局部方向](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_15-01-39.png)
 
-PolyFrame 將 **Tangent Name** 設為 `N`，把變形後的局部切線寫入這個屬性，再由 `Out_Curves` 輸出。這一階段的 `N` 是曲線方向，供後續纏繞旋轉作為局部軸。
+[PolyFrame](../../sop/polyframe.md) 將 **Tangent Name** 設為 `N`，把變形後的局部切線寫入這個屬性，再由 `Out_Curves` 輸出。這一階段的 `N` 是曲線方向，供後續纏繞旋轉作為局部軸。
 
 ## 讓發射點沿曲線前進
 
@@ -109,7 +109,7 @@ PolyFrame 將 **Tangent Name** 設為 `N`，把變形後的局部切線寫入這
 
 ![Object Merge 分別將 out_base_pt 與 Out_Curves 接入 move_along_curve](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_15-15-48.png)
 
-兩個 Object Merge 分別讀入 `out_base_pt` 和 `Out_Curves`：第一輸入是要移動的起點，第二輸入是用來取樣位置的曲線。
+兩個 [Object Merge](../../sop/object-merge.md) 分別讀入 `out_base_pt` 和 `Out_Curves`：第一輸入是要移動的起點，第二輸入是用來取樣位置的曲線。
 
 ### 13｜錯開各束的發射時機
 
@@ -121,13 +121,13 @@ PolyFrame 將 **Tangent Name** 設為 `N`，把變形後的局部切線寫入這
 
 ![Trail 計算速度後，remove_stop_point 刪除速度長度為零的點](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_16-38-23.png)
 
-Trail 由位置變化計算 `v`，接著 `remove_stop_point` 在 Points 層級刪除速度長度為零的點。這樣只保留正在前進的發射點，避免停在曲線端點持續堆積粒子。
+[Trail](../../sop/trail.md) 由位置變化計算 `v`，接著 `remove_stop_point` 在 Points 層級刪除速度長度為零的點。這樣只保留正在前進的發射點，避免停在曲線端點持續堆積粒子。
 
 ### 15｜把單點擴成圓形發射截面
 
 ![圓形散點經 Rest 後複製到移動的引導點上](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_16-38-57.png)
 
-Circle 經 [Scatter](../../sop/scatter.md) 產生圓形分布，再以 Rest Position 保存 `rest`。[Copy to Points](../../sop/copy-to-points.md) 將這組點複製到移動的引導點上，讓每束粒子具有截面寬度；`rest` 留給後續 Noise 使用。
+Circle 經 [Scatter](../../sop/scatter.md) 產生圓形分布，再以 [Rest Position](../../sop/rest-position.md) 保存 `rest`。[Copy to Points](../../sop/copy-to-points.md) 將這組點複製到移動的引導點上，讓每束粒子具有截面寬度；`rest` 留給後續 Noise 使用。
 
 ### 16｜修正高速發射造成的斷點
 
@@ -139,7 +139,7 @@ Circle 經 [Scatter](../../sop/scatter.md) 產生圓形分布，再以 Rest Posi
 
 ![Attribute Delete 保留 v、curveu_id、id、life、rest 與 age 後快取基礎粒子](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_16-52-25.png)
 
-POP 之後用 Attribute Delete 的 **Delete Non Selected** 保留 `v`、`curveu_id`、`id`、`life`、`rest` 與 `age`，再快取為共用的 `prt_base`。這些屬性分別支援速度、曲線對應、粒子識別與後續形狀控制。
+POP 之後用 [Attribute Delete](../../sop/attribute-delete.md) 的 **Delete Non Selected** 保留 `v`、`curveu_id`、`id`、`life`、`rest` 與 `age`，再快取為共用的 `prt_base`。這些屬性分別支援速度、曲線對應、粒子識別與後續形狀控制。
 
 ## 分束、收攏與纏繞
 
@@ -177,7 +177,7 @@ POP 之後用 Attribute Delete 的 **Delete Non Selected** 保留 `v`、`curveu_
 
 ![rot1 處理前後對照，平行粒子束變成繞曲線交錯的形狀](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-19_22-15-50.png)
 
-`rot1` 把收攏後的細束繞著曲線轉動，讓原本並排的條紋形成交錯纏繞。前後對照可看出同一條主曲線周圍出現不同旋轉相位的粒子束。
+`rot1` [Attribute VOP](../../sop/attribute-vop.md) 把收攏後的細束繞著曲線轉動，讓原本並排的條紋形成交錯纏繞。前後對照可看出同一條主曲線周圍出現不同旋轉相位的粒子束。
 
 ### 24｜在曲線局部座標中旋轉
 
@@ -189,7 +189,7 @@ POP 之後用 Attribute Delete 的 **Delete Non Selected** 保留 `v`、`curveu_
 
 ![Color 設定橘色，Attribute Delete 保留 Cd 和 v，再輸出發光粒子](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-20_01-00-54.png)
 
-Color 設定橘色 `Cd`，Attribute Delete 保留 `Cd` 與 `v`，再輸出 `out_trail_prt_emis`。這裡完成的是發光分支的粒子資料與顏色整理。
+[Color](../../sop/color.md) 設定橘色 `Cd`，[Attribute Delete](../../sop/attribute-delete.md) 保留 `Cd` 與 `v`，再輸出 `out_trail_prt_emis`。這裡完成的是發光分支的粒子資料與顏色整理。
 
 ## 漫反射粒子的差異處理
 
@@ -211,19 +211,19 @@ Color 設定橘色 `Cd`，Attribute Delete 保留 `Cd` 與 `v`，再輸出 `out_
 
 ![煙霧分支由粒子造型與曲線速度兩路組成，再合併進 Pyro Solver](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-27-43.png)
 
-煙霧分成兩路：左側把粒子整理成 `density`，右側從引導曲線建立速度場。兩者經 Merge 送進 Pyro Solver，模擬後快取並輸出 `out_trail_volume`。
+煙霧分成兩路：左側把粒子整理成 `density`，右側從引導曲線建立速度場。兩者經 Merge 送進 [Pyro Solver](../../pyro/pyro-solver.md)，模擬後快取並輸出 `out_trail_volume`。
 
 ### 29｜另存點數較少的煙霧來源
 
 ![作者標註煙霧使用點數較少的 low 版粒子快取](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-29-11.png)
 
-煙霧沿用基礎粒子的發射方式，但另外建立點數較少的 `prt_src_volume_low`。粒子在這裡主要提供煙霧來源的形狀，不必維持發光與漫反射層的粒子密度。
+煙霧沿用基礎粒子的發射方式，但另外建立點數較少的來源，再用 [File Cache](../../sop/file-cache.md) 保存為 `prt_src_volume_low`。粒子在這裡主要提供煙霧來源的形狀，不必維持發光與漫反射層的粒子密度。
 
 ### 30｜沿用原本的引導曲線
 
 ![煙霧來源與 Out_Curves 引導曲線的對應關係](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-30-07.png)
 
-煙霧的 Object Merge 仍讀取 `Out_Curves`，讓低密度粒子保留相同的路徑參考。曲線一方面供粒子收攏與旋轉，另一方面分出去建立速度場。
+煙霧的 [Object Merge](../../sop/object-merge.md) 仍讀取 `Out_Curves`，讓低密度粒子保留相同的路徑參考。曲線一方面供粒子收攏與旋轉，另一方面分出去建立速度場。
 
 ### 31｜共用漫反射層的造型流程
 
@@ -247,7 +247,7 @@ Color 設定橘色 `Cd`，Attribute Delete 保留 `Cd` 與 `v`，再輸出 `out_
 
 ![set_v 在曲線點上以 N 的反向建立速度 v](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-37-34.png)
 
-`set_v` [Attribute Wrangle](../../sop/attribute-wrangle.md) 位於 SOP，**Run Over = Points**，輸入是帶有 vector Point 屬性 `N` 的引導曲線；這個 `N` 是前面 PolyFrame 寫入的切線。作者使用以下程式建立 vector Point 屬性 `v`：
+`set_v` [Attribute Wrangle](../../sop/attribute-wrangle.md) 位於 SOP，**Run Over = Points**，輸入是帶有 vector Point 屬性 `N` 的引導曲線；這個 `N` 是前面 [PolyFrame](../../sop/polyframe.md) 寫入的切線。作者使用以下程式建立 vector Point 屬性 `v`：
 
 ```vex
 @v = -@N;
@@ -265,13 +265,13 @@ Color 設定橘色 `Cd`，Attribute Delete 保留 `Cd` 與 `v`，再輸出 `out_
 
 ![Volume Velocity 在曲線速度體積上加入隨時間變化的 Curl Noise](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-38-53.png)
 
-Volume Velocity 開啟 **Add Curl Noise** 與 **Time Dependent**，在曲線速度上疊加隨時間變化的擾動，再以 `v_vel` 輸出。煙霧保留沿線流動的大方向，同時增加局部翻捲。
+[Volume Velocity](../../sop/volume-velocity.md) 開啟 **Add Curl Noise** 與 **Time Dependent**，在曲線速度上疊加隨時間變化的擾動，再以 `v_vel` 輸出。煙霧保留沿線流動的大方向，同時增加局部翻捲。
 
 ### 37｜用流線檢查速度場
 
 ![Volume Slice、Scatter 與 Volume Trail 顯示速度場中的流線](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-23_23-39-20.png)
 
-從速度場取 Volume Slice，在切片上 [Scatter](../../sop/scatter.md) 產生取樣點，再用 Volume Trail 畫出流線，檢查流向與旋渦。這條分支用於檢視；真正送進 Pyro 的是 `density` 與 `v_vel` 兩路體積。
+從速度場取 Volume Slice，在切片上 [Scatter](../../sop/scatter.md) 產生取樣點，再用 [Volume Trail](../../sop/volume-trail.md) 畫出流線，檢查流向與旋渦。這條分支用於檢視；真正送進 Pyro 的是 `density` 與 `v_vel` 兩路體積。
 
 ## 合併來源並進行 Pyro 模擬
 
