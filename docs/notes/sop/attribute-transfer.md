@@ -34,7 +34,7 @@ sources:
 ## 使用重點
 
 - Points 等屬性清單指定要轉移的名稱。
-- Distance Threshold 與 Blend Width 控制影響及過渡範圍。
+- [Distance](../vop/distance.md) Threshold 與 Blend Width 控制影響及過渡範圍。
 
 ## Demon 專案中的用法
 

@@ -48,4 +48,4 @@ DOP 連線承接模擬資料；Inputs 頁籤的 Input 1–4 是 VOP 內部查詢
 
 ## 注意事項
 
-`pop_force` 是作者自訂名稱，實際類型是 Geometry VOP；其輸出 P 是位置修改，不應只看名稱便稱為 POP Force。
+`pop_force` 是作者自訂名稱，實際類型是 Geometry VOP；其輸出 P 是位置修改，不能只看名稱便視為標準粒子受力節點。

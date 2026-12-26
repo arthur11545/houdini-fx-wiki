@@ -74,7 +74,7 @@ sources:
 
 ## 08｜拆出角色分支
 
-另一條分支用 Prune 停用 `/ENV`，獨立輸出角色。保留平滑深度，並啟用以 `__materialname` 為來源的 CryptoMaterial，讓合成可按材質選取區域。
+另一條分支用 [Prune](../../solaris-usd/prune.md) 停用 `/ENV`，獨立輸出角色。保留平滑深度，並啟用以 `__materialname` 為來源的 CryptoMaterial，讓合成可按材質選取區域。
 
 ![拆出角色分支](../../../assets/images/demon-solaris/Snipaste_2026-12-27_02-54-15.png)
 
@@ -82,7 +82,7 @@ sources:
 
 ## 09｜準備 FX 分支的場景
 
-FX 分支保留角色與地面作為遮擋環境，另用 Edit Properties 把地面材質的發光倍率歸零，避免地面發光混入這一層。
+FX 分支保留角色與地面作為遮擋環境，另用 [Edit Properties](../../solaris-usd/edit-properties.md) 把地面材質的發光倍率歸零，避免地面發光混入這一層。
 
 ![準備 FX 分支的場景](../../../assets/images/demon-solaris/Snipaste_2026-12-27_03-07-37.png)
 
@@ -104,7 +104,7 @@ FX 分支保留角色與地面作為遮擋環境，另用 Edit Properties 把地
 
 [Attribute Wrangle（LOP）](../../solaris-usd/attribute-wrangle.md) 選取煙霧 prim，寫入 float 的 `primvars:smoke = 1`，供後面的自訂 AOV 讀取；它本身不改煙霧密度。
 
-執行環境為 LOP Attribute Wrangle，對選取的煙霧 prim 執行，未啟用陣列元素模式。
+執行環境為 LOP [Attribute Wrangle](../../solaris-usd/attribute-wrangle.md)，對選取的煙霧 prim 執行，未啟用陣列元素模式。
 
 ```vex
 f@primvars:smoke = 1.0;
@@ -114,7 +114,7 @@ f@primvars:smoke = 1.0;
 
 ## 13｜匯入角色粒子並綁定材質
 
-另一個 SOP Import 讀取角色粒子，放在 `/FX/prt`。Material Library 將 `prt_emission` 綁到這個階層，與煙霧材質分開管理。
+另一個 [SOP Import](../../solaris-usd/sop-import.md) 讀取角色粒子，放在 `/FX/prt`。[Material Library](../../solaris-usd/material-library.md) 將 `prt_emission` 綁到這個階層，與煙霧材質分開管理。
 
 ![匯入角色粒子並綁定材質](../../../assets/images/demon-solaris/Snipaste_2026-12-27_03-43-59.png)
 
@@ -128,7 +128,7 @@ f@primvars:smoke = 1.0;
 
 ## 15｜在 USD 層調整粒子尺寸
 
-`set_pscale` 選取 Points prim 並開啟 Run on Elements of Array Attributes，逐個修改 `widths`。這裡操作的是 USD 粒子寬度，不是直接修改 SOP 的 `pscale`。
+[`set_pscale`](../../solaris-usd/attribute-wrangle.md) 選取 Points prim 並開啟 Run on Elements of Array Attributes，逐個修改 `widths`。這裡操作的是 USD 粒子寬度，不是直接修改 SOP 的 `pscale`。
 
 既有 `widths` 為 float 陣列；`pscale_adjust` 是作者建立的 float 控制參數。
 
@@ -152,7 +152,7 @@ f@primvars:smoke = 1.0;
 
 ## 18｜利用受光關係保留角色遮擋
 
-用 [Light Linker](../../solaris-usd/light-linker.md) 限制指定燈光的受光對象，讓煙霧接收照明，角色則保留遮擋。這是作者用受光差異製作簡易煙霧遮罩的方式；角色變暗不等同 Alpha 自動挖空。
+先以 [Merge（LOP）](../../solaris-usd/merge.md) 組合場景、煙霧與粒子，再用 [Light Linker](../../solaris-usd/light-linker.md) 限制指定燈光的受光對象，讓煙霧接收照明，角色則保留遮擋。這是作者用受光差異製作簡易煙霧遮罩的方式；角色變暗不等同 Alpha 自動挖空。
 
 ![利用受光關係保留角色遮擋](../../../assets/images/demon-solaris/Snipaste_2026-12-27_04-00-58.png)
 

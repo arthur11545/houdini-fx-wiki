@@ -20,7 +20,7 @@ sources:
 
 ## 怎麼用
 
-選 Smoke 模式並指定 Density Field 為 `density`；用 Density Scale 和 Ramp 檢查體積的可見程度。
+選 Smoke 模式並指定 Density Field 為 `density`；用 Density Scale 和 Ramp 參數檢查體積的可見程度。
 
 ## Demon 專案中的用法
 

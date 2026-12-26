@@ -56,7 +56,7 @@ sources:
 
 ## 常用節點搭配
 
-先由 XYZ Distance 取得 `prim` 與 `uvw`，再用 Primitive Attribute 取值。
+先由 [XYZ Distance](xyz-distance.md) 取得 `prim` 與 `uvw`，再用 Primitive Attribute 取值。
 
 ## 實際應用
 
@@ -66,4 +66,4 @@ sources:
 
 - `uvw` 必須與同一份幾何及 primitive 對應。
 - 拓樸或 primitive 編號改變後，舊的對應可能失效。
-- 這裡的 UV 不要求物件先做 UV Unwrap。
+- 這裡的 UV 不要求物件先做 [UV Unwrap](../sop/uv-unwrap.md)。

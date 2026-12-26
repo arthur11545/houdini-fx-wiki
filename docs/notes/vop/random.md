@@ -20,7 +20,7 @@ sources:
 
 ## 怎麼用
 
-將穩定 ID 接到 pos，再用 Fit Range 轉成需要的數值範圍。
+將穩定 ID 接到 pos，再用 [Fit Range](fit-range.md) 轉成需要的數值範圍。
 
 ## Demon 專案中的用法
 

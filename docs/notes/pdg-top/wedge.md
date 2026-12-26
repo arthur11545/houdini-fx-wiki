@@ -42,11 +42,11 @@ Wedge 產生具有不同 attribute 值的 work items；下游 render/cook 節點
 
 ## 常用節點搭配
 
-`Wedge → ROP Fetch`。以 Local Scheduler 執行小量測試即可，不需付費雲端服務；實際 Houdini 工作仍受本機授權與資源限制。
+Wedge → [ROP Fetch](rop-fetch.md)。以 [Local Scheduler](local-scheduler.md) 執行小量測試即可，不需付費雲端服務；實際 Houdini 工作仍受本機授權與資源限制。
 
 ## 實際應用
 
-先建立三組 seed 變體，讓 ROP Fetch 各輸出一張測試圖或一份幾何。檔案路徑加入變體識別及 frame，確認三份結果不會互相覆蓋。
+先建立三組 seed 變體，讓 [ROP Fetch](rop-fetch.md) 各輸出一張測試圖或一份幾何。檔案路徑加入變體識別及 frame，確認三份結果不會互相覆蓋。
 
 ## 注意事項
 

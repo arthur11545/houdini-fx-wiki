@@ -20,7 +20,7 @@ sources:
 
 ## 節點名稱
 
-這是一組 **Pyro Clustering 工作流程**，不是單一同名 SOP。官方文件描述 Pyro Cluster／Smoke Cluster shelf 工具、Cluster Points 與 DOP 容器的組合。
+這是一組 **Pyro Clustering 工作流程**，不是單一同名 SOP。官方文件描述 Pyro Cluster／Smoke Cluster shelf 工具、[Cluster Points](../sop/cluster-points.md) 與 DOP 容器的組合。
 
 ## 簡單理解
 
@@ -34,13 +34,13 @@ sources:
 
 ## 參數說明
 
-- **Clusters**：Cluster Points 的分群數量。
+- **Clusters**：[Cluster Points](../sop/cluster-points.md) 的分群數量。
 - **容器範圍與解析度**：影響覆蓋區域、成本及邊界表現。
 - **Source 屬性與 rasterization**：確認每群使用正確的來源資料。
 
 ## 常用節點搭配
 
-官方描述的流程包含 Scatter、Cluster Points、Pyro Source、Attribute Noise、來源體積化與 DOP smoke/pyro setup。
+官方描述的流程包含 [Scatter](../sop/scatter.md)、[Cluster Points](../sop/cluster-points.md)、[Pyro Source](pyro-source.md)、[Attribute Noise](../sop/attribute-noise.md)、來源體積化與 DOP smoke/pyro setup。
 
 ## 實際應用
 
@@ -49,6 +49,6 @@ sources:
 ## 注意事項
 
 !!! warning "版本與 Sparse Pyro 的差異"
-    官方 distributed simulation 文件指出：目前以 Sparse Pyro 為基礎的 shelf setup 不預設支援該文件描述的分散式模擬；其 dense DOP 流程需另行設定。不要把這篇當作現代 SOP Pyro Solver 的通用按鈕教學。
+    官方 distributed simulation 文件指出：目前以 Sparse Pyro 為基礎的 shelf setup 不預設支援該文件描述的分散式模擬；其 dense DOP 流程需另行設定。不要把這篇當作現代 SOP [Pyro Solver](pyro-solver.md) 的通用按鈕教學。
 
 Clustering 的獨立容器與互相溝通邊界資料的 slicing 不同。是否適合某個 shot，需依煙火交互作用及分群邊界測試。

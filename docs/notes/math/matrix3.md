@@ -68,11 +68,11 @@ Matrix 能讓每個原始分量影響任意輸出分量。例如把原始 X 的�
 ## Houdini 實際應用：粒子繞曲線旋轉
 
 1. 粒子 P − 曲線 P：取得偏移向量。
-2. Normalize 曲線切線 N，作為 Rotate 的 axis。
+2. [Normalize](../vop/normalize.md) 曲線切線 N，作為 [Rotate](../vop/rotate.md) 的 axis。
 3. 使用 Angle（弧度），從單位矩陣建立旋轉矩陣。
 4. 偏移向量 × 旋轉矩陣：執行旋轉。
 5. 加回曲線 P：將粒子帶回曲線所在位置。
 
-Rotate 負責定義轉換規則，Multiply 負責把規則套用到向量上。偏移向量先乘上 Age 經 Fit 後的倍率，可以保留其方向並調整旋轉半徑。Curveu 與 Angle 的關係可控制纏繞圈數；使用 Age 可控制隨時間的相位變化。
+[Rotate](../vop/rotate.md) 負責定義轉換規則，[Multiply](../vop/multiply.md) 負責把規則套用到向量上。偏移向量先乘上 Age 經 [Fit](../vop/fit-range.md) 後的倍率，可以保留其方向並調整旋轉半徑。Curveu 與 Angle 的關係可控制纏繞圈數；使用 Age 可控制隨時間的相位變化。
 
-旋轉軸必須是非零單位向量，Angle 使用弧度（90° = π/2）。如果使用其他已包含縮放或剪切的矩陣作為 Rotate 輸入，不保證最終長度不變。
+旋轉軸必須是非零單位向量，Angle 使用弧度（90° = π/2）。如果使用其他已包含縮放或剪切的矩陣作為 [Rotate](../vop/rotate.md) 輸入，不保證最終長度不變。

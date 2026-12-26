@@ -23,7 +23,7 @@ sources:
 
 ## 簡單理解
 
-把 PC Open 找到的一群點，依距離做平滑加權，得到一個屬性值。
+把 [PC Open](pc-open.md) 找到的一群點，依距離做平滑加權，得到一個屬性值。
 
 ## 運作原理
 
@@ -36,7 +36,7 @@ sources:
 
 | 項目 | 說明 |
 | --- | --- |
-| handle | PC Open 查詢結果 |
+| handle | [PC Open](pc-open.md) 查詢結果 |
 | channel | 需要濾波的屬性，例如 `Cd` 或 `v` |
 
 </div>
@@ -53,11 +53,11 @@ sources:
 
 ## 參數說明
 
-搜尋半徑與點數上限由上游 PC Open 決定。PC Filter 使用該結果濾波，不會另開一次搜尋。
+搜尋半徑與點數上限由上游 [PC Open](pc-open.md) 決定。PC Filter 使用該結果濾波，不會另開一次搜尋。
 
 ## 常用節點搭配
 
-`Point Cloud Open → Point Cloud Filter`，再把結果寫入 `Cd` 或自訂屬性。
+[Point Cloud Open](pc-open.md) → Point Cloud Filter，再把結果寫入 `Cd` 或自訂屬性。
 
 ## 實際應用
 

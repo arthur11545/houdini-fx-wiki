@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from hooks import wiki
 from scripts.validate_notes import validate
+from scripts.check_node_links import audit as audit_node_links
 from pygments.lexers import get_lexer_by_name
 from pygments.token import Name, Keyword
 
@@ -19,6 +20,22 @@ class WikiTests(unittest.TestCase):
         errors, count = validate()
         self.assertEqual(errors, [])
         self.assertGreaterEqual(count, 10)
+
+    def test_node_mentions_are_linked(self):
+        self.assertEqual(audit_node_links(), [])
+
+    def test_node_link_audit_catches_repeated_mentions_and_skips_ui(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            notes = root / 'docs/notes/solaris-usd'
+            notes.mkdir(parents=True)
+            (notes / 'prune.md').write_text('---\ntitle: Prune\nnode_type: lop/prune\n---\n# Prune\nPrune edits visibility.', encoding='utf-8')
+            (notes / 'ramp.md').write_text('---\ntitle: Ramp Parameter\nnode_type: vop/rampparm\naliases: [Ramp]\n---\n# Ramp Parameter\n', encoding='utf-8')
+            page = notes / 'example.md'
+            page.write_text('---\ntitle: Example\n---\n# Example\nPrune then Prune.\n[Prune](prune.md)\n```vex\nPrune\n```', encoding='utf-8')
+            self.assertEqual(len(audit_node_links(root)), 2)
+            page.write_text('---\ntitle: Example\n---\n# Example\n[Prune](prune.md) then [Prune](prune.md). Ramp 參數', encoding='utf-8')
+            self.assertEqual(audit_node_links(root), [])
 
     def test_recursive_nav_includes_new_subcategory(self):
         with TemporaryDirectory() as folder:

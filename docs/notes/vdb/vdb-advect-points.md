@@ -27,7 +27,7 @@ sources:
 
 ## 運作原理
 
-節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 Solver 的回饋流程中。
+節點對目前輸入的點做位移。它本身不保存上一幀結果，所以播放時間軸不會自動累積運動。需要連續平流時，將它放在 [Solver](../sop/solver.md) 的回饋流程中。
 
 將待移動點接到第一個端口、vector velocity VDB 接到第二個端口；表面投射／約束另需第三個端口的 closest-point vector VDB。啟用 Output Streamlines 可產生流線。
 
@@ -43,9 +43,9 @@ sources:
 
 ## 常用節點搭配
 
-- 速度分成三個 scalar volume 時，先確認格式並用 VDB Vector Merge 整合。
-- 表面約束：VDB from Polygons 產生 SDF，再用 VDB Analysis 建立 closest-point field。
-- 累積動畫：以 Solver SOP 的上一幀幾何作為點輸入。
+- 速度分成三個 scalar volume 時，先確認格式並用 [VDB Vector Merge](vdb-vector-from-scalar.md) 整合。
+- 表面約束：[VDB from Polygons](vdb-from-polygons.md) 產生 SDF，再用 [VDB Analysis](vdb-analysis.md) 建立 closest-point field。
+- 累積動畫：以 [Solver SOP](../sop/solver.md) 的上一幀幾何作為點輸入。
 
 ## 實際應用
 

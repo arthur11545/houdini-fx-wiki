@@ -71,4 +71,4 @@ Metric 改變距離計算方式，也會改變細胞輪廓：Euclidean 為一般
 
 - `seed` 是輸出，不是用來調整 Noise 的輸入參數；不同細胞的 seed 通常不同，但並不保證完全唯一。
 - `dist1` 至 `dist4` 是距離，不保證落在 0–1 之間；僅找出兩個特徵點時，後兩個距離未定義。
-- Worley Noise 未做抗鋸齒處理；需要平滑的材質取樣時，可考慮 Anti-Aliased Cellular Noise。
+- Worley Noise 未做抗鋸齒處理；需要平滑的材質取樣時，可考慮 [Cellular Noise](cellular-noise.md)（二維抗鋸齒圖案）。

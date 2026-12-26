@@ -20,7 +20,7 @@ sources:
 
 ## 怎麼用
 
-設定 Run Over 與輸入幾何，進入節點內連接運算，將要寫回的結果接到 Geometry VOP Output。
+設定 Run Over 與輸入幾何，進入節點內連接運算，將要寫回的結果接到 [Geometry VOP Output](../vop/geometry-vop-output.md)。
 
 ## Demon 專案中的用法
 

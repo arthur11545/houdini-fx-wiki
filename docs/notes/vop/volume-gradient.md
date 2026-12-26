@@ -63,7 +63,7 @@ sources:
 
 ## 常用節點搭配
 
-VDB from Polygons 產生 SDF，再以 Attribute Wrangle 或 VOP 採樣。僅需要方向時，在確認長度非零後 normalize。
+[VDB from Polygons](../vdb/vdb-from-polygons.md) 產生 SDF，再以 [Attribute Wrangle](../sop/attribute-wrangle.md) 或 VOP 採樣。僅需要方向時，在確認長度非零後 [Normalize](normalize.md)。
 
 ## 實際應用
 

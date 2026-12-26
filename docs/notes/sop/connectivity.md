@@ -41,7 +41,7 @@ sources:
 
 ## 常用節點搭配
 
-`Connectivity → Color` 用來視覺檢查分類；或把 `class` 交給 For-Each Named Primitive 的 piece attribute 設定。
+Connectivity → [Color](color.md) 用來視覺檢查分類；或把 `class` 交給 [For-Each Named Primitive](for-each-named-primitive.md) 的 piece attribute 設定。
 
 ## 實際應用
 
@@ -51,4 +51,4 @@ sources:
 
 - `class` 是本次分類結果，不保證拓樸改變後仍維持相同編號。
 - 請確認屬性在 point 還是 primitive 層級。
-- 連通關係與 Cluster Points 的空間分群是不同概念。
+- 連通關係與 [Cluster Points](cluster-points.md) 的空間分群是不同概念。

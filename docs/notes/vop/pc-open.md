@@ -28,7 +28,7 @@ sources:
 
 ## 運作原理
 
-搜尋 `radius` 內最多 `maxpoints` 個最近點。回傳的是整數 handle，並非 point 編號陣列；可交給 PC Filter，或以 `pciterate()` 逐點讀取。
+搜尋 `radius` 內最多 `maxpoints` 個最近點。回傳的是整數 handle，並非 point 編號陣列；可交給 [PC Filter](pc-filter.md)，或以 `pciterate()` 逐點讀取。
 
 <div class="io-grid" markdown="1">
 <div markdown="1">
@@ -57,7 +57,7 @@ sources:
 
 ## 常用節點搭配
 
-`Point Cloud Open → Point Cloud Filter → Bind Export`。
+Point Cloud Open → [Point Cloud Filter](pc-filter.md) → [Bind Export](bind.md)。
 
 ## 實際應用
 

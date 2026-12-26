@@ -61,11 +61,11 @@ sources:
 
 ## 常用節點搭配
 
-`XYZ Distance → Primitive Attribute → Bind Export`，或在 Attribute Wrangle 使用下方寫法。
+XYZ Distance → [Primitive Attribute](primitive-uv.md) → [Bind Export](bind.md)，或在 [Attribute Wrangle](../sop/attribute-wrangle.md) 使用下方寫法。
 
 ## 實際應用
 
-建立表面距離遮罩，或把散布點貼到另一份幾何上。練習時先用 polygon Grid 當目標，將少量點放在上方，觀察 `surface_dist`。
+建立表面距離遮罩，或把散布點貼到另一份幾何上。練習時先用 polygon [Grid](../sop/grid.md) 當目標，將少量點放在上方，觀察 `surface_dist`。
 
 ## 效果圖片
 

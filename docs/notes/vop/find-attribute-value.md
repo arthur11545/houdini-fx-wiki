@@ -55,11 +55,11 @@ sources:
 
 ## 實際應用
 
-粒子刪除或重新排序後，Point Number 可能改變，但原本的 `id` 可以保留。用 `id` 查詢另一份 Geometry 的點編號，再把 `elemid` 接到 Get Attribute 或 [Import Point Attribute](import-point-attribute.md)，取得對應點的 `P`、`v` 或其他屬性。
+粒子刪除或重新排序後，Point Number 可能改變，但原本的 `id` 可以保留。用 `id` 查詢另一份 Geometry 的點編號，再把 `elemid` 接到 [Get Attribute](get-attribute.md) 或 [Import Point Attribute](import-point-attribute.md)，取得對應點的 `P`、`v` 或其他屬性。
 
 ## 注意事項
 
 - 回傳的是元素編號，不是搜尋的屬性值。
 - 搜尋值的型別須與節點 Signature 及來源屬性一致；不支援以 Float 做此類搜尋。
-- 多個元素可能具有相同屬性值；需要逐一取得時，搭配 Find Attribute Value Count 和 Find Attribute Value by Index。
+- 多個元素可能具有相同屬性值；需要逐一取得時，搭配 [Find Attribute Value Count](find-attribute-value-count.md) 和 [Find Attribute Value by Index](find-attribute-value-by-index.md)。
 - 先排除 `elemid = -1`，再讀取其他屬性。

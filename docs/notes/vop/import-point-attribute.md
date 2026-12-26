@@ -24,7 +24,7 @@ sources:
 
 ## Demon 專案中的用法
 
-Demon 讓 Near Point 的編號同時接到兩個 Import Point Attribute，分別讀中心點的 `P` 與 `pscale`。 [看製作截圖](../project-log/demon/surrounding-smoke.md)。
+Demon 讓 [Near Point](near-point.md) 的編號同時接到兩個 Import Point Attribute，分別讀中心點的 `P` 與 `pscale`。 [看製作截圖](../project-log/demon/surrounding-smoke.md)。
 
 ## 注意
 

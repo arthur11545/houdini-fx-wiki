@@ -23,7 +23,7 @@ sources:
 
 **Context／Operator：** `sop/volumevelocity`
 
-在輸入速度體積上加入固定速度、旋渦或 Curl Noise。
+在輸入速度體積上加入固定速度、旋渦或 [Curl Noise](../vop/curl-noise.md)。
 
 ## 運作原理
 
@@ -38,7 +38,7 @@ sources:
 
 ## Demon 專案中的用法
 
-曲線點的 `v` 先轉為體積，再加入隨時間變化的 Curl Noise，保留主流向並增加翻捲。
+曲線點的 `v` 先轉為體積，再加入隨時間變化的 [Curl Noise](../vop/curl-noise.md)，保留主流向並增加翻捲。
 
 [查看製作流程](../project-log/demon/forward-wrapping-smoke-particles.md)。
 

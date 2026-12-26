@@ -20,7 +20,7 @@ sources:
 
 ## 怎麼用
 
-將參考幾何與查詢位置接入；輸出的 point number 可接 Import Point Attribute 的 ptnum。
+將參考幾何與查詢位置接入；輸出的 point number 可接 [Import Point Attribute](import-point-attribute.md) 的 ptnum。
 
 ## Demon 專案中的用法
 

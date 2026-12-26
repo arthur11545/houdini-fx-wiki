@@ -35,9 +35,9 @@ A · B = Ax × Bx + Ay × By + Az × Bz
 
 ## 如何判讀
 
-將兩個非零向量 Normalize 後，Dot 便等於 cos(θ)。
+將兩個非零向量 [Normalize](../vop/normalize.md) 後，Dot 便等於 cos(θ)。
 
-| Dot（已 Normalize） | 方向關係 |
+| Dot（已 [Normalize](../vop/normalize.md)） | 方向關係 |
 | --- | --- |
 | 1 | 同方向 |
 | 0 | 垂直 |

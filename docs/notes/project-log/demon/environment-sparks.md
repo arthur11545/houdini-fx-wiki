@@ -30,7 +30,7 @@ tested_version: 待確認；本篇未重新執行 Houdini 實測
 
 ![場景火星的整體節點網路與角色周圍的粒子分布](../../../assets/images/demon-environment-sparks/Snipaste_2026-12-25_23-32-41.png)
 
-[Object Merge](../../sop/object-merge.md) 讀取地面輸出，接進 POP Network 作為粒子來源。後面依序經 TimeShift、`set_pscale` 與 [Split](../../sop/split.md)，整理成 `env_prt_front`、`env_prt_back` 兩組算圖輸出。
+[Object Merge](../../sop/object-merge.md) 讀取地面輸出，接進 [POP Network](../../pop/pop-network.md) 作為粒子來源。後面依序經 [TimeShift](../../sop/time-shift.md)、`set_pscale` 與 [Split](../../sop/split.md)，整理成 `env_prt_front`、`env_prt_back` 兩組算圖輸出。
 
 圖中另以 [Sphere](../../sop/sphere.md) 接到 [Copy to Points](../../sop/copy-to-points.md) 第一輸入，前景粒子接第二輸入，方便查看小球複製後的形狀與大小。
 
@@ -53,13 +53,13 @@ windspeed *= fit01(rand(@id),0.0,1.4);
 
 ![set_pscale 以 nage Ramp 和 id Random 建立粒徑變化](../../../assets/images/demon-environment-sparks/Snipaste_2026-12-25_23-34-52.png)
 
-`set_pscale` 是 SOP 的 Point [Attribute VOP](../../sop/attribute-vop.md)。上路以 `id` 經 [Random](../../vop/random.md)、Ramp 和 [Fit Range](../../vop/fit-range.md) 產生大小差異；下路讀取 `nage`，透過 Ramp 控制年齡對尺寸的影響。兩路再乘上整體倍率，寫入 float Point 屬性 `pscale`。
+`set_pscale` 是 SOP 的 Point [Attribute VOP](../../sop/attribute-vop.md)。上路以 `id` 經 [Random](../../vop/random.md)、[Ramp](../../vop/ramp-parameter.md) 和 [Fit Range](../../vop/fit-range.md) 產生大小差異；下路讀取 `nage`，透過 [Ramp](../../vop/ramp-parameter.md) 控制年齡對尺寸的影響。兩路再乘上整體倍率，寫入 float Point 屬性 `pscale`。
 
 ### 04｜讓火星先長大、再縮小
 
 ![年齡 Ramp 與隨機 Ramp 分別控制生命週期的尺寸和大小分布](../../../assets/images/demon-environment-sparks/Snipaste_2026-12-25_23-35-13.png)
 
-年齡 Ramp 讓火星由小變大，後段逐漸縮回零；隨機 Ramp 則改變尺寸分布，讓多數粒子偏小、少數較大。兩者相乘後，火星的大小與出現節奏便不會過於一致。
+年齡 [Ramp](../../vop/ramp-parameter.md) 讓火星由小變大，後段逐漸縮回零；隨機 [Ramp](../../vop/ramp-parameter.md) 則改變尺寸分布，讓多數粒子偏小、少數較大。兩者相乘後，火星的大小與出現節奏便不會過於一致。
 
 ### 05｜分成前景與後景輸出
 
