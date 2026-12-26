@@ -6,7 +6,7 @@ aliases: [前射粒子, 纏繞粒子]
 tags: [Houdini, POP, 粒子, 煙霧, 曲線]
 summary: 以曲線引導前射粒子，分出發光、漫反射與煙霧三層，再以 density 與曲線速度場驅動 Pyro。
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-27
 status: 依作者截圖記錄・官方節點已核對，完整流程待實測
 favorite: false
 sources:
@@ -277,14 +277,8 @@ Volume Velocity 開啟 **Add Curl Noise** 與 **Time Dependent**，在曲線速�
 
 ### 38｜把 density 與 v 對應到模擬欄位
 
-作者的 Pyro 設定截圖中，Merge 後的來源以 **Individual Volumes** 讀取，三個 sourcing 項目皆使用 **Add**：
+![Pyro Solver 的 Setup、Sourcing、Shape 與 Output 模擬設定總覽](../../../assets/images/demon-forward-wrapping-smoke-particles/Snipaste_2026-12-27_01-49-25.png)
 
-| Source Volume | Target Field | 作用 |
-| --- | --- | --- |
-| `density` | `density` | 持續補入煙霧密度。 |
-| `v` | `vel` | 將曲線速度場加入模擬速度。 |
-| `density` | `divergence` | 在有來源密度的位置加入膨脹。 |
+Merge 後把 `density` 加入煙霧密度與 `divergence`，把曲線速度 `v` 加入 `vel`，讓煙霧沿曲線流動並膨脹。Shape 以 `density` 控制 Turbulence，增加局部翻捲。
 
-Shape 關閉 Buoyancy、Wind 與 Disturbance，開啟 Turbulence，並以 `density` 作為控制場。這組設定以曲線速度提供主要走向，再由局部擾動與膨脹把細束發展成煙帶。
-
-Output 勾選 `density`、`vel` 與 `Cd`，並啟用 **Convert to VDB** 和 **Use 16bit Float**，再經 File Cache 保存結果。
+最後輸出 `density`、`vel` 與 `Cd`，轉成 16-bit float VDB 後快取。
