@@ -20,6 +20,8 @@ sources:
 - https://www.sidefx.com/docs/houdini/render/lpe.html
 - https://www.sidefx.com/docs/houdini/nodes/lop/karmarendersettings.html
 - https://www.sidefx.com/docs/houdini/nodes/lop/lightlinker.html
+- https://www.sidefx.com/docs/houdini/vex/functions/usd_addprimvar.html
+- https://www.sidefx.com/docs/houdini/vex/functions/usd_setprimvar.html
 ---
 
 # Solaris 分層算圖與 AOV
@@ -170,7 +172,7 @@ LPE 使用 `CV.*<L.'particles'>`：`C` 是攝影機、`V` 是體積散射、`.*`
 
 ## 21｜把 smoke 資料連到遮罩 AOV
 
-`smoke_alpha` 的 Source Type 設為 Primvar、Source Name 填 `smoke`，對應 Wrangle 的 `primvars:smoke`。這是自訂資料通道，仍需檢查實際輸出是否符合需要的煙霧半透明遮罩。
+`smoke_alpha` 的 Source Type 設為 Primvar、Source Name 填 `smoke`，對應 [Attribute Wrangle（LOP）](../../solaris-usd/attribute-wrangle.md) 的 `primvars:smoke`。這是自訂資料通道，仍需檢查實際輸出是否符合需要的煙霧半透明遮罩。
 
 ![把 smoke 資料連到遮罩 AOV](../../../assets/images/demon-solaris/Snipaste_2026-12-27_04-17-40.png)
 
@@ -183,6 +185,123 @@ LPE 使用 `CV.*<L.'particles'>`：`C` 是攝影機、`V` 是體積散射、`.*`
 ![調整取樣分配並保留其餘分量](../../../assets/images/demon-solaris/Snipaste_2026-12-27_04-19-40.png)
 
 ![調整取樣分配並保留其餘分量](../../../assets/images/demon-solaris/Snipaste_2026-12-27_04-20-02.png)
+
+## 前射纏繞效果的分層
+
+沿用前面的場景，這次把前射纏繞效果拆成煙霧、發光粒子與漫反射粒子，分別控制外觀，再輸出照明與識別通道。
+
+## 23｜關閉 FX 分支的地面發光
+
+以 [Edit Properties](../../solaris-usd/edit-properties.md) 的 [`edit_mtlxmultiply2`](../../solaris-usd/edit-properties.md) 覆寫地面材質乘法節點的 `inputs:in2` 為 `0`。地面仍保留在場景中，但不讓原本的地面發光混入這次 FX 分層。
+
+![前射纏繞效果關閉地面發光倍率](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-27-45.png)
+
+## 24｜匯入前射纏繞煙霧
+
+[SOP Import](../../solaris-usd/sop-import.md) 的 [`FX_volume1`](../../solaris-usd/sop-import.md) 讀取 `out_trail_volume`，匯入 `/FX/volume`；接著用 [Material Library](../../solaris-usd/material-library.md) 綁定 `FX_smoke`，讓幾何來源與煙霧材質各自管理。
+
+![前射纏繞煙霧匯入與材質分支](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-28-42.png)
+
+## 25｜設定煙霧的散射與陰影
+
+[Karma Pyro Shader](../../vop/karma-pyro-shader.md) 讀取煙霧密度，透過 Density Scale 與 Shadow Density 控制濃淡和遮光程度。這裡的「體積」就是煙霧；體積散射是光在煙霧內改變方向，部分光進入鏡頭，形成被照亮的煙霧外觀。
+
+![前射纏繞煙霧的 Karma Pyro Shader](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-29-33.png)
+
+## 26｜建立 smoke 識別並確認寫入位置
+
+在 LOP [Attribute Wrangle](../../solaris-usd/attribute-wrangle.md) 的 [`set_primvar1`](../../solaris-usd/attribute-wrangle.md) 選取 `/FX/volume/`，關閉 Run on Elements of Array Attributes，對選取的 prim 執行作者提供的程式：
+
+```vex
+usd_addprimvar(0, s@primpath, "smoke", "float");
+usd_setprimvar(0, s@primpath, "smoke", 1);
+```
+
+第一行建立 float primvar，第二行設成 `1`。`0` 指目前節點的 stage，`s@primpath` 是目前 prim 路徑；這組函式的名稱填 `smoke`，不用加 `primvars:`。
+
+查看時，先將顯示節點設在這個節點或其下游，再於 Scene Graph Tree 選取 **`/FX/volume`**，到 Scene Graph Details 找 **`primvars:smoke = 1.0`**。截圖寫在這個父層，應在這裡檢查，與材質內的 Smoke 參數不同。
+
+![Scene Graph Details 顯示煙霧父層的 primvars smoke 值為一](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-31-19.png)
+
+## 27｜獨立匯入發光粒子
+
+[SOP Import](../../solaris-usd/sop-import.md) 的 [`FX_prt1`](../../solaris-usd/sop-import.md) 讀取 `out_trail_prt_emis`，放到 `/FX/prt_emission`。[Material Library](../../solaris-usd/material-library.md) 將 `prt_emission` 材質指派給這個階層，保留獨立的發光分支。
+
+![前射纏繞發光粒子的匯入與材質指定](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-32-59.png)
+
+## 28｜沿用來源粒子顏色發光
+
+[USD Prim Var Reader](../../vop/usd-prim-var-reader.md) 以 Float 3 讀取 `displayColor`，接到 [MtlX Standard Surface](../../vop/mtlx-standard-surface.md) 的 Emission Color。關閉 Base、Specular，讓材質以來源顏色自發光，亮度再由 Emission 控制。
+
+![來源 displayColor 接到粒子材質的發光顏色](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-34-01.png)
+
+## 29｜調整發光粒子寬度
+
+LOP [Attribute Wrangle](../../solaris-usd/attribute-wrangle.md) 的 [`set_pscale1`](../../solaris-usd/attribute-wrangle.md) 選取 `/FX/prt_emission/points_0`，開啟 Run on Elements of Array Attributes，逐個縮放既有 float `widths` 陣列。`pscale_adjust` 是作者建立的 float 控制參數。
+
+```vex
+@widths *= ch("pscale_adjust");
+```
+
+![在 USD Points 上調整發光粒子 widths](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-34-22.png)
+
+## 30｜標記發光來源與照明取樣
+
+[Render Geometry Settings](../../solaris-usd/render-geometry-settings.md) 選取 `/FX/prt_emission`，設定 `LPE Tag = particles`，讓照明 AOV 可以辨認這組發光來源；Efficient Emissive Sampling 設為 Yes，讓 Karma 對它進行光源取樣。是否自發光仍由材質 Emission 決定。
+
+![發光粒子的 LPE Tag 與 Efficient Emissive Sampling](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-34-58.png)
+
+## 31｜另建漫反射粒子分支
+
+[SOP Import](../../solaris-usd/sop-import.md) 的 [`particle_diffuse`](../../solaris-usd/sop-import.md) 讀取 `out_trail_prt_diffuse`，放到 `/FX/prt_diffuse`，再以 [Material Library](../../solaris-usd/material-library.md) 綁定 `prt_diffuse`。這條分支與發光粒子分開，因此可以各自控制材質、尺寸與識別值。
+
+![前射纏繞漫反射粒子的獨立分支](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-35-59.png)
+
+## 32｜獨立控制漫反射粒子尺寸
+
+LOP [Attribute Wrangle](../../solaris-usd/attribute-wrangle.md) 的 [`set_pscale2`](../../solaris-usd/attribute-wrangle.md) 選取 `/FX/prt_diffuse/points_0`，開啟陣列元素模式，同樣用 `@widths *= ch("pscale_adjust");` 調整 float 寬度陣列。這個倍率只影響漫反射粒子分支。
+
+![漫反射粒子的獨立 widths 倍率](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-36-09.png)
+
+## 33｜替漫反射粒子寫入 diffuse 識別
+
+LOP [Attribute Wrangle](../../solaris-usd/attribute-wrangle.md) 的 [`set_primvar2`](../../solaris-usd/attribute-wrangle.md) 選取 `/FX/prt_diffuse`，關閉陣列元素模式，建立另一個 float 識別值：
+
+```vex
+usd_addprimvar(0, s@primpath, "diffuse", "float");
+usd_setprimvar(0, s@primpath, "diffuse", 1);
+```
+
+在 Scene Graph Tree 選取 **`/FX/prt_diffuse`**，Scene Graph Details 可看到 **`primvars:diffuse = 1.0`**。這個值供 `prt_diffuse_alpha` 讀取，與後面名為 `diffuse_particles` 的照明 AOV 用途不同。
+
+![漫反射粒子父層的 primvars diffuse 值為一](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-36-19.png)
+
+## 34｜指定煙霧與漫反射粒子的受光關係
+
+[Light Linker](../../solaris-usd/light-linker.md) 的 [`lightlinker2`](../../solaris-usd/light-linker.md) 將 `/FX/volume` 與 `/FX/prt_diffuse` 納入指定燈光的受光規則，讓兩條分支接收照明。角色仍在場景中保留遮擋；排除角色的受光可利用明暗差異製作簡易遮罩，但不會自動把角色的 Alpha 挖空。
+
+![指定燈光照亮煙霧與漫反射粒子](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-41-46.png)
+
+## 35｜輸出兩種照明與兩種識別 AOV
+
+[Karma Render Settings](../../solaris-usd/karma-render-settings.md) 的 [`Demon_char_fx_02`](../../solaris-usd/karma-render-settings.md) 建立四個自訂通道，將照明貢獻與自訂識別資料分開調整。
+
+| Name | Source Type | Source Name | 用途 |
+| --- | --- | --- | --- |
+| `volume_particles` | LPE | `CV.*<L.'particles'>` | 粒子發光來源照亮煙霧的貢獻 |
+| `smoke_alpha` | Primvar | `smoke` | 讀取煙霧的 `primvars:smoke` |
+| `diffuse_particles` | LPE | `C<RD>.*<L.'particles'>` | 粒子發光來源照在物體表面的漫反射貢獻 |
+| `prt_diffuse_alpha` | Primvar | `diffuse` | 讀取漫反射粒子的 `primvars:diffuse` |
+
+![前射纏繞效果的煙霧照明與 smoke 識別通道](../../../assets/images/demon-solaris/Snipaste_2026-12-27_16-54-07.png)
+
+兩個 LPE 都從攝影機 `C` 開始，差別是第一個散射事件：`V` 是煙霧內的體積散射；`<RD>` 是同一次表面漫反射事件，`R` 表示表面反射、`D` 指定漫反射。後面的 `.*` 允許零次或多次事件，最後以 `<L.'particles'>` 篩選標記為 `particles` 的光源。
+
+因此 `diffuse_particles` 可以包含角色、地面或其他受光物體上的漫反射，實際範圍由材質、遮擋與受光規則決定；它不會因名稱相近就只選 `/FX/prt_diffuse`。這兩個照明通道也不是直接看見的粒子自發光顏色。
+
+兩個 Primvar 通道則讀取前面寫入的識別值。`_alpha` 是作者的命名，實際是否符合需要的半透明遮罩仍須檢查渲染結果。
+
+![粒子光源的表面漫反射 AOV 與漫反射粒子識別 AOV](../../../assets/images/demon-solaris/Snipaste_2026-12-27_22-29-40.png)
 
 ## 預覽紀錄
 

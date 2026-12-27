@@ -17,6 +17,8 @@ tested_version: 未重新執行 Houdini 實測；專案依作者截圖記錄
 favorite: false
 sources:
 - https://www.sidefx.com/docs/houdini/nodes/lop/attribwrangle.html
+- https://www.sidefx.com/docs/houdini/vex/functions/usd_addprimvar.html
+- https://www.sidefx.com/docs/houdini/vex/functions/usd_setprimvar.html
 ---
 
 # Attribute Wrangle（LOP）
@@ -48,6 +50,30 @@ f@primvars:smoke = 1.0;
 ```
 
 `smoke` 供 [Karma Render Settings](karma-render-settings.md) 的 Primvar AOV 讀取；不是直接改變體積 density。
+
+## 用 USD 函式明確建立 primvar
+
+前射纏繞分支改用作者提供的兩行寫法。環境仍為 LOP，Primitives 選取 `/FX/volume/`，對 prim 執行，關閉 Run on Elements of Array Attributes：
+
+```vex
+usd_addprimvar(0, s@primpath, "smoke", "float");
+usd_setprimvar(0, s@primpath, "smoke", 1);
+```
+
+`usd_addprimvar` 建立指定型別，`usd_setprimvar` 寫入值；`0` 是目前 stage，`s@primpath` 是目前 prim 路徑。這組函式的 primvar 名稱不加 `primvars:` 前綴。
+
+漫反射粒子分支則選 `/FX/prt_diffuse`，將兩行的名稱改為 `diffuse`，建立 float 的 `primvars:diffuse = 1`。
+
+## 到哪裡確認寫入結果
+
+顯示節點設在本節點或下游，在 Scene Graph Tree 選取實際寫入的 prim，再到 Scene Graph Details 找屬性：
+
+- `/FX/volume`：`primvars:smoke = 1.0`。
+- `/FX/prt_diffuse`：`primvars:diffuse = 1.0`。
+
+截圖是在這兩個父層寫入；若選到材質 shader，看到的是材質的 `inputs:*`，不會是這裡的識別值。它們供 [Karma Render Settings](karma-render-settings.md) 的 Primvar AOV 使用。
+
+![在煙霧父層確認 primvars smoke](../../assets/images/demon-solaris/Snipaste_2026-12-27_16-31-19.png)
 
 ![Demon 專案的 Attribute Wrangle（LOP） 設定](../../assets/images/demon-solaris/Snipaste_2026-12-27_03-43-29.png)
 
